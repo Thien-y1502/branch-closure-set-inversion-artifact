@@ -1,0 +1,1 @@
+Safety violation rates with Wilson 95% confidence intervals conditioned on the generating Bratu branch (n=60 low, n=60 high) for both 1D (Panel a) and 2D (Panel b) benchmarks. Lower-branch point inversion incurs 60/60 (100%) upper-branch violations in both dimensions, whereas branch- and closure-aware set inversion maintains 0/120 violations.

@@ -1,0 +1,28 @@
+{
+  "stem": "fig6",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T17:39:14.962011+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig6.pdf",
+      "sha256": "a9e76525d4e2f9973d8a20f5a95c7f3044b71a119a4271d241730b9d118e4c3c"
+    },
+    "svg": {
+      "file": "fig6.svg",
+      "sha256": "76e2f62bcb1cde0c854b822a000df5add1bf946cc7b66bbb027478cf0f480d07"
+    },
+    "png": {
+      "file": "fig6.png",
+      "sha256": "c21cdfec12d7583a628506331aab4899b213f2788649b3d981bae42848935ced"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "26fb172c93064da76c443a629ff25aab47f0274bee99430a4b3c3a68ec0e17b1"
+    }
+  ],
+  "notes": "V2 STIX serif Pareto trade-off (1D, 2D, FK) and theta-level actions with zero legend overlap."
+}

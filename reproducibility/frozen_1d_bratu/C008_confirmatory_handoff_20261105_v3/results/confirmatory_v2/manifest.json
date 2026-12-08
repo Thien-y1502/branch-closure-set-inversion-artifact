@@ -1,0 +1,24 @@
+{
+  "files": [
+    {
+      "path": "confirmatory_case_rows.csv",
+      "bytes": 7011,
+      "sha256": "a8bd5c3486c96d741910dec4e2a539d80af0db4271128e405dc5fc4a4e99cf2f"
+    },
+    {
+      "path": "confirmatory_method_rows.csv",
+      "bytes": 35830,
+      "sha256": "6cce1a5540f17b9cedf2472f516dc358d8e983790ee2b46626b459e9c4ecd184"
+    },
+    {
+      "path": "confirmatory_summary.json",
+      "bytes": 1761,
+      "sha256": "374745be00538b97ae483c957cd209838d5b1fbda843c6798111f9590d879f0e"
+    },
+    {
+      "path": "confirmatory_summary_by_method.csv",
+      "bytes": 404,
+      "sha256": "03321a443f78b445484bdd8b230012e7e77c22c8b6fdadbafc17865f1eea0123"
+    }
+  ]
+}

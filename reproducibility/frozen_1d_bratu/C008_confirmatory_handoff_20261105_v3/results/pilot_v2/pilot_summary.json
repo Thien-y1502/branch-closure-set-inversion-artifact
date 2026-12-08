@@ -1,0 +1,96 @@
+{
+  "experiment_id": "C008-PILOT-v1",
+  "status": "EXECUTED_PILOT",
+  "gate_decision": "REDESIGN_OR_DIAGNOSE",
+  "checks": {
+    "coverage": true,
+    "proposed_violation": true,
+    "point_violation_not_too_high": false,
+    "independent_solver": true
+  },
+  "coverage": 1.0,
+  "summary": {
+    "closure_aware_low": {
+      "n": 24,
+      "violation_rate": 0.0,
+      "mean_design": 0.375,
+      "mean_peak": 0.24375235685890828
+    },
+    "oracle": {
+      "n": 24,
+      "violation_rate": 0.0,
+      "mean_design": 0.23958333333333334,
+      "mean_peak": 0.5911551820610719
+    },
+    "proposed_robust": {
+      "n": 24,
+      "violation_rate": 0.0,
+      "mean_design": 0.23958333333333334,
+      "mean_peak": 0.5911551820610719
+    },
+    "single_closure_point": {
+      "n": 24,
+      "violation_rate": 0.375,
+      "mean_design": 0.0,
+      "mean_peak": 1.225000191626244
+    }
+  },
+  "solver_checks": [
+    {
+      "success": true,
+      "max_abs_error": 5.925697710296163e-10,
+      "max_bc_residual": 0.0,
+      "nodes": 81,
+      "lambda": 1.8,
+      "branch": "low"
+    },
+    {
+      "success": true,
+      "max_abs_error": 2.35554420413564e-09,
+      "max_bc_residual": 0.0,
+      "nodes": 333,
+      "lambda": 1.8,
+      "branch": "high"
+    },
+    {
+      "success": true,
+      "max_abs_error": 2.0722057403332883e-10,
+      "max_bc_residual": 0.0,
+      "nodes": 151,
+      "lambda": 2.4,
+      "branch": "low"
+    },
+    {
+      "success": true,
+      "max_abs_error": 1.3718142177765458e-09,
+      "max_bc_residual": 0.0,
+      "nodes": 315,
+      "lambda": 2.4,
+      "branch": "high"
+    },
+    {
+      "success": true,
+      "max_abs_error": 3.3671143651048396e-10,
+      "max_bc_residual": 0.0,
+      "nodes": 161,
+      "lambda": 3.0,
+      "branch": "low"
+    },
+    {
+      "success": true,
+      "max_abs_error": 7.64904584116266e-10,
+      "max_bc_residual": 0.0,
+      "nodes": 279,
+      "lambda": 3.0,
+      "branch": "high"
+    }
+  ],
+  "config_sha256": "4a6dbd40c4dea93a2c1a95f76792f94904f71c3375c68b57b3e08343ad9affee",
+  "run_sha256": "4b0577e29e892d059d4f1f6d47aefac00e1b244bf34780efe1d10b4c9cf5b896",
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.1.3",
+    "pandas": "3.1.0",
+    "scipy": "1.18.1"
+  }
+}

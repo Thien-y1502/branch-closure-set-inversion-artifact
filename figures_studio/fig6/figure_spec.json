@@ -1,0 +1,10 @@
+{
+  "figure_id": "fig6",
+  "title": "Conservatism-Safety Pareto Trade-off Across 1D and 2D Benchmarks",
+  "palette": "Okabe-Ito",
+  "source_sha256": "628faaf5d836baf75a670293497f59bf57fb480d5f6a41449e43c1abe05bf027",
+  "upstream_sources": {
+    "confirmatory_summary_by_method.csv": "03321a443f78b445484bdd8b230012e7e77c22c8b6fdadbafc17865f1eea0123",
+    "bratu_2d_summary_by_method.csv": "e28ada5321420663d8984594be5e653e6a80c84ddd761cb349cb9a8c97ce3712"
+  }
+}

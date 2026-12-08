@@ -1,0 +1,25 @@
+{
+  "title": "Branch-Closure Set Inversion for Elliptic Bratu and Thermal-Runaway Fold Systems: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
+  "description": "Reproducibility artifact for branch-closure-certified set inversion across 1D Bratu, 2D Bratu, and Frank-Kamenetskii thermal-runaway fold-bifurcation systems.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "version": "1.0.0",
+  "keywords": [
+    "set-inversion",
+    "fold-bifurcation",
+    "bratu",
+    "thermal-runaway",
+    "branch-closure"
+  ],
+  "creators": [
+    {
+      "name": "Nguyen, Minh Tuan",
+      "affiliation": "Posts and Telecommunications Institute of Technology (PTIT)"
+    },
+    {
+      "name": "Bui, Phi Hung",
+      "affiliation": "Posts and Telecommunications Institute of Technology (PTIT)"
+    }
+  ]
+}

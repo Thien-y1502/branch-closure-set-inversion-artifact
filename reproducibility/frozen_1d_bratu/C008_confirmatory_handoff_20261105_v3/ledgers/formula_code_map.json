@@ -1,0 +1,54 @@
+{
+  "project_id": "C008",
+  "objects": [
+    {
+      "id": "F1",
+      "origin": "INHERITED",
+      "scientific_role": "nanofluid nonlinear BVP",
+      "algorithm_step": "forward solve",
+      "code_location": "NOT_IMPLEMENTED — coding awaits PI authorization",
+      "inputs": "closure, parameters",
+      "outputs": "branch solution",
+      "unit_or_range": "physical units",
+      "approximation_or_stabilization": "scaled collocation",
+      "tests": "residual and independent-solver tests",
+      "experiment_refs": [
+        "experiment_contract.json"
+      ],
+      "known_deviations": [],
+      "source": "Declared lineage in LINEAGE.md"
+    },
+    {
+      "id": "F2",
+      "origin": "PROPOSED",
+      "scientific_role": "branch/closure admissible set",
+      "algorithm_step": "set inversion",
+      "code_location": "NOT_IMPLEMENTED — coding awaits PI authorization",
+      "inputs": "observations, noise, branch catalogue",
+      "outputs": "outer parameter set",
+      "unit_or_range": "parameter box",
+      "approximation_or_stabilization": "interval branch-and-bound",
+      "tests": "coverage and counterexample tests",
+      "experiment_refs": [
+        "experiment_contract.json"
+      ],
+      "known_deviations": []
+    },
+    {
+      "id": "F3",
+      "origin": "PROPOSED",
+      "scientific_role": "robust design image",
+      "algorithm_step": "design optimization",
+      "code_location": "NOT_IMPLEMENTED — coding awaits PI authorization",
+      "inputs": "admissible set, outputs",
+      "outputs": "robust design",
+      "unit_or_range": "engineering units",
+      "approximation_or_stabilization": "outer bounds",
+      "tests": "worst-case violation tests",
+      "experiment_refs": [
+        "experiment_contract.json"
+      ],
+      "known_deviations": []
+    }
+  ]
+}

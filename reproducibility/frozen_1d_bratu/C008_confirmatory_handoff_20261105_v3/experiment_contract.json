@@ -1,0 +1,271 @@
+{
+  "experiment_id": "C008-EXP-v1",
+  "scientific_version": "pre-experiment-contract-2026-11-05",
+  "contract_status": "FROZEN_FOR_PI_REVIEW; activation requires explicit authorization",
+  "frozen_before_final_test": true,
+  "research_questions": [
+    {
+      "id": "RQ1",
+      "question": "When sparse observations cannot distinguish nonlinear BVP branches or thermophysical closures, can inverse design return a certified admissible set and robust design envelope instead of a potentially wrong point estimate?",
+      "claim_ids": [
+        "C008-C1"
+      ],
+      "supporting_result": "primary safety/coverage metric family",
+      "falsifier": "central guarantee or coverage target fails on held-out units"
+    },
+    {
+      "id": "RQ2",
+      "question": "Does the technical object improve the preregistered safety-performance trade-off over closest matched baselines?",
+      "claim_ids": [
+        "C008-C2"
+      ],
+      "supporting_result": "paired primary metrics and confidence intervals",
+      "falsifier": "no practically relevant improvement or uncertainty includes the failure margin"
+    },
+    {
+      "id": "RQ3",
+      "question": "Does the verifier/certification overhead preserve practical efficiency?",
+      "claim_ids": [
+        "C008-C3"
+      ],
+      "supporting_result": "end-to-end runtime/model calls including fallback",
+      "falsifier": "overhead erases benefit against exact/classical baseline"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "Validated BVP branch benchmark",
+      "version": "solver version to be frozen",
+      "provenance": "project generator from inherited equations",
+      "license": "project license plus source citation",
+      "population_or_system": "closure/branch/parameter boxes",
+      "statistical_unit": "parameter box/case",
+      "split_policy": "grouped temporal/environment holdout",
+      "split_hash": "PENDING_AFTER_DATA_ACQUISITION",
+      "leakage_checks": [
+        "overlap",
+        "duplicates",
+        "identity",
+        "future information",
+        "target leakage",
+        "global preprocessing",
+        "test selection"
+      ],
+      "known_biases": [
+        "measurement/model selection bias pending audit"
+      ]
+    },
+    {
+      "name": "Nanofluid experimental/property observations",
+      "version": "snapshot to be selected",
+      "provenance": "public/authorized primary experimental source",
+      "license": "license to be verified",
+      "population_or_system": "material/flow regimes matching model scope",
+      "statistical_unit": "experimental run/study/material family",
+      "split_policy": "grouped temporal/environment holdout",
+      "split_hash": "PENDING_AFTER_DATA_ACQUISITION",
+      "leakage_checks": [
+        "overlap",
+        "duplicates",
+        "identity",
+        "future information",
+        "target leakage",
+        "global preprocessing",
+        "test selection"
+      ],
+      "known_biases": [
+        "measurement/model selection bias pending audit"
+      ]
+    }
+  ],
+  "method": {
+    "name": "Branch- and closure-aware set-valued inverse design for nonlinear nanofluid boundary-value systems from partial observations",
+    "scientific_identity": "A branch- and closure-indexed admissible inverse set A(y,eta), built from validated continuation, stability filtering, observation residual intervals and explicit model-form alternatives.",
+    "config": "fixed only after PI approval and pilot diagnostics",
+    "information_access": "past/observed information only; truth available solely to synthetic oracle"
+  },
+  "baselines": [
+    {
+      "name": "Single-closure point inverse collocation",
+      "role": "classical",
+      "source": "inherited BVP lineage",
+      "tuning_budget": "matched validation budget",
+      "compute_budget": "matched wall-clock/model-call budget; separate oracle",
+      "information_access": "same observable inputs; oracle explicitly privileged",
+      "fairness_notes": "same observations/tolerances"
+    },
+    {
+      "name": "Inverse PINN",
+      "role": "closest",
+      "source": "10.1016/j.rineng.2026.110994",
+      "tuning_budget": "matched validation budget",
+      "compute_budget": "matched wall-clock/model-call budget; separate oracle",
+      "information_access": "same observable inputs; oracle explicitly privileged",
+      "fairness_notes": "same observations and wall-clock/model-call budget"
+    },
+    {
+      "name": "FlowPINN variational UQ",
+      "role": "strong-recent",
+      "source": "PMLR v300",
+      "tuning_budget": "matched validation budget",
+      "compute_budget": "matched wall-clock/model-call budget; separate oracle",
+      "information_access": "same observable inputs; oracle explicitly privileged",
+      "fairness_notes": "same prior and compute budget"
+    },
+    {
+      "name": "Structure-informed boundary network",
+      "role": "closest",
+      "source": "10.1016/j.cma.2026.119226",
+      "tuning_budget": "matched validation budget",
+      "compute_budget": "matched wall-clock/model-call budget; separate oracle",
+      "information_access": "same observable inputs; oracle explicitly privileged",
+      "fairness_notes": "same operator/observations"
+    },
+    {
+      "name": "Homotopy neural branch method",
+      "role": "closest",
+      "source": "10.1016/j.cjph.2026.06.015",
+      "tuning_budget": "matched validation budget",
+      "compute_budget": "matched wall-clock/model-call budget; separate oracle",
+      "information_access": "same observable inputs; oracle explicitly privileged",
+      "fairness_notes": "same branch anchors and domain"
+    },
+    {
+      "name": "Continuation plus independent collocation/shooting",
+      "role": "best-known",
+      "source": "classical numerical baseline",
+      "tuning_budget": "matched validation budget",
+      "compute_budget": "matched wall-clock/model-call budget; separate oracle",
+      "information_access": "same observable inputs; oracle explicitly privileged",
+      "fairness_notes": "tighter/equal tolerances"
+    },
+    {
+      "name": "Bayesian inverse with closure indicator",
+      "role": "strong-recent",
+      "source": "10.1017/S0962492910000061",
+      "tuning_budget": "matched validation budget",
+      "compute_budget": "matched wall-clock/model-call budget; separate oracle",
+      "information_access": "same observable inputs; oracle explicitly privileged",
+      "fairness_notes": "same prior/likelihood/data"
+    },
+    {
+      "name": "Interval inverse without branch/closure index",
+      "role": "closest",
+      "source": "10.1061/(ASCE)EM.1943-7889.0000815",
+      "tuning_budget": "matched validation budget",
+      "compute_budget": "matched wall-clock/model-call budget; separate oracle",
+      "information_access": "same observable inputs; oracle explicitly privileged",
+      "fairness_notes": "same interval bounds"
+    },
+    {
+      "name": "Known-branch/known-closure oracle",
+      "role": "oracle",
+      "source": "synthetic truth",
+      "tuning_budget": "matched validation budget",
+      "compute_budget": "matched wall-clock/model-call budget; separate oracle",
+      "information_access": "same observable inputs; oracle explicitly privileged",
+      "fairness_notes": "truth access only for bound"
+    }
+  ],
+  "metrics": {
+    "primary": [
+      "admissible_set_coverage",
+      "branch_recall",
+      "false_branch_rate",
+      "observation_set_width"
+    ],
+    "secondary": [
+      "certified_residual",
+      "solver_discrepancy",
+      "worst_case_violation",
+      "robust_regret",
+      "model_calls"
+    ],
+    "exploratory": [],
+    "direction": {
+      "admissible_set_coverage": "maximize",
+      "branch_recall": "maximize",
+      "false_branch_rate": "minimize",
+      "observation_set_width": "minimize",
+      "certified_residual": "minimize",
+      "solver_discrepancy": "minimize",
+      "worst_case_violation": "minimize",
+      "robust_regret": "minimize",
+      "model_calls": "minimize"
+    }
+  },
+  "statistical_unit": "parameter-case or experiment",
+  "replication_plan": {
+    "seeds_or_repetitions": [
+      101,
+      202,
+      303,
+      404,
+      505
+    ],
+    "paired_across_methods": true,
+    "justification": "Initial minimum; final precision/power calculation uses pilot variance without opening final test."
+  },
+  "statistical_plan": {
+    "estimand": "paired method difference at independent-unit level",
+    "uncertainty": "95% cluster/paired bootstrap CI plus exact/binomial coverage diagnostics where applicable",
+    "tests": "two-sided or one-sided only when preregistered; assumptions checked",
+    "effect_sizes": "absolute and relative differences with practical margin",
+    "multiplicity": "Holm within primary families; exploratory labeled",
+    "resampling_unit": "parameter-case or experiment"
+  },
+  "ablations": [
+    "remove each proposed component separately",
+    "replace set/certificate with point estimate",
+    "remove verifier/fallback",
+    "weaken/strengthen uncertainty set"
+  ],
+  "negative_controls": [
+    "permuted/uninformative observations or labels where meaningful",
+    "oracle truth only as nondeployable upper bound",
+    "misspecified model/closure/fading regime",
+    "no-shift/no-ambiguity case where complex method should not fabricate gain"
+  ],
+  "robustness": [
+    "noise and shift severity",
+    "boundary/near-infeasible regimes",
+    "solver tolerance/grid",
+    "hyperparameter and seed sensitivity",
+    "model-family misspecification"
+  ],
+  "cost_measurements": [
+    "training/offline time",
+    "online inference",
+    "verification",
+    "fallback",
+    "memory/model calls",
+    "energy only if measured"
+  ],
+  "falsifiers": [
+    "central guarantee or coverage target fails on held-out units",
+    "no practically relevant improvement or uncertainty includes the failure margin",
+    "overhead erases benefit against exact/classical baseline",
+    "Global branch completeness cannot be guaranteed outside the certified compact continuation domain.",
+    "The admissible set may be empty or too broad under realistic noise.",
+    "Experimental data may be insufficient to validate the selected closure family."
+  ],
+  "success_failure_rules": {
+    "pass": "all central safety/coverage gates pass and at least one preregistered practically relevant performance improvement has CI excluding the failure margin",
+    "conditional": "safety passes but efficiency/coverage-performance gain is inconclusive; narrow claim",
+    "fail": "safety/coverage fails, closest baseline dominates under matched budget, or required set/certificate is vacuous",
+    "redesign": "failure traces to repairable conservatism/identifiability with no test tuning; use new untouched test after preregistration"
+  },
+  "claim_map": {
+    "C008-C1": [
+      "RQ1"
+    ],
+    "C008-C2": [
+      "RQ2"
+    ],
+    "C008-C3": [
+      "RQ3"
+    ]
+  },
+  "test_set_reuse_policy": "single confirmatory opening; any post-test redesign creates a new locked test/environment or becomes exploratory",
+  "deviations_require_log": true
+}

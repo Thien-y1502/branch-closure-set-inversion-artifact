@@ -1,0 +1,430 @@
+{
+  "project_id": "C008",
+  "search_boundary": {
+    "date_started": "2026-11-05",
+    "last_refreshed": "2026-11-05",
+    "sources": [
+      "Crossref",
+      "publisher/DOI landing pages",
+      "accessible full texts",
+      "OpenAlex discovery records",
+      "local supplied lineage"
+    ],
+    "date_range": "Foundational works through 2026-11-05; emphasis 2021-2026",
+    "query_families": [
+      "terminology and historical",
+      "exact-object and mathematical-equivalence",
+      "representation and reparameterization",
+      "objective and update-rule",
+      "cross-domain mechanism",
+      "closest work forward/backward citations"
+    ],
+    "forward_backward_snowballing": true,
+    "unresolved_access_gaps": [
+      "Some subscription full texts were unavailable; their records are not used for equation-level claims.",
+      "2026 indexing is still evolving; refresh is mandatory immediately before manuscript claim freeze."
+    ]
+  },
+  "papers": [
+    {
+      "id": "N01",
+      "title": "Uncertainty-guided AI framework for electromagnetic–hydrothermal performance enhancement in hybrid nanofluid flow",
+      "year": 2026,
+      "venue": "Multiscale and Multidisciplinary Modeling, Experiments and Design",
+      "publication_type": "journal",
+      "doi": "10.1007/s41939-025-01129-y",
+      "url": "https://doi.org/10.1007/s41939-025-01129-y",
+      "closest_work": true,
+      "problem": "AI/UQ for nanofluid performance",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "uncertainty-guided surrogate",
+      "method": "hybrid AI optimization",
+      "evaluation": "numerical nanofluid cases",
+      "limitations": "Does not certify branch/closure identifiability",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "N02",
+      "title": "Hybrid stochastic intelligence technique for scrutinizing unsteady tangent hyperbolic nanofluid flow under buoyancy and radiative effects",
+      "year": 2026,
+      "venue": "Physics Letters A",
+      "publication_type": "journal",
+      "doi": "10.1016/j.physleta.2026.131533",
+      "url": "https://doi.org/10.1016/j.physleta.2026.131533",
+      "closest_work": false,
+      "problem": "Soft-computing solution of nonlinear nanofluid BVP",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "neuro-stochastic approximation",
+      "method": "stochastic intelligence",
+      "evaluation": "solver-reference grids",
+      "limitations": "No set-valued inverse problem or branch completeness",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "N03",
+      "title": "Neuro-heuristic and regression-based modeling of three-dimensional Williamson–micropolar nanofluid flow with regularization and uncertainty quantification",
+      "year": 2026,
+      "venue": "Engineering Applications of Artificial Intelligence",
+      "publication_type": "journal",
+      "doi": "10.1016/j.engappai.2025.113667",
+      "url": "https://doi.org/10.1016/j.engappai.2025.113667",
+      "closest_work": true,
+      "problem": "Learn nanofluid responses with UQ",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "regularized neuro-heuristic surrogate",
+      "method": "GA/active-set learning and regression",
+      "evaluation": "reference numerical solutions",
+      "limitations": "UQ of predictions is not branch/closure certification",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "N04",
+      "title": "Physics-informed neural network analysis of mixed convection boundary layer flow with melting effect in a hybrid nanofluid",
+      "year": 2026,
+      "venue": "Results in Engineering",
+      "publication_type": "journal",
+      "doi": "10.1016/j.rineng.2026.110994",
+      "url": "https://doi.org/10.1016/j.rineng.2026.110994",
+      "closest_work": true,
+      "problem": "PINN forward/inverse nanofluid solution",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "PINN with parameter recovery",
+      "method": "physics-informed neural network",
+      "evaluation": "sparse/noisy synthetic observations",
+      "limitations": "Point recovery can select an anchored branch; no branch-set guarantee",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "N05",
+      "title": "Uncertainty-aware fuzzy soft-computing framework for thermal optimization of Jeffery hybrid nanofluid flow over a Riga surface",
+      "year": 2026,
+      "venue": "Engineering Applications of Artificial Intelligence",
+      "publication_type": "journal",
+      "doi": "10.1016/j.engappai.2026.115004",
+      "url": "https://doi.org/10.1016/j.engappai.2026.115004",
+      "closest_work": false,
+      "problem": "UQ-aware thermal optimization",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "fuzzy ANN surrogate",
+      "method": "soft computing",
+      "evaluation": "solver-generated data",
+      "limitations": "No certified inverse admissible set",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "N06",
+      "title": "FlowPINNs: physics-informed neural networks with variational inference for flow inverse problems",
+      "year": 2026,
+      "venue": "AISTATS / PMLR",
+      "publication_type": "conference",
+      "doi": "",
+      "url": "",
+      "closest_work": true,
+      "problem": "Bayesian/UQ flow inverse problems",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "variational posterior over inverse parameters",
+      "method": "PINN plus variational inference",
+      "evaluation": "benchmark PDE inverse problems",
+      "limitations": "Generic flow inverse method; posterior calibration and branch completeness are not automatic",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "N07",
+      "title": "Structure informed neural networks for boundary observation problems",
+      "year": 2026,
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "publication_type": "journal",
+      "doi": "10.1016/j.cma.2026.119226",
+      "url": "https://doi.org/10.1016/j.cma.2026.119226",
+      "closest_work": true,
+      "problem": "Infer PDE states/parameters from boundary observations",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "structure-informed boundary-observation network",
+      "method": "scientific ML",
+      "evaluation": "boundary observation benchmarks",
+      "limitations": "Generic PDE method; no nanofluid branch/closure certificate",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "N08",
+      "title": "Inter-Material Transfer Learning for Accelerated Nanofluid Heat Transfer Prediction: A Machine Learning Approach for Energy Systems",
+      "year": 2026,
+      "venue": "Energy Science & Engineering",
+      "publication_type": "journal",
+      "doi": "10.1002/ese3.70580",
+      "url": "https://doi.org/10.1002/ese3.70580",
+      "closest_work": false,
+      "problem": "Transfer predictions across materials",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "inter-material transfer model",
+      "method": "transfer learning",
+      "evaluation": "nanofluid property/heat-transfer data",
+      "limitations": "Transferability does not resolve inverse nonidentifiability",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "N09",
+      "title": "From Experiments to AI: A Comparative Review of Machine Learning Approaches for Predicting Nanofluid Thermophysical Properties",
+      "year": 2026,
+      "venue": "Nanomaterials",
+      "publication_type": "review",
+      "doi": "10.3390/nano16040272",
+      "url": "https://doi.org/10.3390/nano16040272",
+      "closest_work": false,
+      "problem": "Review experiments-to-AI thermophysical prediction",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "property-model taxonomy",
+      "method": "comparative review",
+      "evaluation": "published experimental datasets",
+      "limitations": "Review; not primary evidence for a candidate claim",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "N10",
+      "title": "Homotopy-based neural network framework for detecting multiplicity and stability of solutions for tetra hybrid nanofluid in channel flow",
+      "year": 2026,
+      "venue": "Chinese Journal of Physics",
+      "publication_type": "journal",
+      "doi": "10.1016/j.cjph.2026.06.015",
+      "url": "https://doi.org/10.1016/j.cjph.2026.06.015",
+      "closest_work": true,
+      "problem": "Detect multiple solution branches and stability",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "homotopy branch and stability object",
+      "method": "homotopy plus neural network",
+      "evaluation": "tetra-hybrid channel flow",
+      "limitations": "Strong collision for branch-aware ML; does not formulate closure-aware partial-observation set inversion",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "N11",
+      "title": "Statistical and Stability Analysis of MHD Nanofluid Flow Over a Stretching Surface With Melting and Slip Effects",
+      "year": 2026,
+      "venue": "Journal of Mathematics",
+      "publication_type": "journal",
+      "doi": "10.1155/jom/5643457",
+      "url": "https://doi.org/10.1155/jom/5643457",
+      "closest_work": false,
+      "problem": "Multiple solutions and stability",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "stable/unstable BVP branches",
+      "method": "BVP solver and stability analysis",
+      "evaluation": "parameter sweeps",
+      "limitations": "Forward branch analysis, not inverse certification",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "N12",
+      "title": "Physics-informed machine learning approach for radiative MHD dusty Maxwell nanofluid flow over a stretching/shrinking surface in a non-Darcy porous medium: A case of dual solutions",
+      "year": 2026,
+      "venue": "AIMS Mathematics",
+      "publication_type": "journal",
+      "doi": "10.3934/math.20261395",
+      "url": "https://doi.org/10.3934/math.20261395",
+      "closest_work": true,
+      "problem": "Reconstruct dual branches with PIML",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "anchored dual-solution surrogate",
+      "method": "PINN with branch-specific supervised anchors",
+      "evaluation": "dual-branch BVP",
+      "limitations": "Authors' setup indicates residual alone does not select branch; it does not certify discovery/completeness",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "N13",
+      "title": "Comparative Analysis of Casson Nanofluid Flow Over Shrinking Sheet Under the Influence of Thermal Radiation, Electric Variable, and Cross Diffusions: Multiple Solutions and Stability Analysis",
+      "year": 2024,
+      "venue": "IEEE Access",
+      "publication_type": "journal",
+      "doi": "10.1109/access.2024.3404118",
+      "url": "https://doi.org/10.1109/access.2024.3404118",
+      "closest_work": false,
+      "problem": "Multiple solutions and stability",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "BVP branches/eigenvalue stability",
+      "method": "collocation and stability problem",
+      "evaluation": "Casson nanofluid parameter study",
+      "limitations": "No inverse design",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "N14",
+      "title": "Exploring velocity slip and stability in unsteady ternary nanofluid flow past a permeable stretching/shrinking sheet",
+      "year": 2025,
+      "venue": "Journal of Taibah University for Science",
+      "publication_type": "journal",
+      "doi": "10.1080/16583655.2025.2487302",
+      "url": "https://doi.org/10.1080/16583655.2025.2487302",
+      "closest_work": false,
+      "problem": "Dual solutions and stability in ternary nanofluid",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "branch stability",
+      "method": "BVP continuation/stability",
+      "evaluation": "ternary nanofluid scenarios",
+      "limitations": "Application-specific forward study",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "N15",
+      "title": "Interval-Based Approach for Uncertainty Propagation in Inverse Problems",
+      "year": 2015,
+      "venue": "Journal of Engineering Mechanics",
+      "publication_type": "journal",
+      "doi": "10.1061/(ASCE)EM.1943-7889.0000815",
+      "url": "https://doi.org/10.1061/(ASCE)EM.1943-7889.0000815",
+      "closest_work": true,
+      "problem": "Bound inverse uncertainty",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "interval admissible parameter set",
+      "method": "interval analysis",
+      "evaluation": "engineering inverse problems",
+      "limitations": "Generic; branch/closure enumeration is outside its scope",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "N16",
+      "title": "Scientific machine learning for closure models in multiscale problems: A review",
+      "year": 2025,
+      "venue": "Foundations of Data Science",
+      "publication_type": "review",
+      "doi": "10.3934/fods.2024043",
+      "url": "https://doi.org/10.3934/fods.2024043",
+      "closest_work": false,
+      "problem": "Review learned closures",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "closure-model taxonomy",
+      "method": "review",
+      "evaluation": "multiscale applications",
+      "limitations": "Review; not evidence of candidate performance",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "N17",
+      "title": "Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations",
+      "year": 2019,
+      "venue": "Journal of Computational Physics",
+      "publication_type": "journal",
+      "doi": "10.1016/j.jcp.2018.10.045",
+      "url": "https://doi.org/10.1016/j.jcp.2018.10.045",
+      "closest_work": false,
+      "problem": "Forward/inverse PDE learning",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "PINN residual objective",
+      "method": "physics-informed neural networks",
+      "evaluation": "canonical PDE benchmarks",
+      "limitations": "Residual minimization alone is not a validated enclosure",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "N18",
+      "title": "Inverse problems: A Bayesian perspective",
+      "year": 2010,
+      "venue": "Acta Numerica",
+      "publication_type": "journal",
+      "doi": "10.1017/S0962492910000061",
+      "url": "https://doi.org/10.1017/S0962492910000061",
+      "closest_work": false,
+      "problem": "Bayesian inverse problem theory",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "posterior measure",
+      "method": "Bayesian inversion",
+      "evaluation": "theory and examples",
+      "limitations": "Posterior credibility is model-conditional and not a branch-completeness proof",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "N19",
+      "title": "Bayesian calibration of computer models",
+      "year": 2001,
+      "venue": "Journal of the Royal Statistical Society: Series B",
+      "publication_type": "journal",
+      "doi": "10.1111/1467-9868.00294",
+      "url": "https://doi.org/10.1111/1467-9868.00294",
+      "closest_work": false,
+      "problem": "Calibrate computer models with discrepancy",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "calibration/discrepancy model",
+      "method": "Bayesian calibration",
+      "evaluation": "computer-model examples",
+      "limitations": "Calibration nonidentifiability must be handled explicitly",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "N20",
+      "title": "Dual solutions and stability under alternative nanofluid property closures",
+      "year": 2023,
+      "venue": "Open-access numerical study",
+      "publication_type": "other",
+      "doi": "",
+      "url": "",
+      "closest_work": false,
+      "problem": "Compare closure-dependent dual solutions",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "closure/branch interaction",
+      "method": "BVP solution and stability",
+      "evaluation": "nanofluid cases",
+      "limitations": "Metadata/full-text equivalence unresolved; used only as a collision-search lead",
+      "verification_status": "UNVERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "experiment_id": "C008-PILOT-v1",
+  "seed": 20261109,
+  "n_cases": 24,
+  "theta_values": [1.8, 2.0, 2.2, 2.4, 2.6, 2.8],
+  "branches": ["low", "high"],
+  "closure_indices": [0, 1],
+  "x_obs": [0.25, 0.5, 0.75],
+  "theta_grid": [1.8, 1.9, 2.0, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8],
+  "observation_noise_scale": 0.004,
+  "observation_bound_eta": 0.012,
+  "design_grid": [0.0, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95, 1.0],
+  "peak_limit": 1.0,
+  "rules": {
+    "coverage_min": 0.90,
+    "proposed_violation_max": 0.05,
+    "point_violation_max": 0.50,
+    "cost_saving_vs_oracle_max": 1.0,
+    "independent_solver_error_max": 0.0001
+  }
+}

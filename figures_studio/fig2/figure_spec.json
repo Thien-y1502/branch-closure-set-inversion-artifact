@@ -1,0 +1,10 @@
+{
+  "figure_id": "fig2",
+  "title": "1D and 2D Bratu Fold Sensitivity and 2D Spatial Branch Profiles",
+  "palette": "Okabe-Ito",
+  "source_sha256": "5ce151b48c32e7b40c6b7b9da9fae98ba418ba5d477c5b2b2b2e6acadb9f29f4",
+  "upstream_sources": {
+    "bratu_2d_bifurcation_curve.csv": "0b690085ec921b187ce6bbcc3341893b5703f902eb33522d562d002f0a6fe412",
+    "bratu_2d_profiles_lam5p2.csv": "347749488941a634810ee3e42529f87b22560d2fa42478e363962868b6f64d2d"
+  }
+}

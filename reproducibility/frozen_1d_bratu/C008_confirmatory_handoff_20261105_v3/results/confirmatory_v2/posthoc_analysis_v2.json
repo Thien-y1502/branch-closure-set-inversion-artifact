@@ -1,0 +1,44 @@
+{
+  "status": "POSTHOC_DERIVED_FROM_LOCKED_V2_ROWS",
+  "source_sha256": "6cce1a5540f17b9cedf2472f516dc358d8e983790ee2b46626b459e9c4ecd184",
+  "method_summary": {
+    "closure_aware_low": {
+      "n": 120,
+      "violation_rate": 0.0,
+      "mean_design": 0.5
+    },
+    "oracle": {
+      "n": 120,
+      "violation_rate": 0.0,
+      "mean_design": 0.31875
+    },
+    "proposed_robust": {
+      "n": 120,
+      "violation_rate": 0.0,
+      "mean_design": 0.31875
+    },
+    "single_closure_point": {
+      "n": 120,
+      "violation_rate": 0.5,
+      "mean_design": 0.0
+    }
+  },
+  "paired_design_gaps": {
+    "proposed_minus_oracle": {
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 120
+    },
+    "proposed_minus_closure_aware_low": {
+      "mean": -0.18125,
+      "median": -0.15000000000000002,
+      "n": 120
+    },
+    "proposed_minus_single_closure_point": {
+      "mean": 0.31875,
+      "median": 0.25,
+      "n": 120
+    }
+  },
+  "interpretation": "Proposed and oracle have equal mean action; proposed uses less action than closure-aware-low on high-branch cases because the latter falls back to maximum action when no low-branch candidate is admissible."
+}

@@ -1,0 +1,19 @@
+{
+  "files": [
+    {
+      "path": "pilot_case_rows.csv",
+      "bytes": 1275,
+      "sha256": "36b98c23ee46bba212cfcd237f7570b8138c622f7a3dc7b6778b455bcd658f67"
+    },
+    {
+      "path": "pilot_method_rows.csv",
+      "bytes": 6965,
+      "sha256": "c92257037f0af296ceecf3a3f969c8823feb51d1f1c13fba732ba6ca739e657f"
+    },
+    {
+      "path": "pilot_summary.json",
+      "bytes": 2354,
+      "sha256": "f36bf980538423b39891e9325b98191fdbcf14cbcdf48e10dda4274ffdd9a489"
+    }
+  ]
+}

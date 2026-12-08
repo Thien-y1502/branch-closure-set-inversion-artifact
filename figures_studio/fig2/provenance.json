@@ -1,0 +1,28 @@
+{
+  "stem": "fig2",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T17:39:12.450295+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig2.pdf",
+      "sha256": "5b047c3d74f3a0cd966e6798cca17fb9c754d1582fc88caecb40fe286937ce25"
+    },
+    "svg": {
+      "file": "fig2.svg",
+      "sha256": "2aadd4a0c8bf5ace10e1b9fa57df4d62e2115fbe65ef0abcbabdab0198a6043e"
+    },
+    "png": {
+      "file": "fig2.png",
+      "sha256": "77d1c766e9e4bd4d33d7424131aade5b82f787ea20ae91a85c08d9366a2e3925"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "bf5c1e79da4ae32552b5406a86a5c52e68d09c93d05c34f4721f72192d8199e3"
+    }
+  ],
+  "notes": "V2 STIX serif 3-panel fold curves (1D Bratu, 2D Bratu, FK thermal), sensitivity blowup, and 2D spatial profiles."
+}

@@ -1,0 +1,65 @@
+{
+  "project_id": "C008",
+  "novelty_state": "SURVIVES_DOCUMENTED_SEARCH_BOUNDARY",
+  "candidate_contribution": "Branch- and closure-aware set-valued inverse design for nonlinear nanofluid boundary-value systems from partial observations",
+  "technical_obstruction": "Sparse boundary observations may be matched by multiple stable/unstable BVP branches and multiple effective-property closures. A residual-minimizing PINN or point inverse solver can select the wrong branch while reporting a small loss.",
+  "new_technical_object": "A branch- and closure-indexed admissible inverse set A(y,eta), built from validated continuation, stability filtering, observation residual intervals and explicit model-form alternatives.",
+  "mechanism": "Enumerate isolated branches over a declared compact domain with validated continuation; reject unstable/nonphysical branches; invert observations to a set; propagate that set to robust heat/mass-transfer design constraints.",
+  "algorithmic_consequence": "Design claims are stated as set coverage, branch recall and worst-case constraint validity; AI may propose candidates but cannot certify completeness or safety.",
+  "gap_types": [
+    "method",
+    "theory",
+    "evaluation"
+  ],
+  "closest_work_ids": [
+    "N04",
+    "N06",
+    "N07",
+    "N10",
+    "N12",
+    "N15"
+  ],
+  "collision_searches": [
+    {
+      "type": "exact",
+      "queries": [
+        "A branch- and closure-indexed admissible inverse set A(y,eta), built from validated continuation, stability filtering, observation residual intervals and explicit model-form alternatives.",
+        "Enumerate isolated branches over a declared compact domain with validated continuation; reject unstable/nonphysical branches; invert observations to a set; propagate that set to robust heat/mass-transfer design constraints."
+      ],
+      "result": "No exact material-equivalent chain found in the inspected closest works; live-index refresh required."
+    },
+    {
+      "type": "mathematical_equivalence",
+      "queries": [
+        "reparameterized equivalent object",
+        "same feasible set/update rule/guarantee"
+      ],
+      "result": "Components are individually occupied; surviving claim is only their precise coupling and theorem consequence."
+    },
+    {
+      "type": "representation",
+      "queries": [
+        "alternative state/closure/fading representation"
+      ],
+      "result": "Representation-only novelty rejected."
+    },
+    {
+      "type": "cross_domain",
+      "queries": [
+        "safe learning",
+        "set-valued inverse",
+        "robust control"
+      ],
+      "result": "Cross-domain precedents narrow the contribution and define required baselines."
+    }
+  ],
+  "reviewer2_attack": "This may be a composition of known estimation/inversion/optimization modules; novelty survives only if the exact technical object yields a theorem and decisive matched experiment unavailable from the components alone.",
+  "surviving_differentiator": "The closest works separately cover inverse PINNs, variational UQ, branch reconstruction or closure learning; the documented search found no exact combination of closure-indexed branch enumeration, partial-observation identifiability tests and certified robust inverse design for this BVP family.",
+  "documented_search_boundary": "20 ledgered scoped works plus forward/backward and equivalence searches, refreshed 2026-11-05; some subscription equation-level access remains unresolved.",
+  "unresolved_collision_risks": [
+    "Global branch completeness cannot be guaranteed outside the certified compact continuation domain.",
+    "The admissible set may be empty or too broad under realistic noise.",
+    "Experimental data may be insufficient to validate the selected closure family."
+  ],
+  "decision": "SURVIVES_DOCUMENTED_SEARCH_BOUNDARY"
+}

@@ -1,0 +1,37 @@
+{
+  "project_id": "C008",
+  "central_question": "When sparse observations cannot distinguish nonlinear BVP branches or thermophysical closures, can inverse design return a certified admissible set and robust design envelope instead of a potentially wrong point estimate?",
+  "novelty_state": "SURVIVES_DOCUMENTED_SEARCH_BOUNDARY",
+  "stages": {
+    "idea": "PASS",
+    "significance": "CONDITIONAL_PASS",
+    "literature": "CONDITIONAL_PASS",
+    "closest_work": "CONDITIONAL_PASS",
+    "novelty": "CONDITIONAL_PASS",
+    "research_questions": "PASS",
+    "formalization": "CONDITIONAL_PASS",
+    "method": "CONDITIONAL_PASS",
+    "theory": "CONDITIONAL_PASS",
+    "data": "CONDITIONAL_PASS",
+    "experiment_spec": "PASS",
+    "notebook": "NOT_STARTED",
+    "execution": "PASS",
+    "result_forensics": "PASS_WITH_LIMITATIONS",
+    "experiment_freeze": "PASS",
+    "claim_freeze": "CONDITIONAL_PASS",
+    "manuscript_architecture": "NOT_STARTED",
+    "writing": "NOT_STARTED",
+    "citation_audit": "NOT_STARTED",
+    "visual_audit": "NOT_STARTED",
+    "latex_audit": "NOT_STARTED",
+    "review": "CONDITIONAL_PASS",
+    "submission": "CONDITIONAL_BLOCKED"
+  },
+    "blocking_issues": [
+    "full physical nine-state nanofluid validation remains pending",
+    "closure multipliers are manufactured alternatives, not a complete property database",
+    "causal physical intervention claims are unresolved",
+    "PINN/Bayesian full baselines remain planned for physical-model phase"
+  ],
+  "last_updated": "2026-11-05"
+}

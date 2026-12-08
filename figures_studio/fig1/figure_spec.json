@@ -1,0 +1,9 @@
+{
+  "figure_id": "fig1",
+  "title": "Hero Fold-Bifurcation Geometry and Two-Layer Set-Inversion Architecture",
+  "palette": "Okabe-Ito",
+  "source_sha256": "02049ae4ce3c1193a89dabaded2af13db4b084c3c6002a44ad4a5745f6cfb6e6",
+  "upstream_sources": {
+    "confirmatory_case_rows.csv": "a8bd5c3486c96d741910dec4e2a539d80af0db4271128e405dc5fc4a4e99cf2f"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "figure_id": "fig5",
+  "title": "Sensor Noise Sweeps and Out-of-Catalog Misspecified Closure Safety Frontier",
+  "palette": "Okabe-Ito",
+  "source_sha256": "c09f3c35904c3751eb606e13aff36783c1d4314ffec05fe32bdd4f1351c69fe8",
+  "upstream_sources": {
+    "stress_noise_eta_sweep.csv": "635c49837e1d35317d27bb72eadeafb4c227530db5e849dac326ff727d0623d1",
+    "stress_misspecified_closure.csv": "0dd791b958282fffda675c3a5af42f1004c114dade97e6179684755827dbdcd0"
+  }
+}

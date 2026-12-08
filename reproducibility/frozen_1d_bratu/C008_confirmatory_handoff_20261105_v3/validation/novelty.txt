@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "warnings": [
+    "Unresolved collision risks remain; manuscript novelty wording must be scoped accordingly."
+  ]
+}

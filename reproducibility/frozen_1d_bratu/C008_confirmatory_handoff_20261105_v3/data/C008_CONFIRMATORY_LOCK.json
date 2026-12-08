@@ -1,0 +1,8 @@
+{
+  "status": "FROZEN_CONFIRMATORY_LOCK_OPENED_FOR_SINGLE_EXECUTION",
+  "config_sha256": "bfd0d7f81d2665ac2902c094aaea3bb66cb991d250ff931986cf5fc1ed5ce62b",
+  "case_count": 120,
+  "case_digest": "53d78596e308b2b00040cb87d7c625eaa6322007c3cc995d871abd8d0c7065ef",
+  "opened_at_utc": "2026-11-05T12:00:00Z",
+  "reuse_policy": "single confirmatory opening; any redesign demotes this run and requires a new explicit lock"
+}

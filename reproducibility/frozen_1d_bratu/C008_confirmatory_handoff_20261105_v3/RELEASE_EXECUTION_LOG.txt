@@ -1,0 +1,7 @@
+Observed execution log
+- pytest -q tests: 3 passed
+- pilot_v1: initial control-sign error exposed infeasible high-branch behavior; repair was documented and pilot_v3 passed
+- confirmatory_v1: main gates passed but paired cost statistic was NaN; demoted and retained as negative analysis evidence
+- confirmatory_v2: 120 fresh balanced cases; coverage 1.0, branch recall 1.0, proposed violation 0, point violation 0.5
+- independent solve_bvp audit: max absolute error 5.67e-11
+- MATLAB R2026b: F1 safety/cost figure exported as vector PDF/SVG and PNG preview

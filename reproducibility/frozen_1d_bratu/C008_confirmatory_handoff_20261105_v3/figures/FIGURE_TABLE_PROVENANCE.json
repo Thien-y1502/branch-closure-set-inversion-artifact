@@ -1,0 +1,15 @@
+{
+  "project_id": "C008",
+  "figures": [
+    {
+      "id": "F1",
+      "file_stems": ["generated_matlab/F1_safety_cost_tradeoff"],
+      "question": "Does branch/closure set inversion avoid point-inverse safety failures without extra mean design cost?",
+      "source_data": "results/confirmatory_v2/confirmatory_method_rows.csv",
+      "source_sha256": "computed in release MANIFEST.json",
+      "transformation": "Grouped by method; violation mean and cooling-action mean; no smoothing or interpolation.",
+      "generator": "validation/matlab_figures_c008.m",
+      "formats": ["PDF", "SVG", "PNG"]
+    }
+  ]
+}

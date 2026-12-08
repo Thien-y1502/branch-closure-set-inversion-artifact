@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "warnings": [
+    "19/20 literature records are marked VERIFIED."
+  ]
+}

@@ -1,0 +1,1 @@
+Conservatism-versus-safety Pareto trade-off and parameter-level cooling action curves across 1D and 2D benchmarks. Panel (a) plots mean normalized action against safety violation rate, placing set-valued inversion directly beside the truth-informed oracle at zero violations. Panel (b) shows mean cooling action across the six balanced generating theta levels in 1D and 2D.

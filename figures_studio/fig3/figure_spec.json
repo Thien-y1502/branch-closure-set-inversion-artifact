@@ -1,0 +1,10 @@
+{
+  "figure_id": "fig3",
+  "title": "1D Design Action Empirical CDF and Candidate-Set Cardinality Breakdown",
+  "palette": "Okabe-Ito",
+  "source_sha256": "d23b07a3c042f20da44e0666106d37445513e45b13aafdde22784712f02323e9",
+  "upstream_sources": {
+    "confirmatory_case_rows.csv": "a8bd5c3486c96d741910dec4e2a539d80af0db4271128e405dc5fc4a4e99cf2f",
+    "confirmatory_method_rows.csv": "6cce1a5540f17b9cedf2472f516dc358d8e983790ee2b46626b459e9c4ecd184"
+  }
+}

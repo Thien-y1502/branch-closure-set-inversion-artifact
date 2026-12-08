@@ -1,0 +1,10 @@
+{
+  "figure_id": "fig4",
+  "title": "Conditional Safety Violation Rates Across 1D and 2D Bratu Benchmarks",
+  "palette": "Okabe-Ito",
+  "source_sha256": "c96ecabe324d54aaa5e24e897e3a61cf088240d6e8fc4f06ff388582971b03c4",
+  "upstream_sources": {
+    "confirmatory_method_rows.csv": "6cce1a5540f17b9cedf2472f516dc358d8e983790ee2b46626b459e9c4ecd184",
+    "bratu_2d_method_rows.csv": "7a690790c19787173c96a95d1c64de394ec9829bd0e6fa91009f6b81372c8665"
+  }
+}

@@ -1,0 +1,209 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, fit, backgrounds}
+
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiBlueBg}{HTML}{EFF6FB}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{oiGreenBg}{HTML}{EEF8F4}
+\definecolor{oiOrange}{HTML}{D55E00}
+\definecolor{oiOrangeBg}{HTML}{FDF2EB}
+\definecolor{oiPurple}{HTML}{CC79A7}
+\definecolor{oiPurpleBg}{HTML}{FAF1F6}
+\definecolor{oiGold}{HTML}{B87D00}
+\definecolor{oiGoldBg}{HTML}{FDF8EA}
+\definecolor{oiSlate}{HTML}{2C3E50}
+\definecolor{oiSlateBg}{HTML}{F4F6F8}
+
+\newcommand{\btitle}[1]{{\rmfamily\fontsize{9.6}{11.2}\selectfont\bfseries #1}}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\rmfamily\fontsize{9.5}{11.2}\selectfont,
+  >=Stealth,
+  line cap=round,
+  line join=round,
+  oarr/.style={->, line width=1.15pt, rounded corners=3pt},
+  lblpill/.style={
+    font=\rmfamily\fontsize{8.8}{10.2}\selectfont\bfseries,
+    fill=white, inner sep=2.5pt, rounded corners=1.5pt, align=center
+  },
+  box/.style={
+    draw=#1, fill=#1Bg, line width=1.05pt, rounded corners=3.5pt,
+    inner sep=5.5pt, align=center
+  },
+  hdr/.style={
+    font=\rmfamily\fontsize{10.0}{11.8}\selectfont\bfseries, anchor=west
+  },
+  layerframe/.style={
+    draw=#1, fill=#1Bg!38!white, line width=1.10pt, dashed, rounded corners=5pt,
+    inner sep=9pt
+  }
+]
+
+% =====================================================================
+% PANEL (a): FOLD BIFURCATION & CLOSURE EQUIVALENCE (Left)
+% =====================================================================
+\begin{scope}[shift={(0,0)}]
+  \draw[oiSlate!18, line width=0.5pt] (0,0) grid[xstep=1.70, ystep=1.40] (5.865,4.690);
+  \draw[->, oiSlate, line width=1.0pt] (0,0) -- (6.045,0);
+  \node[font=\rmfamily\fontsize{9.5}{11}\selectfont] at (2.933, -0.68) {Effective loading $\lambda = \kappa_c\theta$};
+  \draw[->, oiSlate, line width=1.0pt] (0,0) -- (0,4.870);
+  \node[rotate=90, font=\rmfamily\fontsize{9.5}{11}\selectfont, anchor=south] at (-0.72,2.345) {Uncontrolled peak $P(q)$};
+
+  % Ticks
+  \foreach \lv/\xt in {0.5/0.340, 1.0/1.190, 1.5/2.040, 2.0/2.890, 2.5/3.740, 3.0/4.590, 3.5/5.440} {
+    \draw[oiSlate, line width=0.7pt] (\xt,0) -- (\xt,-0.08) node[below, font=\rmfamily\fontsize{8.8}{10}\selectfont] {\lv};
+  }
+  \foreach \pv/\yt in {0/0.000, 1/1.400, 2/2.800, 3/4.200} {
+    \draw[oiSlate, line width=0.7pt] (0,\yt) -- (-0.08,\yt) node[left, font=\rmfamily\fontsize{8.8}{10}\selectfont] {\pv};
+  }
+
+  % Safety limit L = 1.0 & equiv loading line
+  \draw[oiSlate, dotted, line width=1.15pt] (0,1.400) -- (5.865,1.400);
+  \node[lblpill, text=oiSlate, anchor=south west] at (0.10,1.460) {Safety limit $L=1.0$};
+  \draw[oiGold, dash dot, line width=1.0pt] (2.856,0) -- (2.856,4.690);
+
+  % Analytical Bratu curves
+  \draw[oiBlue, line width=1.85pt] plot[smooth] coordinates {(-0.106,0.043) (-0.075,0.046) (-0.042,0.050) (-0.009,0.053) (0.025,0.057) (0.061,0.061) (0.097,0.065) (0.135,0.069) (0.173,0.073) (0.212,0.078) (0.252,0.082) (0.293,0.087) (0.335,0.092) (0.377,0.097) (0.421,0.102) (0.465,0.107) (0.510,0.112) (0.555,0.118) (0.602,0.123) (0.649,0.129) (0.697,0.135) (0.745,0.140) (0.794,0.146) (0.844,0.153) (0.894,0.159) (0.945,0.165) (0.996,0.172) (1.048,0.178) (1.100,0.185) (1.153,0.192) (1.206,0.199) (1.259,0.206) (1.313,0.213) (1.367,0.220) (1.422,0.228) (1.477,0.235) (1.532,0.243) (1.587,0.251) (1.643,0.258) (1.698,0.266) (1.754,0.275) (1.811,0.283) (1.867,0.291) (1.923,0.299) (1.980,0.308) (2.036,0.316) (2.093,0.325) (2.149,0.334) (2.206,0.343) (2.262,0.352) (2.319,0.361) (2.375,0.370) (2.432,0.380) (2.488,0.389) (2.544,0.399) (2.600,0.408) (2.655,0.418) (2.711,0.428) (2.766,0.438) (2.821,0.448) (2.876,0.458) (2.930,0.468) (2.985,0.478) (3.039,0.489) (3.092,0.499) (3.145,0.510) (3.198,0.521) (3.251,0.531) (3.303,0.542) (3.355,0.553) (3.406,0.564) (3.457,0.575) (3.507,0.587) (3.557,0.598) (3.606,0.609) (3.655,0.621) (3.704,0.632) (3.751,0.644) (3.799,0.656) (3.846,0.668) (3.892,0.679) (3.937,0.691) (3.982,0.704) (4.027,0.716) (4.071,0.728) (4.114,0.740) (4.157,0.753) (4.199,0.765) (4.240,0.778) (4.281,0.790) (4.321,0.803) (4.361,0.816) (4.399,0.828) (4.438,0.841) (4.475,0.854) (4.512,0.867) (4.548,0.881) (4.583,0.894) (4.618,0.907) (4.652,0.920) (4.685,0.934) (4.718,0.947) (4.750,0.961) (4.781,0.974) (4.812,0.988) (4.841,1.002) (4.871,1.015) (4.899,1.029) (4.927,1.043) (4.953,1.057) (4.980,1.071) (5.005,1.085) (5.030,1.100) (5.054,1.114) (5.077,1.128) (5.100,1.142) (5.122,1.157) (5.143,1.171) (5.163,1.186) (5.183,1.200) (5.202,1.215) (5.221,1.230) (5.238,1.245) (5.255,1.259) (5.272,1.274) (5.287,1.289) (5.302,1.304) (5.316,1.319) (5.330,1.334) (5.342,1.349) (5.355,1.364) (5.366,1.380) (5.377,1.395) (5.387,1.410) (5.396,1.426) (5.405,1.441) (5.413,1.457) (5.421,1.472) (5.428,1.488) (5.434,1.503) (5.440,1.519) (5.445,1.535) (5.449,1.550) (5.453,1.566) (5.456,1.582) (5.459,1.598) (5.461,1.614) (5.462,1.630) (5.463,1.646) (5.464,1.662)};
+  \draw[oiPurple, dashed, line width=1.85pt] plot[smooth] coordinates {(2.428,4.437) (2.460,4.409) (2.493,4.382) (2.525,4.354) (2.557,4.326) (2.590,4.299) (2.623,4.271) (2.656,4.244) (2.689,4.216) (2.723,4.189) (2.756,4.161) (2.790,4.134) (2.824,4.107) (2.858,4.079) (2.893,4.052) (2.927,4.024) (2.962,3.997) (2.996,3.970) (3.031,3.942) (3.066,3.915) (3.101,3.888) (3.137,3.860) (3.172,3.833) (3.208,3.806) (3.243,3.779) (3.279,3.751) (3.315,3.724) (3.351,3.697) (3.387,3.670) (3.423,3.643) (3.459,3.616) (3.495,3.588) (3.531,3.561) (3.568,3.534) (3.604,3.507) (3.640,3.480) (3.677,3.453) (3.713,3.426) (3.750,3.399) (3.786,3.372) (3.822,3.346) (3.859,3.319) (3.895,3.292) (3.931,3.265) (3.967,3.238) (4.003,3.212) (4.039,3.185) (4.075,3.158) (4.111,3.131) (4.147,3.105) (4.183,3.078) (4.218,3.052) (4.253,3.025) (4.288,2.999) (4.323,2.972) (4.358,2.946) (4.393,2.919) (4.427,2.893) (4.461,2.867) (4.495,2.840) (4.528,2.814) (4.562,2.788) (4.595,2.762) (4.627,2.736) (4.660,2.709) (4.692,2.683) (4.723,2.657) (4.754,2.631) (4.785,2.605) (4.816,2.580) (4.845,2.554) (4.875,2.528) (4.904,2.502) (4.933,2.476) (4.961,2.451) (4.988,2.425) (5.015,2.400) (5.041,2.374) (5.067,2.349) (5.092,2.323) (5.117,2.298) (5.141,2.273) (5.164,2.247) (5.186,2.222) (5.208,2.197) (5.229,2.172) (5.250,2.147) (5.269,2.122) (5.288,2.097) (5.306,2.072) (5.323,2.048) (5.339,2.023) (5.354,1.998) (5.369,1.974) (5.382,1.949) (5.395,1.925) (5.406,1.901) (5.417,1.876) (5.427,1.852) (5.435,1.828) (5.442,1.804) (5.449,1.780) (5.454,1.756) (5.458,1.732) (5.461,1.709) (5.463,1.685) (5.464,1.662)};
+
+  % Key markers
+  \fill[black] (5.464,1.662) circle (2.7pt);
+  \fill[oiOrange] (2.776,0.374) rectangle (2.936,0.534);
+  \fill[oiGreen] (2.856,4.191) -- (2.766,4.011) -- (2.946,4.011) -- cycle;
+
+  % Orthogonal callouts strictly placed in open areas (ZERO overlap!)
+  \node[box=oiGreen, text width=2.85cm, inner sep=4pt, font=\rmfamily\fontsize{8.8}{10.2}\selectfont, anchor=west] (setcall) at (0.12, 3.192) {
+    \textcolor{oiGreen}{\textbf{Set inverse $\widehat{\mathcal{A}}$}}\\
+    $\hat{d}=0.65 \Rightarrow (1-\hat{d})P \le 1.0$
+  };
+  % Orthogonal |- from setcall.north into marker on upper branch
+  \draw[oarr, oiGreen] (setcall.north) |- (2.716,4.081);
+
+  \node[box=oiOrange, text width=2.72cm, inner sep=3.5pt, font=\rmfamily\fontsize{8.6}{10.0}\selectfont, anchor=east] (ptcall) at (2.636, 0.630) {
+    $\lambda=1.98=\kappa_{\mathrm{M}}(2.2)=\kappa_{\mathrm{B}}(1.8)$\\
+    \textcolor{oiOrange}{\textbf{Point ($d=0$) fails $L$}}
+  };
+  \draw[oarr, oiOrange] (ptcall.east) -- (2.746,0.454);
+
+  % Place Fold callout strictly left of fx so -| arrow enters cleanly from the right!
+  \node[lblpill, text=oiSlate, draw=oiSlate!55, line width=0.6pt, anchor=east] (foldcall) at (5.084,0.868) {
+    Fold $\lambda_*^{(1\mathrm{D})}=3.514$
+  };
+  \draw[oarr, oiSlate] (foldcall.east) -| (5.464,1.552);
+
+  % Compact legend top-right strictly clear of upper branch
+  \node[draw=oiSlate!40, fill=white, rounded corners=2.5pt, inner sep=3.5pt, anchor=north east, align=left, font=\rmfamily\fontsize{8.8}{10.2}\selectfont] at (5.825,4.670) {
+    \textcolor{oiBlue}{\rule[2pt]{10pt}{1.6pt}} Lower ($b=-$)\\
+    \textcolor{oiPurple}{\rule[2pt]{4pt}{1.6pt}\,\rule[2pt]{4pt}{1.6pt}} Upper ($b=+$)
+  };
+
+  \node[hdr, text=oiSlate] (Atitle) at (-0.62, 5.170)
+    {(a) Bratu Fold Bifurcation \& Closure Equivalence};
+  \coordinate (PA_SW) at (-0.95,-0.82);
+  \coordinate (PA_NE) at (6.125,5.240);
+  \begin{scope}[on background layer]
+    \node[layerframe=oiSlate, draw=oiSlate!45, fill=oiSlateBg!22!white, fit=(Atitle)(PA_SW)(PA_NE)] (PanelA) {};
+  \end{scope}
+\end{scope}
+
+% =====================================================================
+% PANEL (b): TWO-LAYER BRANCH- & CLOSURE-AWARE SET INVERSION (Right)
+% =====================================================================
+\coordinate (Bleft) at ($(PanelA.east) + (0.60cm, 0)$);
+
+% Layer 1 (Top): shifted cleanly below Btitle (-1.42cm from PanelA.north!)
+\node[box=oiBlue, text width=2.95cm, minimum height=1.42cm, anchor=north west] (clos)
+  at ($(Bleft |- PanelA.north) + (0.28cm, -1.42cm)$) {
+  \btitle{Closures $\mathcal{C}$}\\[3pt]
+  $\kappa_{\mathrm{M}}=0.90$, $\kappa_{\mathrm{B}}=1.10$\\
+  Bratu 1D/2D \& FK
+};
+
+\node[box=oiBlue, text width=3.20cm, minimum height=1.42cm, right=0.45cm of clos] (cont) {
+  \btitle{Forward Solver}\\[3pt]
+  1D exact, 2D FD, FK\\
+  $b \in \{-,+\},\ \theta \in \Theta_h$
+};
+
+\node[box=oiBlue, text width=3.05cm, minimum height=1.42cm, right=0.45cm of cont] (cat) {
+  \btitle{Catalog $\mathcal{T}$ ($44$)}\\[3pt]
+  Sensors $G(q) \in \mathbb{R}^3$\\
+  Peak field $P(q)$
+};
+
+\draw[oarr, oiBlue] (clos.east) -- (cont.west);
+\draw[oarr, oiBlue] (cont.east) -- (cat.west);
+
+\node[hdr, text=oiBlue] (L1title) at ($(clos.north west) + (0, 0.36cm)$)
+  {Layer 1: Offline Forward Catalog \& Continuation};
+\begin{scope}[on background layer]
+  \node[layerframe=oiBlue, fit=(L1title)(clos)(cont)(cat)] (L1box) {};
+\end{scope}
+
+% Layer 2 (Bottom): plenty of vertical separation & zero overlap with emp box!
+\coordinate (L2topY) at ($(L1box.south) + (0, -0.78cm)$);
+
+\node[box=oiGreen, text width=2.45cm, minimum height=1.60cm, anchor=north west] (sens)
+  at ($(clos.west |- L2topY) + (0, -0.45cm)$) {
+  \btitle{Sensors $y$}\\[3pt]
+  $3$ interior pts\\
+  Noise std $\sigma_\varepsilon$
+};
+
+\node[box=oiGreen, text width=3.15cm, minimum height=1.60cm, right=0.42cm of sens] (gate) {
+  \btitle{Residual Gate $\widehat{\mathcal{A}}$}\\[3pt]
+  $\|G(q)-y\|_\infty \le \eta_{\mathrm{obs}}$\\
+  Retains all $(c,b,\theta)$
+};
+
+\node[box=oiGreen, text width=3.55cm, minimum height=0.86cm, anchor=north west] (nonemp)
+  at ($(gate.east |- gate.north) + (0.56cm, 0.14cm)$) {
+  \btitle{Non-Empty: Robust $\hat{d}$}\\[1.5pt]
+  $\max_{\widehat{\mathcal{A}}}(1-d)(P+\delta_P)\le L$
+};
+
+\node[box=oiOrange, text width=3.55cm, minimum height=0.86cm, below=0.28cm of nonemp] (emp) {
+  \btitle{Empty ($\widehat{\mathcal{A}}=\varnothing$): Fallback}\\[1.5pt]
+  Fail-closed $\hat{d} = 1.0$
+};
+
+\draw[oarr, oiGreen] (sens.east) -- (gate.west);
+
+\coordinate (forkX) at ($(gate.east) + (0.28cm, 0)$);
+\draw[line width=1.15pt, oiSlate] (gate.east) -- (forkX);
+\draw[oarr, oiGreen]  (forkX) |- (nonemp.west);
+\draw[oarr, oiOrange] (forkX) |- (emp.west);
+
+\node[hdr, text=oiGreen] (L2title) at ($(sens.north west) + (0, 0.36cm)$)
+  {Layer 2: Online Gate};
+
+% Place latent note strictly under sens + gate (left of forkX) so it NEVER touches emp!
+\node[font=\rmfamily\fontsize{8.8}{10.2}\selectfont, text=oiSlate, anchor=north west, align=left] (latentnote)
+  at ($(sens.south west) + (0, -0.22cm)$)
+  {Latent $(c_*,b_*,\theta_*)$ hidden online;\\optional peak margin $\delta_P = 2\eta_{\mathrm{obs}}$};
+
+\begin{scope}[on background layer]
+  \node[layerframe=oiGreen, fit=(L2title)(sens)(gate)(nonemp)(emp)(latentnote)] (L2box) {};
+\end{scope}
+
+% STRICT ORTHOGONAL CROSS-LAYER CONNECTOR
+\coordinate (midGapY) at ($(L1box.south)!0.50!(L2box.north)$);
+\draw[oarr, oiSlate, dashed, line width=1.20pt]
+  (cat.south) -- (cat.south |- midGapY) -| (gate.north);
+\node[lblpill, text=oiSlate, draw=oiSlate!60, line width=0.6pt]
+  at ($(cat.south |- midGapY)!0.50!(gate.north |- midGapY)$) {Frozen catalog $G(q),\,P(q)$};
+
+\node[hdr, text=oiSlate] (Btitle) at (Bleft |- Atitle.base)
+  {(b) Two-Layer Branch- \& Closure-Aware Set Inversion};
+\begin{scope}[on background layer]
+  \node[layerframe=oiSlate, draw=oiSlate!45, fill=oiSlateBg!16!white, fit=(Btitle)(L1box)(L2box)] (PanelB) {};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

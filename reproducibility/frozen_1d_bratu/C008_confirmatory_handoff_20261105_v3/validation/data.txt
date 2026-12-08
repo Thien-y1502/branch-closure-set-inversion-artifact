@@ -1,0 +1,25 @@
+{
+  "status": "FAIL",
+  "errors": [
+    "D1: provenance_verified must be true before confirmatory execution.",
+    "D1: leakage check duplicate_near_duplicate is unresolved.",
+    "D1: leakage check selection_on_test is unresolved.",
+    "D1: leakage check train_test_overlap is unresolved.",
+    "D1: leakage check entity_identity_overlap is unresolved.",
+    "D1: leakage check global_preprocessing_fit is unresolved.",
+    "D1: leakage check target_derived_features is unresolved.",
+    "D1: leakage check future_information is unresolved.",
+    "D2: provenance_verified must be true before confirmatory execution.",
+    "D2: leakage check duplicate_near_duplicate is unresolved.",
+    "D2: leakage check selection_on_test is unresolved.",
+    "D2: leakage check train_test_overlap is unresolved.",
+    "D2: leakage check entity_identity_overlap is unresolved.",
+    "D2: leakage check global_preprocessing_fit is unresolved.",
+    "D2: leakage check target_derived_features is unresolved.",
+    "D2: leakage check future_information is unresolved."
+  ],
+  "warnings": [
+    "D1: test split is not marked locked; confirmatory status is at risk.",
+    "D2: test split is not marked locked; confirmatory status is at risk."
+  ]
+}

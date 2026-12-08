@@ -1,0 +1,44 @@
+{
+  "files": [
+    {
+      "path": "bratu_2d_bifurcation_curve.csv",
+      "bytes": 19406,
+      "sha256": "0b690085ec921b187ce6bbcc3341893b5703f902eb33522d562d002f0a6fe412"
+    },
+    {
+      "path": "bratu_2d_case_rows.csv",
+      "bytes": 10156,
+      "sha256": "ac0004a31141d4c931f63bbfe7c9f3d1f49ade504740914a4b1cb900a6f84f4d"
+    },
+    {
+      "path": "bratu_2d_method_rows.csv",
+      "bytes": 33884,
+      "sha256": "7a690790c19787173c96a95d1c64de394ec9829bd0e6fa91009f6b81372c8665"
+    },
+    {
+      "path": "bratu_2d_profiles_lam5p2.csv",
+      "bytes": 161323,
+      "sha256": "347749488941a634810ee3e42529f87b22560d2fa42478e363962868b6f64d2d"
+    },
+    {
+      "path": "bratu_2d_summary_by_method.csv",
+      "bytes": 481,
+      "sha256": "e28ada5321420663d8984594be5e653e6a80c84ddd761cb349cb9a8c97ce3712"
+    },
+    {
+      "path": "stress_misspecified_closure.csv",
+      "bytes": 3883,
+      "sha256": "0dd791b958282fffda675c3a5af42f1004c114dade97e6179684755827dbdcd0"
+    },
+    {
+      "path": "stress_noise_eta_sweep.csv",
+      "bytes": 4399,
+      "sha256": "635c49837e1d35317d27bb72eadeafb4c227530db5e849dac326ff727d0623d1"
+    },
+    {
+      "path": "tier2_master_summary.json",
+      "bytes": 42338,
+      "sha256": "8ae34258b73add26be851b15cf515d4d8830975acfb335720aeb83b12692070f"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "project_id": "C008",
+  "assumptions": [
+    {
+      "id": "A1",
+      "statement": "Each closure/BVP defines sufficiently smooth isolated branches except at explicitly handled folds.",
+      "proof_role": "continuation/local identifiability",
+      "domain_meaning": "Continuation and Jacobians are meaningful.",
+      "testable": true,
+      "plausibility_evidence": "solver and bifurcation diagnostics",
+      "violation_consequence": "Branch certificate invalid",
+      "stress_test": "fold/cusp stress cases",
+      "relaxation_path": "deflation/interval branch-and-bound"
+    },
+    {
+      "id": "A2",
+      "statement": "The declared closure family contains the data-generating effective-property law over the tested regime.",
+      "proof_role": "model-set coverage",
+      "domain_meaning": "Closure uncertainty is bounded by explicit alternatives.",
+      "testable": true,
+      "plausibility_evidence": "experimental property checks",
+      "violation_consequence": "Robust design can miss truth",
+      "stress_test": "leave-one-closure-out and discrepancy",
+      "relaxation_path": "nonparametric discrepancy envelope"
+    },
+    {
+      "id": "A3",
+      "statement": "Observation noise obeys the declared bound/calibration model.",
+      "proof_role": "admissible-set coverage",
+      "domain_meaning": "Sensor uncertainty is not underestimated.",
+      "testable": true,
+      "plausibility_evidence": "calibration/replicate data",
+      "violation_consequence": "Set coverage invalid",
+      "stress_test": "heavy-tail/outlier/noise-correlation tests",
+      "relaxation_path": "robust/contaminated noise set"
+    },
+    {
+      "id": "A4",
+      "statement": "Validated continuation covers all isolated solutions in the compact domain used for certification.",
+      "proof_role": "branch completeness",
+      "domain_meaning": "No branch is silently omitted.",
+      "testable": true,
+      "plausibility_evidence": "interval subdivision and degree/count checks",
+      "violation_consequence": "Certificate is only heuristic",
+      "stress_test": "known multi-branch benchmarks/fold neighborhoods",
+      "relaxation_path": "narrow the certified domain and mark unresolved boxes"
+    },
+    {
+      "id": "A5",
+      "statement": "Stability eigenproblem and sign convention match the transient model.",
+      "proof_role": "stable-branch filter",
+      "domain_meaning": "Selected branch is dynamically meaningful.",
+      "testable": true,
+      "plausibility_evidence": "independent eigen solver/time perturbation",
+      "violation_consequence": "Wrong branch classification",
+      "stress_test": "near-zero eigenvalues and mesh sensitivity",
+      "relaxation_path": "report neutral/inconclusive set"
+    }
+  ]
+}

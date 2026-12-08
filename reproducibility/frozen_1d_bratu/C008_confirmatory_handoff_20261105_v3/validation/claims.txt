@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "warnings": [
+    "claims[0]: contradicting evidence is recorded; manuscript wording must acknowledge or resolve it.",
+    "claims[1]: contradicting evidence is recorded; manuscript wording must acknowledge or resolve it.",
+    "claims[2]: contradicting evidence is recorded; manuscript wording must acknowledge or resolve it.",
+    "claims[3]: contradicting evidence is recorded; manuscript wording must acknowledge or resolve it."
+  ]
+}

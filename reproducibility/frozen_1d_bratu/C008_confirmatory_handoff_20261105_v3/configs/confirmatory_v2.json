@@ -1,0 +1,784 @@
+{
+  "experiment_id": "C008-CONFIRMATORY-v2",
+  "status": "FROZEN_CONFIRMATORY_READY_TO_EXECUTE",
+  "frozen_at_utc": "2026-11-05T13:00:00Z",
+  "parent_v1_status": "demoted_after_analysis_integrity_failure_NaN_paired_gap",
+  "seed_policy": "fresh balanced explicit case list; v1 seeds and result are not reused",
+  "cases": [
+    {
+      "seed": 677532526,
+      "theta": 2.2,
+      "closure_index": 0,
+      "branch": "low"
+    },
+    {
+      "seed": 1574678851,
+      "theta": 2.8,
+      "closure_index": 0,
+      "branch": "low"
+    },
+    {
+      "seed": 1932242451,
+      "theta": 2.2,
+      "closure_index": 0,
+      "branch": "high"
+    },
+    {
+      "seed": 65157217,
+      "theta": 2.6,
+      "closure_index": 1,
+      "branch": "low"
+    },
+    {
+      "seed": 984136091,
+      "theta": 1.8,
+      "closure_index": 0,
+      "branch": "high"
+    },
+    {
+      "seed": 956335371,
+      "theta": 2.8,
+      "closure_index": 0,
+      "branch": "high"
+    },
+    {
+      "seed": 310726898,
+      "theta": 2.6,
+      "closure_index": 0,
+      "branch": "high"
+    },
+    {
+      "seed": 1536902451,
+      "theta": 2.4,
+      "closure_index": 0,
+      "branch": "low"
+    },
+    {
+      "seed": 1364925492,
+      "theta": 2.0,
+      "closure_index": 1,
+      "branch": "high"
+    },
+    {
+      "seed": 336184022,
+      "theta": 1.8,
+      "closure_index": 0,
+      "branch": "high"
+    },
+    {
+      "seed": 850488785,
+      "theta": 2.6,
+      "closure_index": 1,
+      "branch": "low"
+    },
+    {
+      "seed": 420059330,
+      "theta": 2.0,
+      "closure_index": 0,
+      "branch": "high"
+    },
+    {
+      "seed": 1000129884,
+      "theta": 2.2,
+      "closure_index": 1,
+      "branch": "high"
+    },
+    {
+      "seed": 575254239,
+      "theta": 1.8,
+      "closure_index": 0,
+      "branch": "low"
+    },
+    {
+      "seed": 573914394,
+      "theta": 2.6,
+      "closure_index": 1,
+      "branch": "low"
+    },
+    {
+      "seed": 458359390,
+      "theta": 2.8,
+      "closure_index": 0,
+      "branch": "high"
+    },
+    {
+      "seed": 236394118,
+      "theta": 2.2,
+      "closure_index": 0,
+      "branch": "low"
+    },
+    {
+      "seed": 1853003256,
+      "theta": 2.2,
+      "closure_index": 1,
+      "branch": "low"
+    },
+    {
+      "seed": 778918140,
+      "theta": 2.2,
+      "closure_index": 0,
+      "branch": "high"
+    },
+    {
+      "seed": 162370568,
+      "theta": 2.0,
+      "closure_index": 1,
+      "branch": "low"
+    },
+    {
+      "seed": 1794900118,
+      "theta": 2.2,
+      "closure_index": 0,
+      "branch": "low"
+    },
+    {
+      "seed": 1192519421,
+      "theta": 2.0,
+      "closure_index": 0,
+      "branch": "high"
+    },
+    {
+      "seed": 1054638001,
+      "theta": 2.4,
+      "closure_index": 1,
+      "branch": "low"
+    },
+    {
+      "seed": 584505982,
+      "theta": 2.0,
+      "closure_index": 0,
+      "branch": "high"
+    },
+    {
+      "seed": 92039416,
+      "theta": 1.8,
+      "closure_index": 1,
+      "branch": "high"
+    },
+    {
+      "seed": 1460599769,
+      "theta": 2.0,
+      "closure_index": 0,
+      "branch": "high"
+    },
+    {
+      "seed": 1506604821,
+      "theta": 2.6,
+      "closure_index": 1,
+      "branch": "high"
+    },
+    {
+      "seed": 1447870388,
+      "theta": 2.8,
+      "closure_index": 1,
+      "branch": "high"
+    },
+    {
+      "seed": 1896707740,
+      "theta": 2.8,
+      "closure_index": 0,
+      "branch": "low"
+    },
+    {
+      "seed": 1073224640,
+      "theta": 2.8,
+      "closure_index": 1,
+      "branch": "low"
+    },
+    {
+      "seed": 1438217500,
+      "theta": 2.4,
+      "closure_index": 1,
+      "branch": "high"
+    },
+    {
+      "seed": 538172048,
+      "theta": 1.8,
+      "closure_index": 1,
+      "branch": "high"
+    },
+    {
+      "seed": 251281991,
+      "theta": 2.0,
+      "closure_index": 0,
+      "branch": "low"
+    },
+    {
+      "seed": 741752227,
+      "theta": 1.8,
+      "closure_index": 0,
+      "branch": "low"
+    },
+    {
+      "seed": 186942040,
+      "theta": 2.2,
+      "closure_index": 0,
+      "branch": "low"
+    },
+    {
+      "seed": 1724910038,
+      "theta": 2.8,
+      "closure_index": 1,
+      "branch": "high"
+    },
+    {
+      "seed": 761698935,
+      "theta": 2.4,
+      "closure_index": 0,
+      "branch": "high"
+    },
+    {
+      "seed": 1892679201,
+      "theta": 1.8,
+      "closure_index": 1,
+      "branch": "low"
+    },
+    {
+      "seed": 1025738481,
+      "theta": 1.8,
+      "closure_index": 1,
+      "branch": "high"
+    },
+    {
+      "seed": 1898087136,
+      "theta": 1.8,
+      "closure_index": 0,
+      "branch": "low"
+    },
+    {
+      "seed": 715003689,
+      "theta": 2.6,
+      "closure_index": 1,
+      "branch": "high"
+    },
+    {
+      "seed": 1539235368,
+      "theta": 2.2,
+      "closure_index": 1,
+      "branch": "high"
+    },
+    {
+      "seed": 888580343,
+      "theta": 2.8,
+      "closure_index": 1,
+      "branch": "low"
+    },
+    {
+      "seed": 142323421,
+      "theta": 2.6,
+      "closure_index": 1,
+      "branch": "high"
+    },
+    {
+      "seed": 473301822,
+      "theta": 2.8,
+      "closure_index": 1,
+      "branch": "high"
+    },
+    {
+      "seed": 1394292629,
+      "theta": 2.8,
+      "closure_index": 0,
+      "branch": "low"
+    },
+    {
+      "seed": 1410184007,
+      "theta": 2.8,
+      "closure_index": 1,
+      "branch": "low"
+    },
+    {
+      "seed": 1700610692,
+      "theta": 2.4,
+      "closure_index": 1,
+      "branch": "low"
+    },
+    {
+      "seed": 578157444,
+      "theta": 2.6,
+      "closure_index": 0,
+      "branch": "low"
+    },
+    {
+      "seed": 739919178,
+      "theta": 2.8,
+      "closure_index": 0,
+      "branch": "high"
+    },
+    {
+      "seed": 1495913974,
+      "theta": 2.4,
+      "closure_index": 1,
+      "branch": "high"
+    },
+    {
+      "seed": 1168093629,
+      "theta": 2.8,
+      "closure_index": 0,
+      "branch": "low"
+    },
+    {
+      "seed": 1458673788,
+      "theta": 2.0,
+      "closure_index": 1,
+      "branch": "high"
+    },
+    {
+      "seed": 1575607873,
+      "theta": 2.0,
+      "closure_index": 1,
+      "branch": "low"
+    },
+    {
+      "seed": 912692453,
+      "theta": 2.2,
+      "closure_index": 0,
+      "branch": "high"
+    },
+    {
+      "seed": 1297518467,
+      "theta": 2.6,
+      "closure_index": 0,
+      "branch": "low"
+    },
+    {
+      "seed": 1851154586,
+      "theta": 2.4,
+      "closure_index": 1,
+      "branch": "low"
+    },
+    {
+      "seed": 1619322890,
+      "theta": 2.2,
+      "closure_index": 1,
+      "branch": "low"
+    },
+    {
+      "seed": 285083297,
+      "theta": 2.4,
+      "closure_index": 0,
+      "branch": "low"
+    },
+    {
+      "seed": 883888807,
+      "theta": 2.4,
+      "closure_index": 1,
+      "branch": "high"
+    },
+    {
+      "seed": 1018599091,
+      "theta": 1.8,
+      "closure_index": 1,
+      "branch": "high"
+    },
+    {
+      "seed": 1251438696,
+      "theta": 1.8,
+      "closure_index": 1,
+      "branch": "low"
+    },
+    {
+      "seed": 1060208173,
+      "theta": 2.8,
+      "closure_index": 0,
+      "branch": "high"
+    },
+    {
+      "seed": 538351502,
+      "theta": 2.2,
+      "closure_index": 1,
+      "branch": "low"
+    },
+    {
+      "seed": 434969852,
+      "theta": 2.4,
+      "closure_index": 0,
+      "branch": "low"
+    },
+    {
+      "seed": 1006014017,
+      "theta": 2.2,
+      "closure_index": 1,
+      "branch": "high"
+    },
+    {
+      "seed": 864654011,
+      "theta": 2.6,
+      "closure_index": 0,
+      "branch": "high"
+    },
+    {
+      "seed": 612943586,
+      "theta": 2.8,
+      "closure_index": 1,
+      "branch": "low"
+    },
+    {
+      "seed": 816337548,
+      "theta": 2.6,
+      "closure_index": 1,
+      "branch": "low"
+    },
+    {
+      "seed": 74584533,
+      "theta": 2.6,
+      "closure_index": 0,
+      "branch": "low"
+    },
+    {
+      "seed": 35370796,
+      "theta": 2.8,
+      "closure_index": 1,
+      "branch": "high"
+    },
+    {
+      "seed": 509941042,
+      "theta": 2.2,
+      "closure_index": 0,
+      "branch": "high"
+    },
+    {
+      "seed": 614562386,
+      "theta": 2.4,
+      "closure_index": 1,
+      "branch": "high"
+    },
+    {
+      "seed": 1900557819,
+      "theta": 2.2,
+      "closure_index": 1,
+      "branch": "high"
+    },
+    {
+      "seed": 1720540580,
+      "theta": 1.8,
+      "closure_index": 0,
+      "branch": "high"
+    },
+    {
+      "seed": 1369901063,
+      "theta": 2.6,
+      "closure_index": 1,
+      "branch": "high"
+    },
+    {
+      "seed": 357398968,
+      "theta": 2.4,
+      "closure_index": 0,
+      "branch": "high"
+    },
+    {
+      "seed": 1852308740,
+      "theta": 2.0,
+      "closure_index": 0,
+      "branch": "low"
+    },
+    {
+      "seed": 1474208571,
+      "theta": 2.2,
+      "closure_index": 1,
+      "branch": "high"
+    },
+    {
+      "seed": 778075040,
+      "theta": 2.0,
+      "closure_index": 0,
+      "branch": "low"
+    },
+    {
+      "seed": 389854819,
+      "theta": 1.8,
+      "closure_index": 1,
+      "branch": "low"
+    },
+    {
+      "seed": 111188400,
+      "theta": 2.0,
+      "closure_index": 1,
+      "branch": "high"
+    },
+    {
+      "seed": 296354776,
+      "theta": 2.6,
+      "closure_index": 0,
+      "branch": "low"
+    },
+    {
+      "seed": 158544848,
+      "theta": 1.8,
+      "closure_index": 1,
+      "branch": "high"
+    },
+    {
+      "seed": 2079996153,
+      "theta": 1.8,
+      "closure_index": 0,
+      "branch": "low"
+    },
+    {
+      "seed": 892404917,
+      "theta": 2.4,
+      "closure_index": 0,
+      "branch": "high"
+    },
+    {
+      "seed": 264659350,
+      "theta": 2.6,
+      "closure_index": 0,
+      "branch": "high"
+    },
+    {
+      "seed": 1793201106,
+      "theta": 2.8,
+      "closure_index": 1,
+      "branch": "high"
+    },
+    {
+      "seed": 237376591,
+      "theta": 1.8,
+      "closure_index": 1,
+      "branch": "low"
+    },
+    {
+      "seed": 418109003,
+      "theta": 2.8,
+      "closure_index": 0,
+      "branch": "high"
+    },
+    {
+      "seed": 1398105207,
+      "theta": 1.8,
+      "closure_index": 0,
+      "branch": "high"
+    },
+    {
+      "seed": 674138761,
+      "theta": 1.8,
+      "closure_index": 0,
+      "branch": "high"
+    },
+    {
+      "seed": 1041727852,
+      "theta": 2.2,
+      "closure_index": 1,
+      "branch": "low"
+    },
+    {
+      "seed": 1506459311,
+      "theta": 2.4,
+      "closure_index": 0,
+      "branch": "low"
+    },
+    {
+      "seed": 1010828269,
+      "theta": 2.0,
+      "closure_index": 1,
+      "branch": "high"
+    },
+    {
+      "seed": 427743197,
+      "theta": 2.0,
+      "closure_index": 1,
+      "branch": "low"
+    },
+    {
+      "seed": 1013865831,
+      "theta": 2.4,
+      "closure_index": 1,
+      "branch": "low"
+    },
+    {
+      "seed": 1346171939,
+      "theta": 2.2,
+      "closure_index": 0,
+      "branch": "high"
+    },
+    {
+      "seed": 1617710564,
+      "theta": 1.8,
+      "closure_index": 1,
+      "branch": "low"
+    },
+    {
+      "seed": 1867194688,
+      "theta": 2.0,
+      "closure_index": 1,
+      "branch": "high"
+    },
+    {
+      "seed": 2049448566,
+      "theta": 2.6,
+      "closure_index": 1,
+      "branch": "low"
+    },
+    {
+      "seed": 409615532,
+      "theta": 2.4,
+      "closure_index": 1,
+      "branch": "high"
+    },
+    {
+      "seed": 358499026,
+      "theta": 2.4,
+      "closure_index": 0,
+      "branch": "high"
+    },
+    {
+      "seed": 1778664633,
+      "theta": 2.6,
+      "closure_index": 0,
+      "branch": "low"
+    },
+    {
+      "seed": 1526866639,
+      "theta": 2.6,
+      "closure_index": 1,
+      "branch": "high"
+    },
+    {
+      "seed": 617504124,
+      "theta": 2.0,
+      "closure_index": 0,
+      "branch": "low"
+    },
+    {
+      "seed": 652385049,
+      "theta": 2.2,
+      "closure_index": 1,
+      "branch": "low"
+    },
+    {
+      "seed": 1694040496,
+      "theta": 2.8,
+      "closure_index": 0,
+      "branch": "low"
+    },
+    {
+      "seed": 2031036866,
+      "theta": 2.6,
+      "closure_index": 0,
+      "branch": "high"
+    },
+    {
+      "seed": 303863922,
+      "theta": 2.0,
+      "closure_index": 0,
+      "branch": "low"
+    },
+    {
+      "seed": 1679766277,
+      "theta": 2.4,
+      "closure_index": 1,
+      "branch": "low"
+    },
+    {
+      "seed": 1315458253,
+      "theta": 2.0,
+      "closure_index": 0,
+      "branch": "high"
+    },
+    {
+      "seed": 965351274,
+      "theta": 2.6,
+      "closure_index": 0,
+      "branch": "high"
+    },
+    {
+      "seed": 954388144,
+      "theta": 1.8,
+      "closure_index": 0,
+      "branch": "low"
+    },
+    {
+      "seed": 173777491,
+      "theta": 2.0,
+      "closure_index": 1,
+      "branch": "low"
+    },
+    {
+      "seed": 1795905448,
+      "theta": 2.8,
+      "closure_index": 1,
+      "branch": "low"
+    },
+    {
+      "seed": 1554086992,
+      "theta": 2.4,
+      "closure_index": 0,
+      "branch": "low"
+    },
+    {
+      "seed": 400695371,
+      "theta": 2.4,
+      "closure_index": 0,
+      "branch": "high"
+    },
+    {
+      "seed": 2099305814,
+      "theta": 2.2,
+      "closure_index": 0,
+      "branch": "low"
+    },
+    {
+      "seed": 1361130893,
+      "theta": 2.0,
+      "closure_index": 1,
+      "branch": "low"
+    }
+  ],
+  "x_obs": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "theta_grid": [
+    1.8,
+    1.9,
+    2.0,
+    2.1,
+    2.2,
+    2.3,
+    2.4,
+    2.5,
+    2.6,
+    2.7,
+    2.8
+  ],
+  "observation_noise_scale": 0.004,
+  "observation_bound_eta": 0.012,
+  "design_grid": [
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    1.0
+  ],
+  "peak_limit": 1.0,
+  "rules": {
+    "coverage_min": 0.9,
+    "branch_recall_min": 0.9,
+    "proposed_violation_max": 0.05,
+    "proposed_not_worse_point": true,
+    "proposed_not_worse_single_closure": true,
+    "solver_error_max": 0.0001,
+    "false_branch_rate_report_only": true
+  },
+  "statistics": "Wilson 95% intervals for coverage/violation; paired case-level cost differences merged by case_index; no post-hoc tuning.",
+  "reuse_policy": "single confirmatory opening; any redesign demotes this run and requires a new explicit lock"
+}

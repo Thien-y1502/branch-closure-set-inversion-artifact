@@ -1,0 +1,94 @@
+{
+  "status": "PASS_WITH_EXPECTED_DATA_GATE_FAILURE",
+  "unexpected": [],
+  "checks": [
+    {
+      "validator": "validate_literature_ledger.py",
+      "artifact": "ledgers/literature_ledger.json",
+      "return_code": 0,
+      "expected_return_code": 0,
+      "as_expected": true,
+      "interpretation": "STRUCTURAL_VALIDATION"
+    },
+    {
+      "validator": "validate_novelty_ledger.py",
+      "artifact": "ledgers/novelty_ledger.json",
+      "return_code": 0,
+      "expected_return_code": 0,
+      "as_expected": true,
+      "interpretation": "STRUCTURAL_VALIDATION"
+    },
+    {
+      "validator": "validate_assumption_ledger.py",
+      "artifact": "ledgers/assumption_ledger.json",
+      "return_code": 0,
+      "expected_return_code": 0,
+      "as_expected": true,
+      "interpretation": "STRUCTURAL_VALIDATION"
+    },
+    {
+      "validator": "validate_formula_code_map.py",
+      "artifact": "ledgers/formula_code_map.json",
+      "return_code": 0,
+      "expected_return_code": 0,
+      "as_expected": true,
+      "interpretation": "STRUCTURAL_VALIDATION"
+    },
+    {
+      "validator": "validate_data_audit.py",
+      "artifact": "ledgers/data_audit.json",
+      "return_code": 1,
+      "expected_return_code": 1,
+      "as_expected": true,
+      "interpretation": "INTENTIONAL_PREEXECUTION_FAIL: data not acquired; provenance, split hash and leakage checks unresolved"
+    },
+    {
+      "validator": "validate_experiment_contract.py",
+      "artifact": "experiment_contract.json",
+      "return_code": 0,
+      "expected_return_code": 0,
+      "as_expected": true,
+      "interpretation": "STRUCTURAL_VALIDATION"
+    },
+    {
+      "validator": "audit_metric_registry.py",
+      "artifact": "ledgers/metric_registry.json",
+      "return_code": 0,
+      "expected_return_code": 0,
+      "as_expected": true,
+      "interpretation": "STRUCTURAL_VALIDATION"
+    },
+    {
+      "validator": "validate_claim_ledger.py",
+      "artifact": "ledgers/claim_ledger.json",
+      "return_code": 0,
+      "expected_return_code": 0,
+      "as_expected": true,
+      "interpretation": "STRUCTURAL_VALIDATION"
+    },
+    {
+      "validator": "audit_reviewer_issue_ledger.py",
+      "artifact": "ledgers/reviewer_issue_ledger.json",
+      "return_code": 0,
+      "expected_return_code": 0,
+      "as_expected": true,
+      "interpretation": "STRUCTURAL_VALIDATION"
+    },
+    {
+      "validator": "validate_research_state.py",
+      "artifact": "ledgers/research_state.json",
+      "return_code": 0,
+      "expected_return_code": 0,
+      "as_expected": true,
+      "interpretation": "STRUCTURAL_VALIDATION"
+    },
+    {
+      "validator": "validate_reproducibility_manifest.py",
+      "artifact": "ledgers/reproducibility_manifest.json",
+      "return_code": 0,
+      "expected_return_code": 0,
+      "as_expected": true,
+      "interpretation": "STRUCTURAL_VALIDATION"
+    }
+  ]
+}

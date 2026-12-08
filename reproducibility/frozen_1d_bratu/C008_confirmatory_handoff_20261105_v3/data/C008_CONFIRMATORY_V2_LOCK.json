@@ -1,0 +1,9 @@
+{
+  "status": "FROZEN_CONFIRMATORY_LOCK_OPENED_FOR_SINGLE_EXECUTION",
+  "config_sha256": "a421648e626a93a97c97dc716f1fcf2f595dd46ecc72716307e63aac1b738c82",
+  "case_count": 120,
+  "case_digest": "50fa873c9775a1e861c52310c81515759eb0aed5e8c5fa95731f7a0c8fe3fc0a",
+  "opened_at_utc": "2026-11-05T13:00:00Z",
+  "parent_v1_status": "demoted_after_analysis_integrity_failure_NaN_paired_gap",
+  "reuse_policy": "single confirmatory opening; any redesign demotes this run and requires a new explicit lock"
+}
