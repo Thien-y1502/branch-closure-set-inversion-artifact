@@ -7,13 +7,14 @@ import matplotlib.pyplot as plt
 sys.path.insert(0, r"<LOCAL_WORKSPACE_REDACTED>")
 import q1_figure_kit as qk
 
-qk.apply_style("ieee_journal", base_font=9.5, title_font=10.0, tick_font=9.0, legend_font=9.0)
+qk.apply_style("ieee_journal", base_font=9.5, title_font=10.0, tick_font=9.0, legend_font=8.8)
 HERE = Path(__file__).resolve().parent
 PAPER = HERE.parents[1]
 DATA = HERE / "plot_data.csv"
 df = pd.read_csv(DATA)
 
-fig, axs = plt.subplots(1, 3, figsize=(7.16, 3.05), constrained_layout=True)
+fig, axs = plt.subplots(1, 3, figsize=(8.2, 3.95))
+fig.subplots_adjust(wspace=0.32, top=0.66, bottom=0.17, left=0.07, right=0.985)
 
 specs = [
     ("1D Low", "1d_low", qk.OI["blue"], "-"),
@@ -35,9 +36,9 @@ axs[0].set_xlim(0.10, 1.04)
 axs[0].set_ylim(0.0, 5.10)
 axs[0].set_xlabel(r"Normalized loading $\lambda / \lambda_*$")
 axs[0].set_ylabel(r"Uncontrolled peak $P$")
-axs[0].set_title("(a) 1D, 2D & FK Fold Curves")
+axs[0].set_title("(a) 1D, 2D & FK Fold Curves", pad=54)
 qk.style_axes(axs[0])
-axs[0].legend(loc="upper left", ncol=2, fontsize=8.8, columnspacing=0.55, handlelength=1.3, borderpad=0.22)
+axs[0].legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, fontsize=8.6, columnspacing=0.55, handlelength=1.3, frameon=True)
 
 pb = df[df["panel"] == "b"]
 for lbl, ser, col, ls in specs:
@@ -48,9 +49,9 @@ axs[1].set_xlim(0.45, 1.02)
 axs[1].set_ylim(0.08, 95.0)
 axs[1].set_xlabel(r"Normalized loading $\lambda / \lambda_*$")
 axs[1].set_ylabel(r"Sensitivity $|dP / d\lambda|$")
-axs[1].set_title("(b) Fold Sensitivity Blowup")
+axs[1].set_title("(b) Fold Sensitivity Blowup", pad=54)
 qk.style_axes(axs[1])
-axs[1].legend(loc="upper left", ncol=2, fontsize=8.8, columnspacing=0.55, handlelength=1.3, borderpad=0.22)
+axs[1].legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, fontsize=8.6, columnspacing=0.55, handlelength=1.3, frameon=True)
 
 pc = df[df["panel"] == "c"]
 low_p = pc[pc["series"] == "2d_prof_low"].sort_values("x")
@@ -64,9 +65,9 @@ axs[2].set_xlim(0.0, 1.0)
 axs[2].set_ylim(0.0, 4.15)
 axs[2].set_xlabel(r"Diagonal $x=y$")
 axs[2].set_ylabel(r"2D field $u(x,x)$ ($\lambda=5.2$)")
-axs[2].set_title("(c) 2D Branch Profiles")
+axs[2].set_title("(c) 2D Branch Profiles", pad=54)
 qk.style_axes(axs[2])
-axs[2].legend(loc="upper right", fontsize=8.8, borderpad=0.22)
+axs[2].legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, fontsize=8.5, columnspacing=0.55, handlelength=1.3, frameon=True)
 
 qk.export_figure(
     fig, HERE, "fig2",
@@ -74,5 +75,5 @@ qk.export_figure(
     source_csvs=[DATA],
     preset="ieee_journal",
     dpi=600,
-    notes="V2 STIX serif 3-panel fold curves (1D Bratu, 2D Bratu, FK thermal), sensitivity blowup, and 2D spatial profiles.",
+    notes="V2 STIX serif 3-panel fold curves (1D Bratu, 2D Bratu, FK thermal), sensitivity blowup, and 2D spatial profiles with external top legends.",
 )

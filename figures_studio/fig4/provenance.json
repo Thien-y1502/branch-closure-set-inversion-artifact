@@ -2,20 +2,20 @@
   "stem": "fig4",
   "preset": "ieee_journal",
   "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-08T17:36:22.239561+00:00",
+  "generated_utc": "2026-12-09T03:10:07.172341+00:00",
   "dpi_png": 600,
   "outputs": {
     "pdf": {
       "file": "fig4.pdf",
-      "sha256": "2f2cdc34987346d2cfa8a1fd0e3fc2c7406fbcc06df1b83e59bfb7bfd17239fb"
+      "sha256": "96df5755baf8a951fc4bc51ba51e3251d610225e35855b59e2f6e2bf6134cda8"
     },
     "svg": {
       "file": "fig4.svg",
-      "sha256": "3979250ff0d5f1727ca1b101978c21ef5162aeea92422f25a8a0e24a0fbb35b2"
+      "sha256": "6a43bf94b38096fd254d1d8b6f9ae030ac8d464887c2921bcebe04c07fd10c79"
     },
     "png": {
       "file": "fig4.png",
-      "sha256": "82c5847e09392e6a2b194ad21e3824f0fb4616804be5ccbdb3eb1ded316ab801"
+      "sha256": "af1cd54899cccfd6aeb4ca3af113f7212c0ccd63791c2781b4f9ace55db55ed6"
     }
   },
   "source_csvs": [
@@ -24,5 +24,5 @@
       "sha256": "43527fdcead83e1c4545525e1d6199e695bdb0826b6c8f1bfd8cd091541e7c17"
     }
   ],
-  "notes": "V2 STIX serif 3-panel violation comparison (1D Bratu, 2D Bratu, FK thermal) with ortho_callout."
+  "notes": "V2 STIX serif 3-panel violation comparison (1D Bratu, 2D Bratu, FK thermal) with external top legend."
 }

@@ -2,20 +2,20 @@
   "stem": "fig3",
   "preset": "ieee_journal",
   "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-08T17:36:19.825033+00:00",
+  "generated_utc": "2026-12-09T03:10:03.921136+00:00",
   "dpi_png": 600,
   "outputs": {
     "pdf": {
       "file": "fig3.pdf",
-      "sha256": "c126403b4a52b6cbfcd4d4b3cff50e5efdd40eb5072ee1b05f071128368c3a42"
+      "sha256": "3e16625458b7d675ed02d2ab4c05495f03ba825402af73b095211e8e9bd10f03"
     },
     "svg": {
       "file": "fig3.svg",
-      "sha256": "8b7d6f86bcdc5908fa60e21183fcb5a35ad0dc2064ba9492f2619ab7f4c21ff2"
+      "sha256": "33e5f7d6bcbff5c7fd0324a968b0b343740e2b2590b1d84b8d5d14afa5a470a1"
     },
     "png": {
       "file": "fig3.png",
-      "sha256": "7bab62a320567f3e70ee20d132b0f1e00958d26a2677b6324ebfc440d392f14b"
+      "sha256": "073c7802f8a13744867e0565f61ac1afea9099a628804adb86f52850da015418"
     }
   },
   "source_csvs": [
@@ -24,5 +24,5 @@
       "sha256": "d23b07a3c042f20da44e0666106d37445513e45b13aafdde22784712f02323e9"
     }
   ],
-  "notes": "V2 STIX serif 1D ECDF and candidate-set cardinality with clean pill labels."
+  "notes": "V2 STIX serif 1D ECDF and candidate-set cardinality with external top legends."
 }

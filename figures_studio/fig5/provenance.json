@@ -2,20 +2,20 @@
   "stem": "fig5",
   "preset": "ieee_journal",
   "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-08T17:36:25.108601+00:00",
+  "generated_utc": "2026-12-09T03:10:10.680043+00:00",
   "dpi_png": 600,
   "outputs": {
     "pdf": {
       "file": "fig5.pdf",
-      "sha256": "3e00ef89dd021625afbdda7f0723e7f35531b9a88d0d3f2c339c03238ee144ad"
+      "sha256": "bfd93f2b5cbbf74ab8a1a1d87e3c2bcaea52ae3c87b2d2699eac47dc0ace8ba1"
     },
     "svg": {
       "file": "fig5.svg",
-      "sha256": "6df5fea0bca75774791bb125220cf63f1fd185217f8089f60c7c902119317cea"
+      "sha256": "51f6626169c949108c04437f5c4241fd0df7c9f8d1b7931f470f5fe8e82d9de2"
     },
     "png": {
       "file": "fig5.png",
-      "sha256": "6dbc427340594fcab3588b52d974a0c1520dd2ee07ecb4e8ddfbd52bcc5ba848"
+      "sha256": "ec50ac1bb718300114695c9a03023732289e686012bde4421d4be4a353bb9237"
     }
   },
   "source_csvs": [
@@ -24,5 +24,5 @@
       "sha256": "eac5ff78ee9bd5f986ee8578de259e889d61ed1c44b161edd17590a473c88155"
     }
   ],
-  "notes": "V2 STIX serif stress tests across 1D Bratu, 2D Bratu, and FK thermal; lifted 4.8pt legend to >=8.8pt cleanly above data."
+  "notes": "V2 STIX serif stress tests across 1D Bratu, 2D Bratu, and FK thermal with external top legends."
 }

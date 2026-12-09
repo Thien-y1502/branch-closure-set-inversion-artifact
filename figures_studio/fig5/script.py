@@ -4,16 +4,17 @@ from pathlib import Path
 import pandas as pd
 import matplotlib.pyplot as plt
 
-sys.path.insert(0, r"D:\\AI_WORK\\Fix_paper\\Q1_UPGRADE_202612\\_SHARED_Q1_STUDIO_V2")
+sys.path.insert(0, r"<LOCAL_WORKSPACE_REDACTED>")
 import q1_figure_kit as qk
 
-qk.apply_style("ieee_journal", base_font=9.5, title_font=10.0, tick_font=9.0, legend_font=9.0)
+qk.apply_style("ieee_journal", base_font=9.5, title_font=10.0, tick_font=9.0, legend_font=8.6)
 HERE = Path(__file__).resolve().parent
 PAPER = HERE.parents[1]
 DATA = HERE / "plot_data.csv"
 df = pd.read_csv(DATA)
 
-fig, axs = plt.subplots(1, 3, figsize=(7.16, 3.30), constrained_layout=True)
+fig, axs = plt.subplots(1, 3, figsize=(8.4, 4.10))
+fig.subplots_adjust(wspace=0.33, top=0.67, bottom=0.16, left=0.07, right=0.985)
 
 pa = df[df["panel"] == "a"]
 for lbl, ser, col, ls, mk in [
@@ -33,11 +34,11 @@ axs[0].set_xticklabels([".002", ".004", ".008", ".016", ".032"])
 axs[0].xaxis.set_minor_formatter(plt.NullFormatter())
 axs[0].set_xlabel(r"Noise $\sigma_\varepsilon$ ($\eta=0.012$)")
 axs[0].set_ylabel("Rate (%)")
-axs[0].set_title(r"(a) Fixed-$\eta$ Noise")
+axs[0].set_title(r"(a) Fixed-$\eta$ Noise", pad=54)
 axs[0].set_yticks([0, 25, 50, 75, 100])
-axs[0].set_ylim(-5, 158)
+axs[0].set_ylim(-5, 108)
 qk.style_axes(axs[0])
-axs[0].legend(loc="upper center", ncol=2, fontsize=8.8, columnspacing=0.5, handlelength=1.2, borderpad=0.2)
+axs[0].legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, fontsize=8.5, columnspacing=0.5, handlelength=1.2, frameon=True)
 
 pb = df[df["panel"] == "b"]
 for lbl, ser, col, ls, mk in [
@@ -51,10 +52,10 @@ for lbl, ser, col, ls, mk in [
     axs[1].plot(g["x"], g["y"], color=col, ls=ls, marker=mk, ms=4.2 if mk else None, lw=1.55, label=lbl)
 axs[1].set_xlabel(r"Tolerance $\eta_{\mathrm{obs}}=3\sigma_\varepsilon$")
 axs[1].set_ylabel(r"Gap $R(\widehat{\mathcal{A}})-d_{\mathrm{oracle}}$")
-axs[1].set_title(r"(b) Conservatism Bound")
-axs[1].set_ylim(-0.02, 0.44)
+axs[1].set_title(r"(b) Conservatism Bound", pad=54)
+axs[1].set_ylim(-0.02, 0.38)
 qk.style_axes(axs[1])
-axs[1].legend(loc="upper left", fontsize=8.8, handlelength=1.3, borderpad=0.2)
+axs[1].legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, fontsize=8.5, columnspacing=0.45, handlelength=1.2, frameon=True)
 
 pc = df[df["panel"] == "c"]
 for lbl, ser, col, ls, mk in [
@@ -70,11 +71,11 @@ axs[2].axvline(0.90, color=qk.OI["grey"], ls=":", lw=0.85)
 axs[2].axvline(1.10, color=qk.OI["grey"], ls=":", lw=0.85)
 axs[2].set_xlabel(r"True closure $\kappa_*$")
 axs[2].set_ylabel("Fallback / Viol. (%)")
-axs[2].set_title(r"(c) Out-of-Catalog $\kappa_*$")
+axs[2].set_title(r"(c) Out-of-Catalog $\kappa_*$", pad=54)
 axs[2].set_yticks([0, 25, 50, 75, 100])
-axs[2].set_ylim(-5, 158)
+axs[2].set_ylim(-5, 108)
 qk.style_axes(axs[2])
-axs[2].legend(loc="upper center", ncol=2, fontsize=8.8, columnspacing=0.45, handlelength=1.1, borderpad=0.2)
+axs[2].legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, fontsize=8.5, columnspacing=0.45, handlelength=1.1, frameon=True)
 
 qk.export_figure(
     fig, HERE, "fig5",
@@ -82,5 +83,5 @@ qk.export_figure(
     source_csvs=[DATA],
     preset="ieee_journal",
     dpi=600,
-    notes="V2 STIX serif stress tests across 1D Bratu, 2D Bratu, and FK thermal; lifted 4.8pt legend to >=8.8pt cleanly above data.",
+    notes="V2 STIX serif stress tests across 1D Bratu, 2D Bratu, and FK thermal with external top legends.",
 )

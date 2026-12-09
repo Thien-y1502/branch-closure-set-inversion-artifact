@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this artifact, please cite the accompanying manuscript and repository."
-title: "Branch-Closure Set Inversion for Elliptic Bratu and Thermal-Runaway Fold Systems — Reproducibility & Figure Artifact"
+title: "Branch-Closure Set Inversion for Elliptic Bratu and Thermal-Runaway Fold Systems: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0) — Reproducibility & Figure Artifact"
 version: "1.0.0"
 date-released: "2026-12-09"
 license: MIT

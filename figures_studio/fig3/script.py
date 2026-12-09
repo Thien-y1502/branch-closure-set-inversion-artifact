@@ -5,16 +5,17 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-sys.path.insert(0, r"D:\\AI_WORK\\Fix_paper\\Q1_UPGRADE_202612\\_SHARED_Q1_STUDIO_V2")
+sys.path.insert(0, r"<LOCAL_WORKSPACE_REDACTED>")
 import q1_figure_kit as qk
 
-qk.apply_style("ieee_journal", base_font=9.5, title_font=10.0, tick_font=9.0, legend_font=9.0)
+qk.apply_style("ieee_journal", base_font=9.5, title_font=10.0, tick_font=9.0, legend_font=8.8)
 HERE = Path(__file__).resolve().parent
 PAPER = HERE.parents[1]
 DATA = HERE / "plot_data.csv"
 df = pd.read_csv(DATA)
 
-fig, axs = plt.subplots(1, 2, figsize=(7.16, 2.95), constrained_layout=True)
+fig, axs = plt.subplots(1, 2, figsize=(8.2, 3.85))
+fig.subplots_adjust(wspace=0.40, top=0.71, bottom=0.17, left=0.08, right=0.985)
 
 pa = df[df["panel"] == "a"]
 styles = {
@@ -33,9 +34,9 @@ axs[0].set_xlim(-0.04, 1.05)
 axs[0].set_ylim(0.0, 1.06)
 axs[0].set_xlabel(r"Normalized cooling action $d$")
 axs[0].set_ylabel("Empirical cumulative fraction")
-axs[0].set_title(r"(a) 1D Action ECDF ($n=120$)")
+axs[0].set_title(r"(a) 1D Action ECDF ($n=120$)", pad=42)
 qk.style_axes(axs[0])
-axs[0].legend(loc="lower right", fontsize=9.0, borderpad=0.3)
+axs[0].legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, fontsize=8.6, columnspacing=0.65, frameon=True)
 
 pb = df[df["panel"] == "b"]
 groups = ["maxwell_low", "maxwell_high", "bruggeman_low", "bruggeman_high"]
@@ -60,12 +61,12 @@ for i, (s_val, d_val) in enumerate(zip(single_counts, double_counts)):
 axs[1].set_yticks(y_pos)
 axs[1].set_yticklabels(labels)
 axs[1].set_xlim(0, 32.5)
-axs[1].set_ylim(-0.55, 4.35)
+axs[1].set_ylim(-0.55, 3.65)
 axs[1].set_xlabel(r"Cases ($n=30$/group; $0$ cross-branch)")
-axs[1].set_title("(b) Candidate-Set Cardinality")
+axs[1].set_title("(b) Candidate-Set Cardinality", pad=42)
 qk.style_axes(axs[1], grid="major")
 axs[1].grid(axis="y", visible=False)
-axs[1].legend(loc="upper center", ncol=2, fontsize=9.0, columnspacing=0.7, borderpad=0.25)
+axs[1].legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, fontsize=8.6, columnspacing=0.6, frameon=True)
 
 qk.export_figure(
     fig, HERE, "fig3",
@@ -73,5 +74,5 @@ qk.export_figure(
     source_csvs=[DATA],
     preset="ieee_journal",
     dpi=600,
-    notes="V2 STIX serif 1D ECDF and candidate-set cardinality with clean pill labels.",
+    notes="V2 STIX serif 1D ECDF and candidate-set cardinality with external top legends.",
 )

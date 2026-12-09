@@ -5,16 +5,17 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-sys.path.insert(0, r"D:\\AI_WORK\\Fix_paper\\Q1_UPGRADE_202612\\_SHARED_Q1_STUDIO_V2")
+sys.path.insert(0, r"<LOCAL_WORKSPACE_REDACTED>")
 import q1_figure_kit as qk
 
-qk.apply_style("ieee_journal", base_font=9.5, title_font=10.0, tick_font=9.0, legend_font=9.0)
+qk.apply_style("ieee_journal", base_font=9.5, title_font=10.0, tick_font=9.0, legend_font=8.9)
 HERE = Path(__file__).resolve().parent
 PAPER = HERE.parents[1]
 DATA = HERE / "plot_data.csv"
 df = pd.read_csv(DATA)
 
-fig, axs = plt.subplots(1, 3, figsize=(7.16, 2.95), sharey=True, constrained_layout=True)
+fig, axs = plt.subplots(1, 3, figsize=(8.0, 3.45), sharey=True)
+fig.subplots_adjust(wspace=0.14, top=0.77, bottom=0.17, left=0.08, right=0.985)
 
 methods = ["proposed_robust", "closure_aware_low", "single_closure_point", "oracle"]
 mlabs = ["Set", "Low", "Point", "Oracle"]
@@ -50,19 +51,25 @@ for idx, (ax, dim) in enumerate(zip(axs, ["1D", "2D", "FK"])):
     ax.set_xticks(x_base)
     ax.set_xticklabels(mlabs)
     ax.set_title(titles[dim])
-    ax.set_ylim(-8, 128)
+    ax.set_ylim(-8, 120)
     ax.set_yticks([0, 25, 50, 75, 100])
     qk.style_axes(ax)
-    qk.ortho_callout(
-        ax, "60/60\n(100%)",
-        xy=(2.15, 100.0), xytext=(0.95, 68.0),
-        color=qk.OI["orange"], mode="hv", fontsize=9.0,
+    qk.add_clean_lateral_callout(
+        ax,
+        xy=(2.15, 100.0),
+        xytext=(1.42, 68.0),
+        text="60/60\n(100%)",
+        color=qk.OI["orange"],
+        side="left",
+        shrinkB=5.5,
+        fontsize=8.8,
+        bold=True,
     )
 
 axs[0].set_ylabel("Violations (%) & 95% CI")
-axs[0].scatter([], [], color="white", edgecolor=qk.OI["slate"], linewidth=1.4, marker="o", s=40, label="Low ($n=60$)")
-axs[0].scatter([], [], color=qk.OI["slate"], edgecolor=qk.OI["slate"], linewidth=1.4, marker="o", s=40, label="High ($n=60$)")
-axs[0].legend(loc="upper left", fontsize=9.0, borderpad=0.25)
+h_low = axs[0].scatter([], [], color="white", edgecolor=qk.OI["slate"], linewidth=1.4, marker="o", s=40, label="Low ($n=60$)")
+h_high = axs[0].scatter([], [], color=qk.OI["slate"], edgecolor=qk.OI["slate"], linewidth=1.4, marker="o", s=40, label="High ($n=60$)")
+qk.place_top_legend(fig, handles=[h_low, h_high], labels=["Low branch ($n=60$)", "High branch ($n=60$)"], ncol=2, y=0.98, fontsize=9.0, top_margin=0.77)
 
 qk.export_figure(
     fig, HERE, "fig4",
@@ -70,5 +77,5 @@ qk.export_figure(
     source_csvs=[DATA],
     preset="ieee_journal",
     dpi=600,
-    notes="V2 STIX serif 3-panel violation comparison (1D Bratu, 2D Bratu, FK thermal) with ortho_callout.",
+    notes="V2 STIX serif 3-panel violation comparison (1D Bratu, 2D Bratu, FK thermal) with external top legend.",
 )
