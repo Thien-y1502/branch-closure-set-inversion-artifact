@@ -23,7 +23,7 @@ benchmark sections, but physical nanofluid validation remains outstanding.
 ```powershell
 pytest -q tests
 python validation/run_confirmatory.py --config configs/confirmatory_v2.json --lock data/C008_CONFIRMATORY_V2_LOCK.json --out results/confirmatory_v2
-& 'C:\Program Files\MATLAB\R2026b\bin\matlab.exe' -batch "run('validation/matlab_figures_c008.m')"
+& '<LOCAL_PATH_SCRUBBED>' -batch "run('validation/matlab_figures_c008.m')"
 ```
 
 The v2 command reproduces the opened lock; it is not a second confirmatory

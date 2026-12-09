@@ -6,11 +6,8 @@
   "license": "MIT",
   "version": "1.0.0",
   "keywords": [
-    "set-inversion",
-    "fold-bifurcation",
-    "bratu",
-    "thermal-runaway",
-    "branch-closure"
+    "reproducibility",
+    "scientific-computing"
   ],
   "creators": [
     {
