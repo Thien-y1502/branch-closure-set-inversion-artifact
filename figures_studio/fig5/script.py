@@ -14,7 +14,7 @@ DATA = HERE / "plot_data.csv"
 df = pd.read_csv(DATA)
 
 fig, axs = plt.subplots(1, 3, figsize=(8.4, 4.10))
-fig.subplots_adjust(wspace=0.33, top=0.67, bottom=0.16, left=0.07, right=0.985)
+fig.subplots_adjust(wspace=0.35, top=0.69, bottom=0.16, left=0.075, right=0.975)
 
 pa = df[df["panel"] == "a"]
 for lbl, ser, col, ls, mk in [
@@ -30,15 +30,15 @@ for lbl, ser, col, ls, mk in [
 axs[0].axvline(0.004, color=qk.OI["grey"], ls=":", lw=0.85)
 axs[0].set_xscale("log")
 axs[0].set_xticks([0.002, 0.004, 0.008, 0.016, 0.032])
-axs[0].set_xticklabels([".002", ".004", ".008", ".016", ".032"])
+axs[0].set_xticklabels(["0.002", "0.004", "0.008", "0.016", "0.032"], rotation=15, ha="right")
 axs[0].xaxis.set_minor_formatter(plt.NullFormatter())
 axs[0].set_xlabel(r"Noise $\sigma_\varepsilon$ ($\eta=0.012$)")
 axs[0].set_ylabel("Rate (%)")
-axs[0].set_title(r"(a) Fixed-$\eta$ Noise", pad=54)
+axs[0].set_title(r"(a) Fixed-$\eta$ Noise")
 axs[0].set_yticks([0, 25, 50, 75, 100])
 axs[0].set_ylim(-5, 108)
 qk.style_axes(axs[0])
-axs[0].legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, fontsize=8.5, columnspacing=0.5, handlelength=1.2, frameon=True)
+qk.place_panel_top_legend(axs[0], ncol=2, fontsize=8.5, pad=6.0, columnspacing=0.95, handlelength=1.2)
 
 pb = df[df["panel"] == "b"]
 for lbl, ser, col, ls, mk in [
@@ -52,30 +52,30 @@ for lbl, ser, col, ls, mk in [
     axs[1].plot(g["x"], g["y"], color=col, ls=ls, marker=mk, ms=4.2 if mk else None, lw=1.55, label=lbl)
 axs[1].set_xlabel(r"Tolerance $\eta_{\mathrm{obs}}=3\sigma_\varepsilon$")
 axs[1].set_ylabel(r"Gap $R(\widehat{\mathcal{A}})-d_{\mathrm{oracle}}$")
-axs[1].set_title(r"(b) Conservatism Bound", pad=54)
+axs[1].set_title(r"(b) Conservatism Bound")
 axs[1].set_ylim(-0.02, 0.38)
 qk.style_axes(axs[1])
-axs[1].legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, fontsize=8.5, columnspacing=0.45, handlelength=1.2, frameon=True)
+qk.place_panel_top_legend(axs[1], ncol=2, fontsize=8.5, pad=6.0, columnspacing=0.80, handlelength=1.2)
 
 pc = df[df["panel"] == "c"]
 for lbl, ser, col, ls, mk in [
-    (r"1D Emp. ($.012$)", "1d_empty_012", qk.OI["blue"], "-", "o"),
-    (r"FK Emp. ($.012$)", "fk_empty_012", qk.OI["purple"], "--", "s"),
-    (r"1D Emp. ($.050$)", "1d_empty_050", qk.OI["green"], "-", "^"),
-    (r"1D Viol. ($.050$)", "1d_viol_050", qk.OI["orange"], "-.", "D"),
+    (r"1D Emp. ($0.012$)", "1d_empty_012", qk.OI["blue"], "-", "o"),
+    (r"FK Emp. ($0.012$)", "fk_empty_012", qk.OI["purple"], "--", "s"),
+    (r"1D Emp. ($0.050$)", "1d_empty_050", qk.OI["green"], "-", "^"),
+    (r"1D Viol. ($0.050$)", "1d_viol_050", qk.OI["orange"], "-.", "D"),
     (r"Buf. Viol. ($\delta_P$)", "1d_buf_viol_050", qk.OI["black"], ":", None),
 ]:
     g = pc[pc["series"] == ser]
     axs[2].plot(g["x"], 100.0 * g["y"], color=col, ls=ls, marker=mk, ms=4.2 if mk else None, lw=1.55, label=lbl)
 axs[2].axvline(0.90, color=qk.OI["grey"], ls=":", lw=0.85)
 axs[2].axvline(1.10, color=qk.OI["grey"], ls=":", lw=0.85)
-axs[2].set_xlabel(r"True closure $\kappa_*$")
+axs[2].set_xlabel(r"True closure $\kappa_{\ast}$")
 axs[2].set_ylabel("Fallback / Viol. (%)")
-axs[2].set_title(r"(c) Out-of-Catalog $\kappa_*$", pad=54)
+axs[2].set_title(r"(c) Out-of-Catalog $\kappa_{\ast}$")
 axs[2].set_yticks([0, 25, 50, 75, 100])
 axs[2].set_ylim(-5, 108)
 qk.style_axes(axs[2])
-axs[2].legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, fontsize=8.5, columnspacing=0.45, handlelength=1.1, frameon=True)
+qk.place_panel_top_legend(axs[2], ncol=2, fontsize=8.5, pad=6.0, columnspacing=0.65, handlelength=1.1, handletextpad=0.25)
 
 qk.export_figure(
     fig, HERE, "fig5",

@@ -65,7 +65,7 @@
 
   % Safety limit L = 1.0 & equiv loading line
   \draw[oiSlate, dotted, line width=1.15pt] (0,1.400) -- (5.865,1.400);
-  \node[lblpill, text=oiSlate, anchor=south west] at (0.10,1.460) {Safety limit $L=1.0$};
+  \node[lblpill, text=oiSlate, anchor=south west] at (0.10,1.490) {Safety limit $L=1.0$};
   \draw[oiGold, dash dot, line width=1.0pt] (2.856,0) -- (2.856,4.690);
 
   % Analytical Bratu curves
@@ -78,35 +78,35 @@
   \fill[oiGreen] (2.856,4.191) -- (2.766,4.011) -- (2.946,4.011) -- cycle;
 
   % Orthogonal callouts strictly placed in open areas (ZERO overlap!)
-  \node[box=oiGreen, text width=2.85cm, inner sep=4pt, font=\rmfamily\fontsize{8.8}{10.2}\selectfont, anchor=west] (setcall) at (0.12, 3.192) {
+  \node[box=oiGreen, text width=2.35cm, inner sep=4pt, font=\rmfamily\fontsize{8.6}{10.0}\selectfont, anchor=west] (setcall) at (0.18, 2.72) {
     \textcolor{oiGreen}{\textbf{Set inverse $\widehat{\mathcal{A}}$}}\\
     $\hat{d}=0.65 \Rightarrow (1-\hat{d})P \le 1.0$
   };
   % Orthogonal |- from setcall.north into marker on upper branch
   \draw[oarr, oiGreen] (setcall.north) |- (2.716,4.081);
 
-  \node[box=oiOrange, text width=2.72cm, inner sep=3.5pt, font=\rmfamily\fontsize{8.6}{10.0}\selectfont, anchor=east] (ptcall) at (2.636, 0.630) {
+  \node[box=oiOrange, text width=2.40cm, inner sep=3.5pt, font=\rmfamily\fontsize{8.3}{9.6}\selectfont, anchor=west] (ptcall) at (0.14, 0.72) {
     $\lambda=1.98=\kappa_{\mathrm{M}}(2.2)=\kappa_{\mathrm{B}}(1.8)$\\
     \textcolor{oiOrange}{\textbf{Point ($d=0$) fails $L$}}
   };
-  \draw[oarr, oiOrange] (ptcall.east) -- (2.746,0.454);
+  \draw[oarr, oiOrange] (ptcall.east) -| (2.856,0.565);
 
-  % Place Fold callout strictly left of fx so -| arrow enters cleanly from the right!
-  \node[lblpill, text=oiSlate, draw=oiSlate!55, line width=0.6pt, anchor=east] (foldcall) at (5.084,0.868) {
-    Fold $\lambda_*^{(1\mathrm{D})}=3.514$
+  % Place Fold callout cleanly below the lower branch in open lower-right area
+  \node[lblpill, text=oiSlate, draw=oiSlate!55, line width=0.6pt, anchor=east] (foldcall) at (5.92,0.34) {
+    Fold $\lambda_{\ast}^{(1\mathrm{D})}=3.514$
   };
-  \draw[oarr, oiSlate] (foldcall.east) -| (5.464,1.552);
+  \draw[oarr, oiSlate] (foldcall.east) -- (6.02,0.34) |- (5.58,1.662);
 
   % Compact legend top-right strictly clear of upper branch
-  \node[draw=oiSlate!40, fill=white, rounded corners=2.5pt, inner sep=3.5pt, anchor=north east, align=left, font=\rmfamily\fontsize{8.8}{10.2}\selectfont] at (5.825,4.670) {
+  \node[draw=oiSlate!40, fill=white, rounded corners=2.5pt, inner sep=3.5pt, anchor=north east, align=left, font=\rmfamily\fontsize{8.6}{10.0}\selectfont] at (6.04,4.68) {
     \textcolor{oiBlue}{\rule[2pt]{10pt}{1.6pt}} Lower ($b=-$)\\
     \textcolor{oiPurple}{\rule[2pt]{4pt}{1.6pt}\,\rule[2pt]{4pt}{1.6pt}} Upper ($b=+$)
   };
 
   \node[hdr, text=oiSlate] (Atitle) at (-0.62, 5.170)
     {(a) Bratu Fold Bifurcation \& Closure Equivalence};
-  \coordinate (PA_SW) at (-0.95,-0.82);
-  \coordinate (PA_NE) at (6.125,5.240);
+  \coordinate (PA_SW) at (-0.95,-0.92);
+  \coordinate (PA_NE) at (6.22,5.260);
   \begin{scope}[on background layer]
     \node[layerframe=oiSlate, draw=oiSlate!45, fill=oiSlateBg!22!white, fit=(Atitle)(PA_SW)(PA_NE)] (PanelA) {};
   \end{scope}
@@ -117,9 +117,9 @@
 % =====================================================================
 \coordinate (Bleft) at ($(PanelA.east) + (0.60cm, 0)$);
 
-% Layer 1 (Top): shifted cleanly below Btitle (-1.42cm from PanelA.north!)
+% Layer 1 (Top): shifted cleanly below Btitle (-1.65cm from PanelA.north!)
 \node[box=oiBlue, text width=2.95cm, minimum height=1.42cm, anchor=north west] (clos)
-  at ($(Bleft |- PanelA.north) + (0.28cm, -1.42cm)$) {
+  at ($(Bleft |- PanelA.north) + (0.28cm, -1.65cm)$) {
   \btitle{Closures $\mathcal{C}$}\\[3pt]
   $\kappa_{\mathrm{M}}=0.90$, $\kappa_{\mathrm{B}}=1.10$\\
   Bratu 1D/2D \& FK
@@ -163,9 +163,9 @@
 };
 
 \node[box=oiGreen, text width=3.55cm, minimum height=0.86cm, anchor=north west] (nonemp)
-  at ($(gate.east |- gate.north) + (0.56cm, 0.14cm)$) {
+  at ($(gate.east |- gate.north) + (0.92cm, 0.14cm)$) {
   \btitle{Non-Empty: Robust $\hat{d}$}\\[1.5pt]
-  $\max_{\widehat{\mathcal{A}}}(1-d)(P+\delta_P)\le L$
+  $\max_{q\in\widehat{\mathcal{A}}}(1-d)(P+\delta_P)\le L$
 };
 
 \node[box=oiOrange, text width=3.55cm, minimum height=0.86cm, below=0.28cm of nonemp] (emp) {
@@ -175,7 +175,7 @@
 
 \draw[oarr, oiGreen] (sens.east) -- (gate.west);
 
-\coordinate (forkX) at ($(gate.east) + (0.28cm, 0)$);
+\coordinate (forkX) at ($(gate.east) + (0.44cm, 0)$);
 \draw[line width=1.15pt, oiSlate] (gate.east) -- (forkX);
 \draw[oarr, oiGreen]  (forkX) |- (nonemp.west);
 \draw[oarr, oiOrange] (forkX) |- (emp.west);
@@ -189,7 +189,8 @@
   {Latent $(c_*,b_*,\theta_*)$ hidden online;\\optional peak margin $\delta_P = 2\eta_{\mathrm{obs}}$};
 
 \begin{scope}[on background layer]
-  \node[layerframe=oiGreen, fit=(L2title)(sens)(gate)(nonemp)(emp)(latentnote)] (L2box) {};
+  \coordinate (L2SE) at ($(emp.south east |- latentnote.south) + (0, -0.04cm)$);
+  \node[layerframe=oiGreen, fit=(L2title)(sens)(gate)(nonemp)(emp)(latentnote)(L2SE)] (L2box) {};
 \end{scope}
 
 % STRICT ORTHOGONAL CROSS-LAYER CONNECTOR

@@ -47,8 +47,7 @@ for idx, (ax, dim) in enumerate(zip(axs, ["1D", "2D", "FK"])):
                 edgecolor=colors[m], linewidth=1.5,
                 marker=markers[m], s=46, zorder=4,
             )
-        ax.plot(x_base + offset, y, color=qk.OI["grey"], ls=ls, lw=0.85, zorder=1)
-    ax.set_xticks(x_base)
+        ax.set_xticks(x_base)
     ax.set_xticklabels(mlabs)
     ax.set_title(titles[dim])
     ax.set_ylim(-8, 120)
@@ -57,7 +56,7 @@ for idx, (ax, dim) in enumerate(zip(axs, ["1D", "2D", "FK"])):
     qk.add_clean_lateral_callout(
         ax,
         xy=(2.15, 100.0),
-        xytext=(1.42, 68.0),
+        xytext=(1.60, 96.0),
         text="60/60\n(100%)",
         color=qk.OI["orange"],
         side="left",
@@ -69,7 +68,7 @@ for idx, (ax, dim) in enumerate(zip(axs, ["1D", "2D", "FK"])):
 axs[0].set_ylabel("Violations (%) & 95% CI")
 h_low = axs[0].scatter([], [], color="white", edgecolor=qk.OI["slate"], linewidth=1.4, marker="o", s=40, label="Low ($n=60$)")
 h_high = axs[0].scatter([], [], color=qk.OI["slate"], edgecolor=qk.OI["slate"], linewidth=1.4, marker="o", s=40, label="High ($n=60$)")
-qk.place_top_legend(fig, handles=[h_low, h_high], labels=["Low branch ($n=60$)", "High branch ($n=60$)"], ncol=2, y=0.98, fontsize=9.0, top_margin=0.77)
+qk.place_top_legend(fig, handles=[h_low, h_high], labels=["Low branch ($n=60$)", "High branch ($n=60$)"], ncol=2, fontsize=9.0)
 
 qk.export_figure(
     fig, HERE, "fig4",

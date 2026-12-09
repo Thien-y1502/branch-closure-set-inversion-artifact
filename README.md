@@ -1,4 +1,4 @@
-# Branch-Closure Set Inversion for Elliptic Bratu and Thermal-Runaway Fold Systems: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)
+# Branch-Closure Set Inversion for Elliptic Bratu and Thermal-Runaway Fold Systems
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 

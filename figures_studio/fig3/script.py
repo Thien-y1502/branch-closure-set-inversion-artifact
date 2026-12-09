@@ -31,12 +31,12 @@ for m, (lab, col, ls, mk) in styles.items():
     axs[0].plot(sub["x"].iloc[idx], sub["y"].iloc[idx], ls="none", marker=mk, ms=4.8, color=col)
 
 axs[0].set_xlim(-0.04, 1.05)
-axs[0].set_ylim(0.0, 1.06)
+axs[0].set_ylim(-0.04, 1.06)
 axs[0].set_xlabel(r"Normalized cooling action $d$")
 axs[0].set_ylabel("Empirical cumulative fraction")
-axs[0].set_title(r"(a) 1D Action ECDF ($n=120$)", pad=42)
+axs[0].set_title(r"(a) 1D Action ECDF ($n=120$)")
 qk.style_axes(axs[0])
-axs[0].legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, fontsize=8.6, columnspacing=0.65, frameon=True)
+qk.place_panel_top_legend(axs[0], ncol=2, fontsize=8.6, pad=6.0, columnspacing=0.65)
 
 pb = df[df["panel"] == "b"]
 groups = ["maxwell_low", "maxwell_high", "bruggeman_low", "bruggeman_high"]
@@ -63,10 +63,10 @@ axs[1].set_yticklabels(labels)
 axs[1].set_xlim(0, 32.5)
 axs[1].set_ylim(-0.55, 3.65)
 axs[1].set_xlabel(r"Cases ($n=30$/group; $0$ cross-branch)")
-axs[1].set_title("(b) Candidate-Set Cardinality", pad=42)
+axs[1].set_title("(b) Candidate-Set Cardinality")
 qk.style_axes(axs[1], grid="major")
 axs[1].grid(axis="y", visible=False)
-axs[1].legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, fontsize=8.6, columnspacing=0.6, frameon=True)
+qk.place_panel_top_legend(axs[1], ncol=2, fontsize=8.6, pad=6.0, columnspacing=0.60)
 
 qk.export_figure(
     fig, HERE, "fig3",
