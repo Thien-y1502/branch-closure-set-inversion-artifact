@@ -1,0 +1,118 @@
+{
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.2.6",
+    "scipy": "1.18.1",
+    "pandas": "3.1.0",
+    "elapsed_seconds": 280.25
+  },
+  "verification": {
+    "bratu_1d": {
+      "lam_crit": 3.513830719125161,
+      "peak_crit": 1.186842168634389,
+      "solve_bvp_err_low": 1.5014656185030617e-12,
+      "solve_bvp_err_high": 8.1556983388964e-13,
+      "interp_err_bound_N80": 0.0001
+    },
+    "bratu_2d": {
+      "lam_crit_n23": 6.805457402397797,
+      "lam_crit_n47": 6.8074704447171115,
+      "lam_crit_n71": 6.807831517989121,
+      "lam_crit_richardson": 6.808120376606729,
+      "sensor_diff_n23_vs_n71_low": 0.00037722127885919665,
+      "sensor_diff_n23_vs_n71_high": 0.003084318946324327,
+      "interp_err_bound_N80": 0.0001760944572667955
+    },
+    "liion_18650_physical_constants": {
+      "R_m": 0.009,
+      "E_a_J_mol": 135080.0,
+      "R_g_J_molK": 8.314462618,
+      "A_sei_s": 1667000000000000.0,
+      "H_sei_J_kg": 257000.0,
+      "W_c_kg_m3": 610.0,
+      "x_sei0": 0.15,
+      "k_r0_W_mK": 0.5,
+      "T_ref_K": 393.15,
+      "Q0_W_m3": 3.92003385e+22,
+      "beta_act_ref": 0.02419922252196254,
+      "dT_FK_ref_K": 9.513924334509573
+    },
+    "liion_18650_regimes": {
+      "Bi_1": {
+        "Bi": 1.0,
+        "h_conv_W_m2K": 55.55555555555556,
+        "lam_crit_n101": 0.5904618347454498,
+        "lam_crit_n201": 0.5904633902073894,
+        "peak_crit_u0": 1.258906383955274,
+        "T0_crit_C": 117.56104942449146,
+        "dT_crit_K": 11.977140081181535,
+        "shoot_bc_res_low": 3.4693504086247273e-07,
+        "shoot_bc_res_high": 5.112357824854641e-06,
+        "shoot_obs_err_low": 1.0542386585932206e-06,
+        "shoot_obs_err_high": 2.1786851999161527e-05,
+        "interp_err_bound_N80": 0.0001
+      },
+      "Bi_4": {
+        "Bi": 4.0,
+        "h_conv_W_m2K": 222.22222222222223,
+        "lam_crit_n101": 1.3234219648759125,
+        "lam_crit_n201": 1.323440157294512,
+        "peak_crit_u0": 1.4180807115826213,
+        "T0_crit_C": 125.69783135488142,
+        "dT_crit_K": 13.491512590224552,
+        "shoot_bc_res_low": 1.622468168560598e-05,
+        "shoot_bc_res_high": 0.000186805152043501,
+        "shoot_obs_err_low": 1.9587705383239395e-05,
+        "shoot_obs_err_high": 0.00026832470651205753,
+        "interp_err_bound_N80": 0.00027527843203173363
+      },
+      "Bi_10": {
+        "Bi": 10.0,
+        "h_conv_W_m2K": 555.5555555555555,
+        "lam_crit_n101": 1.6988457053626083,
+        "lam_crit_n201": 1.6988837036302271,
+        "peak_crit_u0": 1.4653001084868948,
+        "T0_crit_C": 128.28647684814095,
+        "dT_crit_K": 13.940754359492987,
+        "shoot_bc_res_low": 7.00469751909738e-05,
+        "shoot_bc_res_high": 0.0006564333360099539,
+        "shoot_obs_err_low": 7.530778210063094e-05,
+        "shoot_obs_err_high": 0.0007764353202532881,
+        "interp_err_bound_N80": 0.00041061029892514034
+      }
+    }
+  },
+  "theorem6_slopes": {
+    "Bratu_1D": {
+      "alpha_fold": 1.264290586882552,
+      "gamma_sensor": 1.0,
+      "slope_param_to_peak_fold": 0.5009224348645651,
+      "slope_bcsi_peak_fold": 1.0273320908575045,
+      "slope_bcsi_lam_fold": 2.0595983716729602,
+      "slope_bcsi_lam_away": 1.027533716313477
+    },
+    "LiIon_18650_Bi4": {
+      "alpha_fold": 0.29772394907884686,
+      "gamma_sensor": 1.0,
+      "slope_param_to_peak_fold": 0.502912862814369,
+      "slope_bcsi_peak_fold": 1.01947490127279,
+      "slope_bcsi_lam_fold": 2.0393188635491013,
+      "slope_bcsi_lam_away": 1.036827805813389
+    },
+    "cyl18650_h_convergence_order": 2.1471064086135927
+  },
+  "sha256_manifest": {
+    "bratu1d_bifurcation_curve.csv": "efe513dccfad43311919f00f0daf266eb8708e107830e81c0539b56c079fdf55",
+    "bratu2d_bifurcation_curve.csv": "151c471bfc300e727dc3b0aeee1161e39d75a29553c398d6cf14fad96d14505c",
+    "bratu_1d_2d_case_rows.csv": "bb50e2cb4ccb9acdb5ed7a9010a38dfb4d64c4e13b254ca279380f526ecc3101",
+    "cyl18650_bifurcation_curves.csv": "cbc827c2f13c342074c5b97ed7a41552abcbc2e234f543e7e54f50a27641c448",
+    "dimensionality_scaling.csv": "5bd1b84a01745faa68e40ebc6da47ed554684ac24ba1a3d3ccfbf22646e7c91d",
+    "liion_18650_case_rows.csv": "290eab35f96dea5081b69bab85909b5c30fe5a7be4042cc50736ec5147b23a99",
+    "liion_18650_multiparam_case_rows.csv": "59451aad2f601e51de1c126fcc9ad098320850ccf85a168644a5dba9ca68aafe",
+    "master_benchmark_summary.csv": "a61a89a36e5a7c46061449ae98ccc25882fe92df8b52b22179725ea0a0ce0fdd",
+    "stress_misspecified_closure.csv": "6a57c1eb84b572c2e993facaaf3327fec4ebd546cfccee215f4ba26cfca6bee1",
+    "stress_nongaussian_noise.csv": "51cc4eb02b1e9aa784cd0ee2f40102a6005e55afb35a1171cf24b8f9e0aa2dfa",
+    "theorem6_discretization_h2.csv": "7aca924b12dd7227ae60e3c95f1c7b47a6ff569d014be9b9483970aeb27eda15",
+    "theorem6_fold_scaling.csv": "94dc5ed6f740cd643848376aa1162f53913a9acf0021113d668aff20027fc2e5"
+  }
+}

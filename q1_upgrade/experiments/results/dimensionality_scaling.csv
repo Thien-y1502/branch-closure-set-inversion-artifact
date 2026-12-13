@@ -1,0 +1,5 @@
+d_p,parameters,bcsi_tensor_pdes,bcsi_factorized_pdes,pce_deg5_basis_terms,bcsi_tensor_online_ms,bcsi_factorized_online_ms
+1,theta only (1D),80,80,6,0.00628800000413321,0.010283500014338642
+2,"theta, kappa (closure-factorized vs 2D grid)",640,80,21,0.02185900000768015,0.006044500005373266
+3,"theta, kappa, Bi (3D)",5120,640,56,0.12932349996845005,0.022008000014466234
+4,"theta, kappa, Bi, beta_act (4D)",40960,5120,126,1.4811940000072354,0.12185150000732392
