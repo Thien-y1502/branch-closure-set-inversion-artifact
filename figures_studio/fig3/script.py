@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-sys.path.insert(0, r"<LOCAL_PATH_SCRUBBED>")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import q1_figure_kit as qk
 
 qk.apply_style("ieee_journal", base_font=9.5, title_font=10.0, tick_font=9.0, legend_font=8.8)

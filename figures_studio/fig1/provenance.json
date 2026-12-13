@@ -1,22 +1,29 @@
 {
   "stem": "fig1",
-  "renderer": "LaTeX_TikZ_Standalone_Tectonic_0.17.0",
-  "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-09T05:36:34.524602+00:00",
-  "dpi_png": 600,
-  "source_tex": "fig1.tikz.tex",
+  "renderer": "Matplotlib_3.12_STIX_Vector_Script",
+  "style_version": "V4_TopJournal_PrintFontSafe",
+  "generated_utc": "2026-12-13T14:30:33.021975+00:00",
+  "dpi_png": 300,
+  "source_script": "script.py",
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "02049ae4ce3c1193a89dabaded2af13db4b084c3c6002a44ad4a5745f6cfb6e6"
+    }
+  ],
   "outputs": {
     "pdf": {
       "file": "fig1.pdf",
-      "sha256": "1af1614cbaec81066ea51a9867b9af39e222280d0511af36697e6a1d113df251"
-    },
-    "png": {
-      "file": "fig1.png",
-      "sha256": "f3dd1d829f6a262b31a7a9f5d37d6d98422eabd20ffe2578bac97cce6475d794"
+      "sha256": "c1882e3ed6f9de94ad1688d96c34ccd22b909d17d3b3439e82b4a2d5dd996623"
     },
     "svg": {
       "file": "fig1.svg",
-      "sha256": "4f375108026bb6b7c79096e548e897c07439e5648322fea3787424887a30f15d"
+      "sha256": "de30fbba34ea0e0d97e711dd1b5aab967f7427e7bc09cd82bdb11d9b69e91f0c"
+    },
+    "png": {
+      "file": "fig1.png",
+      "sha256": "abc6d0d2e19b1884c3553cdfd5de6f766f0b3766c947058d62d2b1a626103c52"
     }
-  }
+  },
+  "notes": "Print-size calibrated (1:1 at 7.038 in IEEE 0.98\\textwidth) Graphic-Rich Figure 1 with zero curve/spine collisions and >=8.4pt printed typography."
 }
