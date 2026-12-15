@@ -2,6 +2,17 @@
 
 Public reproducibility code, benchmark datasets, and vector figure pipelines for **Branch- and Closure-Aware Set Inversion (BCSI)** across one-dimensional Bratu, two-dimensional planar Bratu, and cylindrical 18650 lithium-ion thermal-runaway boundary-value problems.
 
+## Quick CPU Start (scikit-learn / NumPy / SciPy — No PyTorch Required)
+
+Run the fast (< 5 s) CPU-only verification, `scikit-learn` fold-manifold diagnostic, and summary plot generator using only `numpy`, `scipy`, `scikit-learn`, and `matplotlib`:
+
+```bash
+pip install -r requirements_cpu.txt
+python run_sklearn_repro.py
+```
+
+Generated plots are written to `outputs_cpu/bcsi_sklearn_repro.{pdf,png}`.
+
 ## Quick Start (`q1_upgrade/`)
 
 Install the Python dependencies (tested with Python 3.12):

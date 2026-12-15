@@ -1,0 +1,603 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage{graphicx,booktabs,array,multirow}
+\usepackage{cite,url}
+\usepackage{algorithm,algpseudocode}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calT}{\mathcal{T}}
+\newcommand{\calN}{\mathcal{N}}
+\newcommand{\calS}{\mathcal{S}}
+\newcommand{\calU}{\mathcal{U}}
+
+\begin{document}
+
+\title{Branch- and Closure-Aware Set Inversion for Safety-Constrained Certification in Nonlinear Fold-Bifurcation Thermal Systems}
+
+\author{\IEEEauthorblockN{1\textsuperscript{st} Nguyen Minh Tuan}
+\IEEEauthorblockA{\textit{Quantum Intelligence Algorithms Laboratory}\\
+\textit{Department of Information Security,}\\
+\textit{Faculty of Information Technology,}\\
+\textit{Posts and Telecommunications Institute of Technology,}\\
+Ho Chi Minh City, 70000, Viet Nam\\
+minhtuan@ptit.edu.vn}
+\and
+\IEEEauthorblockN{2\textsuperscript{nd} Bui Phi Hung}
+\IEEEauthorblockA{\textit{Quantum Intelligence Algorithms Laboratory}\\
+\textit{Department of Information Security,}\\
+\textit{Faculty of Information Technology,}\\
+\textit{Posts and Telecommunications Institute of Technology,}\\
+Ho Chi Minh City, 70000, Viet Nam\\
+n23dcat028@student.ptithcm.edu.vn}
+
+\and
+\IEEEauthorblockN{3\textsuperscript{rd} Nguyen Hong Son}
+\IEEEauthorblockA{\textit{Quantum Intelligence Algorithms Laboratory}\\
+\textit{Department of Information Security,}\\
+\textit{Faculty of Information Technology,}\\
+\textit{Posts and Telecommunications Institute of Technology,}\\
+Ho Chi Minh City, 70000, Viet Nam\\
+sonngh@ptit.edu.vn}
+
+\and
+\IEEEauthorblockN{4\textsuperscript{th} Huynh Trong Thua}
+\IEEEauthorblockA{\textit{Quantum Intelligence Algorithms Laboratory}\\
+\textit{Department of Information Security,}\\
+\textit{Faculty of Information Technology,}\\
+\textit{Posts and Telecommunications Institute of Technology,}\\
+Ho Chi Minh City, 70000, Viet Nam\\
+Corresponding author: thuaht@ptit.edu.vn}
+}
+
+\maketitle
+
+\begin{abstract}
+Sparse temperature or heat-flux measurements in nonlinear boundary-value problems can agree with distinct physical closures, multiple solution branches, or nonunique parameter products. A point inverse or single-sheet surrogate that commits early to the lower equilibrium branch can certify an unsafe state as safe even when the sensor residual is negligible. This study develops and benchmarks Branch- and Closure-Aware Set Inversion (BCSI), an arc-length-parameterized set-membership method. BCSI indexes solution manifolds by branch and closure labels and computes exact analytical segment-box intersections online. Six formal results establish fold geometry, closure--parameter rank deficiency, observation-cube separation, finite-catalog and buffered off-catalog safety transfer, monotonicity and oracle parity, peak-bounded conservatism, and fold-sensitivity Hausdorff enclosure scaling. The new scaling theorem proves why parameter-space perturbations of size $\varepsilon$ near a fold turning point induce $O(\sqrt{\varepsilon})$ peak-amplitude blowup. By contrast, sensor-space arc-length set inversion preserves linear $O(\varepsilon + h_{\mathrm{fd}}^2)$ peak width through the turning point and quadratic $O(\varepsilon^2)$ fold-margin localization. All methods share a matched offline budget of $80$ partial differential equation solves across $12$ independent noise seeds ($384$--$576$ cases per benchmark and noise level). BCSI is compared against orthogonal Legendre Polynomial Chaos Expansion (PCE), branch-blind Set Inversion Via Interval Analysis (SIVIA), Bayesian MAP with Laplace approximation, and Adaptive Metropolis Markov Chain Monte Carlo (MCMC). Benchmarks span one-dimensional Bratu ($\lambda_c = 3.51383$), two-dimensional planar Bratu ($\lambda_c = 6.80812$), and a real-parameter cylindrical 18650 lithium-ion thermal-runaway model across convective Biot regimes ($\mathrm{Bi} \in \{1, 4, 10\}$), covering core-measured, non-invasive hidden-core, and joint three-parameter uncertainty. Under bounded industrial thermocouple noise ($\sigma_T \approx 0.15\text{ K}$), BCSI achieves $100.0\%$ parameter and peak containment, outer-enclosure overestimation ratios of $1.003$--$1.013$, $0.00\%$ near-fold branch confusion, $0.00\%$ false-safe events, and $0.12$--$0.22\text{ ms}$ online runtime. By comparison, PCE and Bayesian Laplace incur $50.0\%$--$51.0\%$ false-safe failures ($p < 10^{-42}$). Branch-blind SIVIA inflates enclosure width by $41\times$--$63\times$ with $100\%$ branch confusion and high cooling cost ($0.70$--$0.80$ versus $0.25$--$0.35$). Adaptive MCMC leaves $5.2\%$--$8.6\%$ parameter under-coverage and $1.04\%$--$4.17\%$ continuous false-safe risk at $10.7$--$15.0\text{ ms}$ per case.
+\end{abstract}
+
+\begin{IEEEkeywords}
+nonlinear boundary-value problem, Bratu equation, lithium-ion thermal runaway, fold bifurcation, set inversion, interval analysis, polynomial chaos expansion, Bayesian uncertainty quantification.
+\end{IEEEkeywords}
+
+\section{Introduction}\label{sec:intro}
+
+Nonlinear thermal, combustion, and electrochemical systems often operate near saddle-node (fold) bifurcations where two distinct equilibrium fields coexist under identical external loading and boundary conditions \cite{fk69,hatchard01,kim07}. In cylindrical lithium-ion battery packs and exothermic reactors, internal heat generation follows steep Arrhenius kinetics while heat removal depends on uncertain effective radial thermal conductivity and convective wall cooling \cite{hatchard01,kim07,melcher16,he20}. Practical battery management systems (BMS) observe only a sparse set of thermocouples or surface heat-flux probes subject to bounded calibration error. Sparse observations can match both a low-temperature safe equilibrium and a high-temperature runaway branch, or distinct pairs of conductivity closure and thermal loading. Under such ambiguity, conventional single-branch inversion can silently misclassify an unstable runaway state as safe.
+
+Modern uncertainty quantification and inverse partial differential equation (PDE) methods approach this challenge from four distinct directions. Polynomial Chaos Expansion (PCE) builds fast orthogonal polynomial surrogates over uncertain inputs \cite{xiu02,sudret08}. However, a smooth single-valued polynomial of the loading parameter cannot represent a two-sheeted fold manifold and loses accuracy near the square-root turning-point singularity. Set Inversion Via Interval Analysis (SIVIA) computes guaranteed outer enclosures via recursive box bisection \cite{jaulin93,jaulin01}. Yet a branch-blind interval hull over a multi-valued PDE merges lower and upper sheets into one inflated box, causing severe overestimation and unnecessary emergency shutdowns. Bayesian inverse methods compute posterior distributions via local Laplace approximations or Adaptive Metropolis Markov Chain Monte Carlo (MCMC) \cite{stuart10,haario01}. Local Gaussian curvature breaks down at a singular fold Jacobian and closure ridge, while finite-sample $95\%$ credible intervals retain tail under-coverage and require much higher online runtime. Physics-informed neural networks (PINNs), structure-informed operators, and homotopy-based neural solvers add flexible function approximation for inverse heat transfer and branch discovery \cite{agata26,deguchi25,horsky26,gahlyan26,sanderse25}. Still, low training residuals on one assumed branch do not prevent safety failures when a second branch satisfies the same sparse readings.
+
+The central scientific question is whether explicit branch- and closure-indexed set inversion along a smooth pseudo-arc-length continuation manifold can resolve the trade-off between guaranteed safety and enclosure sharpness under strictly matched PDE query budgets. Addressing this question requires separating structural fold geometry from heuristic regularization. Branch- and Closure-Aware Set Inversion (BCSI) indexes candidate states with discrete closure and branch labels along a nonsingular peak-amplitude coordinate and computes exact analytical segment-box intersections online. This design avoids both single-sheet branch blindness and interval wrapping inflation.
+
+Four contributions organize this paper. First, Section~\ref{sec:theory} establishes six formal analytical results (Theorems~\ref{thm:fold_equiv}, \ref{thm:containment}, \ref{thm:conservatism}, and \ref{thm:fold_scaling}; Propositions~\ref{prop:obstruction} and \ref{prop:monotonicity}). These cover fold geometry, closure--parameter rank deficiency, finite-catalog and off-catalog safety transfer, monotonicity, and peak-bounded conservatism. In addition, Theorem~\ref{thm:fold_scaling} derives exact fold-sensitivity Hausdorff enclosure scaling connecting sensor noise $\varepsilon$ and mesh spacing $h_{\mathrm{fd}}$ to local enclosure width near $\lambda_c$. Second, Section~\ref{sec:design} grounds the theory in three verified fold-bifurcation systems: one-dimensional (1D) exact Bratu ($\lambda_c = 3.51383$), two-dimensional (2D) planar elliptic Bratu ($\lambda_c = 6.80812$ via mesh refinement and Richardson extrapolation), and a real-parameter cylindrical 18650 lithium-ion cell thermal-runaway model. That cell model uses published Arrhenius SEI-decomposition constants \cite{hatchard01,kim07} across forced-air ($\mathrm{Bi}=1$), cold-plate ($\mathrm{Bi}=4$), and direct immersion ($\mathrm{Bi}=10$) cooling boundaries under both core-sensed and non-invasive hidden-core BMS sensing. Third, Section~\ref{sec:results} runs a matched-budget head-to-head benchmark ($N_{\mathrm{eval}} = 80$ PDE solves per regime, $12$ independent noise seeds, $384$--$576$ cases per cell). BCSI is tested against orthogonal Legendre PCE, branch-blind SIVIA, Bayesian MAP with Laplace approximation, and Adaptive Metropolis MCMC. Reported metrics include coverage, outer-enclosure overestimation ratio (OER), near-fold branch confusion, discrete and continuous false-safe rates, cooling cost, runtime, Wilson and paired bootstrap $95\%$ confidence intervals, and paired Wilcoxon signed-rank tests. Fourth, Section~\ref{sec:stress} quantifies stress boundaries under unbounded Gaussian, heavy-tailed Laplace, and Student-$t_3$ noise, as well as out-of-catalog continuous closure misspecification $\kappa_* \in [0.82, 1.18]$. That section also presents an honest parameter-dimension scaling audit ($d_p = 1$ to $4$) showing where BCSI's tensor complexity overtakes sparse surrogates.
+
+\section{Related Work and Positioning}\label{sec:related}
+
+\subsection{Solution Multiplicity, Thermal Runaway, and Nonlinear Solvers}
+Multi-branch equilibria occur widely in combustion, battery thermal abuse, and nonlinear convective transport. Classical Frank--Kamenetskii thermal explosion theory characterizes the critical ignition fold separating subcritical steady states from supercritical thermal runaway \cite{fk69}. For commercial cylindrical 18650 lithium-ion cells, Hatchard et al.\ \cite{hatchard01} and Kim et al.\ \cite{kim07} established standard Arrhenius kinetic constants and anisotropic jellyroll thermal conductivities for SEI, anode, cathode, and electrolyte decomposition. Subsequent studies computed critical cylindrical runaway parameters and experimentally verified Frank--Kamenetskii self-heating ignition thresholds for 18650 cells during storage \cite{melcher16,he20}. In parallel, dual and multi-branch PDE solutions appear in radiative nanofluid and Bratu-type boundary-value problems solved via homotopy-neural detectors \cite{gahlyan26,ahmad26,rooman26,revnic25}, generalized Chebyshev wavelets \cite{alqarni26}, variational obstacle minimization \cite{jabeen26}, fractional transform expansions \cite{hailat26}, and constructive bilinear or softmax neural representations \cite{tuanbnn25,tuanpdeam24,tuansoftmax25,tuanthermal25}. Those works focus on forward solution discovery and accuracy rather than inverse decision certification under bounded sensor noise.
+
+\subsection{Surrogate, Interval, Bayesian, and Neural PDE Inversion}
+Uncertainty quantification in inverse PDE problems spans surrogate, set-membership, Bayesian, and physics-informed neural approaches. Orthogonal Polynomial Chaos Expansions approximate smooth parameter-to-observable maps efficiently over a single branch \cite{xiu02,sudret08}. However, polynomial bases struggle near algebraic branch-point singularities where derivatives diverge. Set-membership estimation via SIVIA \cite{jaulin93,jaulin01} offers deterministic outer bounds under bounded measurement errors. Yet recursive parameter-box bisection suffers from wrapping inflation and clustering when multi-valued folds map one parameter box across distant branches. Bayesian inversion updates parameter priors under Gaussian sensor likelihoods \cite{stuart10}. Laplace approximations rely on nonsingular local Hessians, whereas Adaptive Metropolis MCMC \cite{haario01} explores curved or multimodal posteriors at higher cost while yielding probabilistic credible intervals rather than deterministic zero-violation enclosures. Recent inverse PINN and finite-element methods reconstruct thermal conductivities and boundary fluxes from sparse probes \cite{agata26,deguchi25,horsky26,kuznetsov26,gudipati26,oliveira26,shang26,liuheat26,wangpinn26,wangreview26,liheat26,khalid26}. Multiscale closure surveys likewise highlight strong sensitivity of thermal peaks to constitutive multipliers \cite{sanderse25,zetoon26,hussain26,rehman26,salah26,jadidi26,li26}. Related trade-offs between strict safety conservatism, rigid-prior breakdown, and heterogeneous resource uncertainty also arise in caching, federated summary communication, and wave-prior operator learning \cite{tuanhung2026,fedpuc26,tuanmlcse26}, providing broader structural context outside elliptic PDEs.
+
+As summarized in Table~\ref{tab:position}, the present study directly compares deterministic branch- and closure-aware set inversion against PCE, branch-blind SIVIA, Bayesian Laplace, and Adaptive MCMC under identical forward-PDE budgets and exact physical thermal-runaway parameters.
+
+\begin{table*}[ht!]
+\caption{Positioning Relative to Representative Surrogate, Interval, Bayesian, Neural, and Thermal-Runaway Studies}
+\label{tab:position}
+\centering\footnotesize
+\begin{tabular}{p{.18\textwidth}p{.23\textwidth}p{.24\textwidth}p{.25\textwidth}}
+\toprule
+Method Family & Primary Mechanism & Strengths & Limitation Near Fold Bifurcations \\
+\midrule
+Polynomial Chaos (PCE) \cite{xiu02,sudret08} & Orthogonal polynomial surrogate over $\lambda$ & Fast evaluation on smooth single-branch maps & Single-valued sheet misses upper branch; algebraic error near $\lambda_c$ \\
+Branch-Blind SIVIA \cite{jaulin93,jaulin01} & Recursive box bisection with hull inclusion & Deterministic outer containment under bounded error & Wraps lower and upper branches; $17\times$--$229\times$ OER and high cooling waste \\
+Bayesian Laplace & Local Gaussian around MAP via Hessian & Fast parametric credible intervals away from folds & Singular rank-1 closure ridge; asymmetric fold skewness; misses upper branch \\
+Adaptive MCMC \cite{stuart10,haario01} & Adaptive covariance sampling over $(\lambda, b)$ & Explores both branches without local Gaussianity & Probabilistic $95\%$ tail under-coverage; boundary rejection at $\lambda_c$; $11$--$15\text{ ms}$ \\
+Inverse PINNs / Operators \cite{agata26,horsky26,gahlyan26} & Learned PDE fields or neural branch discovery & Scales to irregular geometries and coupled flows & Low training loss does not guarantee deterministic outer containment \\
+Proposed BCSI (Present Study) & Arc-length $(c, b, s)$ map + exact slab gate & $100\%$ bounded-error coverage, OER $1.00$--$1.03$, $0.12\text{ ms}$ & Offline PDE count grows exponentially above $d_p > 3$--$4$ without surrogates \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Problem Formulation and Analytical Theory}\label{sec:theory}
+
+\subsection{Nonlinear Fold-Bifurcation Benchmarks and Physical 18650 Mapping}
+Three elliptic and reaction--diffusion boundary-value problems capture increasing physical realism while retaining transparent fold-bifurcation structure. First, the exact 1D Dirichlet Bratu problem solves
+\begin{equation}\label{eq:bratu1d}
+\frac{d^2 u}{dx^2} + \lambda e^{u(x)} = 0, \quad x \in (0,1), \qquad u(0)=u(1)=0,
+\end{equation}
+whose positive solutions form the exact one-parameter family indexed by auxiliary parameter $a > 0$:
+\begin{align}\label{eq:u_a}
+u_a(x) &= -2\log\!\left[\frac{\cosh\!\bigl(a(x-1/2)\bigr)}{\cosh(a/2)}\right],\\
+\label{eq:lambda_a}
+\lambda(a) &= \frac{2a^2}{\cosh^2(a/2)}.
+\end{align}
+Second, the 2D planar elliptic Bratu extension on $\Omega = (0,1)^2$ removes analytical closed forms and introduces spatial discretization error:
+\begin{equation}\label{eq:bratu2d}
+-\Delta u(x,y) = \lambda e^{u(x,y)}, \quad (x,y)\in\Omega, \qquad u|_{\partial\Omega}=0.
+\end{equation}
+Third, to ground the inverse certification problem in a real engineering safety hazard, the cylindrical thermal-runaway model governs steady radial heat balance inside a commercial 18650 lithium-ion cell of radius $R = 9.0 \times 10^{-3}\text{ m}$ ($18\text{ mm}$ diameter) undergoing Arrhenius SEI decomposition \cite{fk69,hatchard01,kim07}:
+\begin{equation}\label{eq:cyl_phys}
+\begin{aligned}
+-\frac{k_r}{r}\frac{d}{dr}\!\left(r \frac{dT}{dr}\right) &= Q_0 \exp\!\left(-\frac{E_a}{R_g T}\right), \quad r \in (0, R),\\
+\left.\frac{dT}{dr}\right|_{r=0} &= 0,\\
+-k_r \left.\frac{dT}{dr}\right|_{r=R} &= h_{\mathrm{conv}}\bigl(T(R) - T_0\bigr),
+\end{aligned}
+\end{equation}
+where $T(r)$ is absolute temperature, $T_0$ is ambient oven or pack temperature, $h_{\mathrm{conv}}$ is the wall convective heat-transfer coefficient, $k_r$ is radial effective jellyroll thermal conductivity, and $R_g = 8.31446\text{ J mol}^{-1}\text{ K}^{-1}$ is the gas constant. The pre-exponential power density $Q_0 = W_c H_{\mathrm{sei}} A_{\mathrm{sei}} x_{\mathrm{sei},0} = 3.9200 \times 10^{22}\text{ W m}^{-3}$ combines the published SEI constants of Hatchard et al.\ \cite{hatchard01} and Kim et al.\ \cite{kim07}. Those constants specify activation energy $E_a = 135{,}080\text{ J mol}^{-1}$, frequency factor $A_{\mathrm{sei}} = 1.667 \times 10^{15}\text{ s}^{-1}$, reaction enthalpy $H_{\mathrm{sei}} = 257\text{ kJ kg}^{-1}$, anode carbon density $W_c = 610\text{ kg m}^{-3}$, initial metastable SEI fraction $x_{\mathrm{sei},0} = 0.15$, and nominal radial conductivity $k_{r,0} = 0.50\text{ W m}^{-1}\text{ K}^{-1}$.
+
+Define dimensionless radius $\xi = r / R \in [0, 1]$ and characteristic Frank--Kamenetskii temperature scale $\Delta T_{\mathrm{FK}} = R_g T_0^2 / E_a$ ($\Delta T_{\mathrm{FK}} = 9.514\text{ K}$ at reference abuse temperature $T_{\mathrm{ref}} = 120^\circ\text{C} = 393.15\text{ K}$). Let dimensionless excess temperature be $u(\xi) = (T(r) - T_0)/\Delta T_{\mathrm{FK}}$ and the exact finite-activation-energy ratio be $\beta_{\mathrm{act}} = R_g T_0 / E_a$ ($\beta_{\mathrm{act}} = 0.02420$ at $120^\circ\text{C}$). Combining the Biot number $\mathrm{Bi} = h_{\mathrm{conv}} R / k_{r,0}$ with the Frank--Kamenetskii loading parameter yields
+\begin{equation}\label{eq:lam_phys}
+\lambda_{\mathrm{FK}}(T_0, k_r) = \frac{E_a R^2 Q_0}{k_r R_g T_0^2}\exp\!\left(-\frac{E_a}{R_g T_0}\right).
+\end{equation}
+Substituting Equation~\eqref{eq:lam_phys} into Equation~\eqref{eq:cyl_phys} without exponential approximation yields the exact dimensionless cylindrical boundary-value problem
+\begin{equation}\label{eq:cyl_bvp}
+\begin{aligned}
+-\frac{1}{\xi}\frac{d}{d\xi}\!\left(\xi \frac{du}{d\xi}\right) &= \lambda \exp\!\left(\frac{u(\xi)}{1 + \beta_{\mathrm{act}} u(\xi)}\right), \quad \xi \in (0, 1),\\
+u'(0) &= 0, \qquad -u'(1) = \mathrm{Bi}\,u(1).
+\end{aligned}
+\end{equation}
+Three physical cooling regimes bracket practical battery thermal management: forced-air cooling ($\mathrm{Bi} = 1.0$, $h_{\mathrm{conv}} = 55.6\text{ W m}^{-2}\text{ K}^{-1}$), cold-plate liquid cooling ($\mathrm{Bi} = 4.0$, $h_{\mathrm{conv}} = 222.2\text{ W m}^{-2}\text{ K}^{-1}$), and direct immersion liquid cooling ($\mathrm{Bi} = 10.0$, $h_{\mathrm{conv}} = 555.6\text{ W m}^{-2}\text{ K}^{-1}$).
+
+Across all three systems, uncertain effective-property closures $c \in \calC = \{c_{\mathrm{low}}, c_{\mathrm{high}}\}$ assign scalar multipliers $\kappa_{\mathrm{low}} = 0.90$ and $\kappa_{\mathrm{high}} = 1.10$. In the 18650 cell, these bounds match $\pm 10\%$ radial winding and contact conductivity scatter ($k_r \in \{0.556, 0.455\}\text{ W m}^{-1}\text{ K}^{-1}$). Each closure enters the PDE through the scalar loading product in Equation~\eqref{eq:closure}:
+\begin{equation}\label{eq:closure}
+\lambda(c, \theta) = \kappa_c \theta.
+\end{equation}
+For a candidate hypothesis $q = (c, b, \theta)$ with branch $b \in \{-, +\}$, three sparse sensors form the observation operator $G(q) \in \R^3$ in Equation~\eqref{eq:obs_op}:
+\begin{equation}\label{eq:obs_op}
+\begin{aligned}
+G^{(1\mathrm{D})}(q) &= \bigl[u(0.25),\ u(0.50),\ u(0.75)\bigr]^\top,\\
+G^{(2\mathrm{D})}(q) &= \bigl[u(0.25,0.25),\ u(0.50,0.50),\ u(0.75,0.75)\bigr]^\top,\\
+G^{(\mathrm{cyl})}(q) &= \bigl[u(0.0),\ u(0.5),\ \mathrm{Bi}\,u(1.0)\bigr]^\top,
+\end{aligned}
+\end{equation}
+A non-invasive hidden-core BMS casing operator $G_{\mathrm{surf}}^{(\mathrm{cyl})}(q) = [u(0.5), u(1.0), \mathrm{Bi}\,u(1.0)]^\top$ leaves internal core temperature $u(0.0)$ unmeasured. Online measurements satisfy $y = G(q_*) + \varepsilon$. Physical thermocouple noise $\sigma_T \in \{0.04, 0.15, 0.35\}\text{ K}$ corresponds in dimensionless units ($\Delta T_{\mathrm{FK}} = 9.514\text{ K}$) to $\sigma_\varepsilon \in \{0.004, 0.015, 0.035\}$ with calibrated error bound $\eta_{\mathrm{obs}} = 3\sigma_\varepsilon$. Uncontrolled peak temperature is $P(q) = \max u$, and controlled peak under cooling actuation $d \in \calD_h = \{0, 0.05, \dots, 1.0\}$ is $Q(q, d) = (1-d)P(q)$. The safety threshold is $L = 1.0$, corresponding in the 18650 cell to $\Delta T_{\mathrm{lim}} = 9.51\text{ K}$ above ambient before exponential self-heating dominates.
+
+As illustrated in Figure~\ref{fig:hero}, the physical 18650 cell, fold manifold, and closure ridge explain why branch-blind surrogates and hull solvers fail while arc-length-indexed BCSI achieves sharp, zero-violation certification. The mapping in Table~\ref{tab:symbols} aligns every mathematical symbol with physical meaning and online visibility.
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=\textwidth]{fig1.pdf}
+\caption{Physical 18650 lithium-ion thermal-runaway sensing, fold-bifurcation closure geometry, and mechanistic contrast between branch-blind baselines and proposed BCSI. Panel (a) depicts the cylindrical 18650 cutaway ($R = 9\text{ mm}$, published SEI activation energy $E_a = 135.1\text{ kJ/mol}$), radial conductivity uncertainty $\kappa_c$, convective Biot cooling, and bounded sparse observations. Panel (b) plots the verified $\mathrm{Bi} = 4.0$ fold curve from Equation~\eqref{eq:cyl_bvp} with turning point $\lambda_c$, safety limit $L = 1.0$, coexisting safe and runaway states at equal loading, and the rank-1 closure ridge. Panels (c)--(d) contrast branch-blind failure modes (PCE/Laplace $50\%$ missed runaway; SIVIA $41\times$--$229\times$ wrapping inflation; MCMC $1$--$6\%$ tail risk at $15\text{ ms}$) against arc-length BCSI certification ($100\%$ containment, OER $1.00$--$1.03$, $0.0\%$ false-safe, $0.12\text{ ms}$).}
+\label{fig:hero}
+\end{figure*}
+
+\begin{table*}[ht!]
+\caption{Symbol-to-System Mapping Across 1D Bratu, 2D Bratu, and Cylindrical 18650 Lithium-Ion Thermal-Runaway Benchmarks}
+\label{tab:symbols}
+\centering\footnotesize
+\begin{tabular}{p{.17\textwidth}p{.19\textwidth}p{.36\textwidth}p{.16\textwidth}}
+\toprule
+Symbol & Mathematical Domain & Role Across 1D Bratu, 2D Bratu, and 18650 Thermal Cell & Online Visibility \\
+\midrule
+$u(x), u(x,y), u(\xi)$ & $C^2$ positive field & Dimensionless excess temperature solving Equations~\eqref{eq:bratu1d}, \eqref{eq:bratu2d}, \eqref{eq:cyl_bvp} & Latent field \\
+$q = (c, b, \theta)$ & $\calC \times \{-, +\} \times \Theta$ & Closure ($\kappa_c \in \{0.90, 1.10\}$), branch label, and loading level & Latent truth $q_*$ \\
+$\lambda_c, s_*$ & $\R_{++} \times \R_{++}$ & Turning-point loading ($3.5138$, $6.8081$, $0.5905$/$1.3234$/$1.6988$) and peak & Fixed PDE values \\
+$\mathrm{Bi}, \beta_{\mathrm{act}}$ & $\{1, 4, 10\}, 0.0242$ & Convective cooling Biot number and 18650 Arrhenius activation ratio & Fixed or latent (3D) \\
+$G(q), y, \varepsilon$ & $\R^3$ & Sparse temperatures / wall heat flux and noisy reading $y = G(q_*) + \varepsilon$ & $y$ observed online \\
+$\sigma_\varepsilon, \eta_{\mathrm{obs}}, \delta_{\mathrm{interp}}$ & $\R_{++}$ & Sensor noise std ($0.004, 0.015, 0.035$), $3\sigma$ bound, knot error margin & Calibrated params \\
+$\widehat{\calA}(y), \widehat{\calU}(y)$ & Subsets of $\calT, \R_+$ & Retained admissible set and certified peak enclosure $[\hat{P}_{\min}, \hat{P}_{\max}]$ & Computed online \\
+$d \in \calD_h, L$ & $\{0, 0.05, \dots, 1.0\}, 1.0$ & Cooling actuation ($Q = (1-d)P \le L$) and fail-closed fallback $d = 1.0$ & Certified decision \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Analytical Guarantees and Fold-Sensitivity Enclosure Scaling}
+Six formal results establish the mathematical foundations of BCSI. First, Theorem~\ref{thm:fold_equiv} characterizes exact 1D fold geometry, inverse-square-root branch sensitivity, and structural closure--parameter rank deficiency.
+
+\begin{theorem}[Bratu Fold Geometry and Closure--Parameter Equivalence]\label{thm:fold_equiv}
+For the 1D Bratu problem in Equation~\eqref{eq:bratu1d}, let $a_* > 0$ be the unique positive root of $a_*\tanh(a_*/2) = 2$ and $\lambda_c^{(1\mathrm{D})} = \lambda(a_*)$. First, for every $\lambda \in (0, \lambda_c^{(1\mathrm{D})})$, the positive classical solutions consist of exactly two symmetric profiles $u_{a_-}$ and $u_{a_+}$ with $a_-(\lambda) < a_* < a_+(\lambda)$, meeting at a nondegenerate fold $\lambda''(a_*) < 0$ where $|dP/d\lambda| = \tanh(a/2)/|\lambda'(a)| = O\bigl((\lambda_c^{(1\mathrm{D})}-\lambda)^{-1/2}\bigr)$ and no positive solution exists for $\lambda > \lambda_c^{(1\mathrm{D})}$. Second, on any fixed branch $b \in \{-, +\}$, define the continuous parameter-to-sensor map $\widetilde{G}_b(\kappa,\theta) := H U_b(\kappa\theta)$ for any spatial observation functional $H$; whenever $\kappa_{c_1}\theta_1 = \kappa_{c_2}\theta_2 = \lambda < \lambda_c$, the full spatial fields, noiseless sensor outputs, and peaks $P(c_1,b,\theta_1) = P(c_2,b,\theta_2)$ coincide, and for smooth $(\kappa,\theta)$ the observation Jacobian satisfies $\operatorname{rank} D_{(\kappa,\theta)}\widetilde{G}_b(\kappa,\theta) \le 1$.
+\end{theorem}
+\begin{proof}
+Strict concavity $u'' = -\lambda e^u < 0$ with $u(0)=u(1)=0$ yields a unique interior peak $M$ and symmetric first integral $\frac{1}{2}(u')^2 + \lambda e^u = \lambda e^M$, giving Equations~\eqref{eq:u_a}--\eqref{eq:lambda_a}. Logarithmic differentiation gives $\lambda'(a)/\lambda(a) = f(a) := 2/a - \tanh(a/2)$ with $f'(a) = -2/a^2 - \frac{1}{2}\operatorname{sech}^2(a/2) < 0$. Because $f(0^+)=+\infty$, $f(\infty)=-1$, and $\lambda(0^+)=\lambda(\infty)=0$, $a_*$ is unique with $\lambda''(a_*) = \lambda_c f'(a_*) < 0$ and $\lambda_c - \lambda(a) = \frac{1}{2}|\lambda''(a_*)|(a-a_*)^2 + O(|a-a_*|^3)$, whence $|dP/d\lambda| = O((\lambda_c - \lambda)^{-1/2})$. For the second statement, equal scalar product $\kappa_{c_1}\theta_1 = \kappa_{c_2}\theta_2 = \lambda$ supplies the identical argument to $U_b(\lambda)$, enforcing pointwise equality of $U_b$, $H U_b$, and $P$. Chain-rule differentiation yields $\partial_\kappa \widetilde{G}_b = \theta\,d(H U_b)/d\lambda$ and $\partial_\theta \widetilde{G}_b = \kappa\,d(H U_b)/d\lambda$, which are collinear, so the Jacobian rank is at most one.
+\end{proof}
+
+Next, Proposition~\ref{prop:obstruction} formalizes observation-cube separation and explains why point estimators cannot uniformly identify overlapping hypotheses.
+
+\begin{proposition}[Observation Equivalence Obstruction and Cube Separation]\label{prop:obstruction}
+For each tuple $q \in \calT$, define the $\eta_{\mathrm{obs}}$-acceptance cube $\calN_\eta(q) = \{y \in \R^m : \|y - G(q)\|_\infty \le \eta_{\mathrm{obs}}\}$. First, if two distinct tuples $q_1 \neq q_2$ satisfy $G(q_1) = G(q_2)$, no deterministic point estimator observing only $G(q)$ can recover both truths, and under bounded error $\|\varepsilon\|_\infty \le \eta_{\mathrm{obs}}$, uniform exact discrimination fails whenever $\calN_\eta(q_1) \cap \calN_\eta(q_2) \neq \varnothing$. Second, two cubes intersect if and only if $\|G(q_1) - G(q_2)\|_\infty \le 2\eta_{\mathrm{obs}}$; in 1D equal-loading comparisons, cross-branch separation obeys $\Delta_P(\lambda) = 2\log(\cosh[a_+(\lambda)/2]/\cosh[a_-(\lambda)/2]) > 0$, so $\Delta_P(\lambda) > 2\eta_{\mathrm{obs}}$ guarantees disjointness.
+\end{proposition}
+\begin{proof}
+Any deterministic map sends a shared observation $y \in \calN_\eta(q_1) \cap \calN_\eta(q_2)$ to one tuple, which cannot equal both $q_1$ and $q_2$. If $y$ belongs to both cubes, the triangle inequality yields $\|G(q_1) - G(q_2)\|_\infty \le \|G(q_1)-y\|_\infty + \|y-G(q_2)\|_\infty \le 2\eta_{\mathrm{obs}}$. Conversely, if $\|G(q_1) - G(q_2)\|_\infty \le 2\eta_{\mathrm{obs}}$, the midpoint $y = \frac{1}{2}(G(q_1)+G(q_2))$ lies within $\eta_{\mathrm{obs}}$ of both in maximum norm. Evaluating the 1D peak difference at $x=1/2$ gives $\Delta_P(\lambda)$ since $a_+(\lambda) > a_-(\lambda)$.
+\end{proof}
+
+Define the residual-bounded admissible set
+\begin{equation}\label{eq:inv_set}
+\widehat{\calA}(y) = \bigl\{q \in \calT : \|G(q) - y\|_\infty \le \eta_{\mathrm{eff}}\bigr\},
+\end{equation}
+where $\eta_{\mathrm{eff}} = \eta_{\mathrm{obs}} + \delta_{\mathrm{interp}}$ accounts for knot interpolation error $\delta_{\mathrm{interp}} \ge 0$ when $\calT$ represents a continuous continuation manifold (and $\delta_{\mathrm{interp}} = 0$ on an exact discrete catalog). For any nonempty set $A \subseteq \calT$ and peak buffer $\delta_P \ge 0$, define the robust cooling action
+\begin{equation}\label{eq:robust_action}
+R_{\delta_P}(A) = \min\left\{d \in \calD_h : \max_{q \in A} (1-d)\bigl(P(q) + \delta_P\bigr) \le L\right\},
+\end{equation}
+with fail-closed empty-set fallback $R_{\delta_P}(\varnothing) = 1.0$, and write $R(A) := R_0(A)$. Theorem~\ref{thm:containment} establishes exact containment and safety transfer for both in-catalog and buffered out-of-catalog truths.
+
+\begin{theorem}[Containment and Safety Transfer]\label{thm:containment}
+Assume $y = G(q_*) + \varepsilon$ with forward approximation error $\sup_{q} \|G_h(q) - G(q)\|_\infty \le \delta_{\mathrm{interp}}$. First, if $q_* \in \calT$ and $\|\varepsilon\|_\infty \le \eta_{\mathrm{obs}}$, then $q_* \in \widehat{\calA}(y)$ deterministically (and for independent Gaussian errors $\varepsilon_j \sim \mathcal{N}(0,\sigma_\varepsilon^2)$ with $\delta_{\mathrm{interp}}=0$, $\Prob\{q_* \in \widehat{\calA}(y)\} \ge [2\Phi(\eta_{\mathrm{obs}}/\sigma_\varepsilon) - 1]^m$); whenever $q_* \in \widehat{\calA}(y)$, the unbuffered action $\hat{d} = R(\widehat{\calA}(y))$ satisfies $Q(q_*, \hat{d}) \le L$. Second, if an out-of-catalog truth $q_* \notin \calT$ yields a nonempty set $\widehat{\calA}(y)$ containing some neighbor $q' \in \widehat{\calA}(y)$ with $P(q_*) \le P(q') + \delta_P$, then $\hat{d}_{\delta_P} = R_{\delta_P}(\widehat{\calA}(y))$ guarantees $Q(q_*, \hat{d}_{\delta_P}) \le L$, while $\widehat{\calA}(y) = \varnothing$ triggers $\hat{d} = 1.0$ giving $Q(q_*, 1.0) = 0 \le L$.
+\end{theorem}
+\begin{proof}
+By the triangle inequality, $\|G_h(q_*) - y\|_\infty \le \|G_h(q_*) - G(q_*)\|_\infty + \|\varepsilon\|_\infty \le \delta_{\mathrm{interp}} + \eta_{\mathrm{obs}} = \eta_{\mathrm{eff}}$, placing $q_* \in \widehat{\calA}(y)$. By Equation~\eqref{eq:robust_action}, $(1-\hat{d})P(q) \le L$ holds for all $q \in \widehat{\calA}(y)$, hence for $q_*$. Under out-of-catalog misspecification with $P(q_*) \le P(q') + \delta_P$, $(1-\hat{d}_{\delta_P})P(q_*) \le (1-\hat{d}_{\delta_P})(P(q') + \delta_P) \le L$. Finally, $\widehat{\calA}(y) = \varnothing$ returns $d=1.0$ so $Q(q_*, 1.0) = 0 \le L$.
+\end{proof}
+
+Proposition~\ref{prop:monotonicity} governs set monotonicity and oracle agreement $d_{\mathrm{oracle}} = r(q_*) := R(\{q_*\})$, while Theorem~\ref{thm:conservatism} bounds conservatism under peak sensing.
+
+\begin{proposition}[Monotonicity and Oracle-Agreement Criterion]\label{prop:monotonicity}
+For any nonempty sets $A_1 \subseteq A_2 \subseteq \calT$, $R(A_1) \le R(A_2)$, and for tolerances $\eta_1 \le \eta_2$, $\widehat{\calA}_{\eta_1}(y) \subseteq \widehat{\calA}_{\eta_2}(y)$ preserves $R(\widehat{\calA}_{\eta_1}(y)) \le R(\widehat{\calA}_{\eta_2}(y))$ whenever both sets are nonempty. When $q_* \in \widehat{\calA}(y)$, equality $\hat{d}(y) = d_{\mathrm{oracle}}$ holds if and only if every retained candidate satisfies $r(q) \le r(q_*)$.
+\end{proposition}
+\begin{proof}
+Inclusion gives $\max_{q\in A_1} P(q) \le \max_{q\in A_2} P(q)$; because $d_{\mathrm{req}}^{\mathrm{cont}}(P) = \max\{0, 1 - L/P\}$ is nondecreasing on $P > 0$ and upward rounding on $\calD_h$ is monotone, $R(A_1) \le R(A_2)$. Nesting follows from Equation~\eqref{eq:inv_set}, and $R(A) = \max_{q \in A} r(q)$ establishes the oracle-agreement condition.
+\end{proof}
+
+\begin{theorem}[Bounded Conservatism Under Peak Sensing]\label{thm:conservatism}
+Assume $q_* \in \widehat{\calA}(y)$ with positive peaks and a fixed sensor index $j \in \{1,\dots,m\}$ satisfying $G_j(q) = P(q)$ for all $q \in \calT$. Letting $d_A^{\mathrm{cont}} = \max_{q\in\widehat{\calA}(y)} \max\{0, 1 - L/P(q)\}$ and $d_*^{\mathrm{cont}} = \max\{0, 1 - L/P(q_*)\}$, the conservatism gaps satisfy
+\begin{equation}\label{eq:thm5_bound}
+\begin{aligned}
+0 \le d_A^{\mathrm{cont}} - d_*^{\mathrm{cont}} &\le \frac{2\eta_{\mathrm{eff}}}{L},\\
+0 \le R(\widehat{\calA}(y)) - d_{\mathrm{oracle}} &< \frac{2\eta_{\mathrm{eff}}}{L} + h.
+\end{aligned}
+\end{equation}
+In the noiseless 1D Bratu family, an exact midpoint peak $P = u(1/2) > 0$ uniquely fixes $a(P) = 2\operatorname{arcosh}(e^{P/2})$, $\lambda(P) = 2a(P)^2 e^{-P}$, branch sign $\operatorname{sgn}(a(P)-a_*)$, and profile $u_{a(P)}(x)$, while leaving $(c,\theta)$ pairs with $\kappa_c\theta = \lambda(P)$ unidentifiable.
+\end{theorem}
+\begin{proof}
+Because $|P(q) - y_j| \le \eta_{\mathrm{eff}}$ for all $q \in \widehat{\calA}(y)$ and $q_* \in \widehat{\calA}(y)$, the triangle inequality gives $P(q_*) \le \max_{q\in\widehat{\calA}(y)} P(q) \le P(q_*) + 2\eta_{\mathrm{eff}}$. The map $g(P) = \max\{0, 1 - L/P\}$ is globally $1/L$-Lipschitz on $(0, \infty)$ because $g'(P) = L/P^2 \le 1/L$ for $P > L$ and $g'(P) = 0$ for $P < L$, proving the first bound in Equation~\eqref{eq:thm5_bound}. Upward grid rounding adds strictly less than $h$, yielding the second bound. Inverting $P = 2\log\cosh(a/2)$ gives $a(P)$ uniquely, while Theorem~\ref{thm:fold_equiv} leaves $(c,\theta)$ nonunique.
+\end{proof}
+
+Finally, Theorem~\ref{thm:fold_scaling} establishes the exact local Hausdorff enclosure scaling near a nondegenerate fold turning point $\lambda_c$. This result explains why parameter-centric surrogates and parameter-space interval boxes suffer square-root amplitude blowup, whereas arc-length-indexed BCSI remains linearly conditioned through the fold.
+
+\begin{theorem}[Fold-Sensitivity Hausdorff Enclosure Scaling]\label{thm:fold_scaling}
+Let $(s, \lambda(s), g(s))$ parameterize a smooth fold-bifurcation branch manifold by peak amplitude $s = P(u)$ near a nondegenerate turning point $(s_*, \lambda_c)$ such that $\lambda \in C^3$ satisfies $\lambda(s_*) = \lambda_c$, $\lambda'(s_*) = 0$, and $\lambda''(s_*) = -2\alpha < 0$ ($\alpha > 0$), while the observation curve $g(s) = H U(s) \in \R^m$ is locally transverse with $\gamma := \|g'(s_*)\|_\infty > 0$. Let discrete forward evaluations $g_h(s)$ on mesh spacing $h_{\mathrm{fd}}$ satisfy $\|g_h(s) - g(s)\|_\infty \le C_h h_{\mathrm{fd}}^p$ ($p = 2$ for second-order finite differences), let online noise satisfy $\|\varepsilon\|_\infty \le \varepsilon_{\max}$, and set $\rho := \varepsilon_{\max} + C_h h_{\mathrm{fd}}^p$ with acceptance radius $\eta_{\mathrm{obs}} \ge \rho$. Then in a sufficiently small neighborhood of $s_*$:
+\begin{equation}\label{eq:thm6_param_blowup}
+\operatorname{diam}\!\Bigl(\bigl\{s : \lambda_c - \delta_\lambda \le \lambda(s) \le \lambda_c\bigr\}\Bigr) = 2\sqrt{\frac{\delta_\lambda}{\alpha}} + O(\delta_\lambda),
+\end{equation}
+so any parameter-space enclosure of width $\delta_\lambda = \Theta(\varepsilon_{\max} + h_{\mathrm{fd}}^p)$ around $\lambda_c$ maps onto an $O\bigl(\sqrt{\varepsilon_{\max} + h_{\mathrm{fd}}^p}\bigr)$ peak-amplitude enclosure. By contrast, BCSI's sensor-space arc-length inverse set $\widehat{\calS}(y) = \{s : \|g_h(s) - y\|_\infty \le \eta_{\mathrm{obs}}\}$ satisfies the uniform linear Hausdorff bound
+\begin{equation}\label{eq:thm6_bcsi_peak}
+d_{\mathrm{H}}\!\bigl(\widehat{\calS}(y), \{s_{\mathrm{true}}\}\bigr) \le \frac{2}{\gamma}\bigl(\eta_{\mathrm{obs}} + \varepsilon_{\max} + C_h h_{\mathrm{fd}}^p\bigr),
+\end{equation}
+while the induced parameter-fold enclosure $\lambda(\widehat{\calS}(y))$ at fold margin $\Delta := \lambda_c - \lambda(s_{\mathrm{true}}) \ge 0$ obeys
+\begin{equation}\label{eq:thm6_bcsi_lam}
+\sup_{s \in \widehat{\calS}(y)} |\lambda(s) - \lambda(s_{\mathrm{true}})| \le 2\sqrt{\alpha\Delta}\,r_s + \bigl(\alpha + o(1)\bigr) r_s^2,
+\end{equation}
+where $r_s := \frac{2}{\gamma}(\eta_{\mathrm{obs}} + \rho)$, tightening from $O(\eta_{\mathrm{obs}} + h_{\mathrm{fd}}^p)$ away from the fold ($\Delta > 0$) to $O\bigl((\eta_{\mathrm{obs}} + h_{\mathrm{fd}}^p)^2\bigr)$ at the fold crest ($\Delta = 0$). Furthermore, lower and upper branches overlap inside the same acceptance box only when the fold margin shrinks below
+\begin{equation}\label{eq:thm6_overlap}
+\Delta \le \Delta_{\mathrm{crit}} := \frac{\alpha}{\gamma^2}\bigl(\eta_{\mathrm{obs}} + C_h h_{\mathrm{fd}}^p\bigr)^2 + O\!\bigl((\eta_{\mathrm{obs}} + h_{\mathrm{fd}}^p)^3\bigr).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Taylor expansion of $\lambda(s)$ around $s_*$ using $\lambda'(s_*) = 0$ and $\lambda''(s_*) = -2\alpha$ yields $\lambda_c - \lambda(s) = \alpha(s - s_*)^2 + O(|s - s_*|^3)$. Setting $\lambda_c - \lambda(s) = \delta_\lambda$ and inverting both branches gives $s_\pm = s_* \pm \sqrt{\delta_\lambda / \alpha} + O(\delta_\lambda)$, whose difference is $2\sqrt{\delta_\lambda / \alpha} + O(\delta_\lambda)$, proving Equation~\eqref{eq:thm6_param_blowup}. Next, because $\|g'(s_*)\|_\infty = \gamma > 0$ and $g \in C^2$, there exists a neighborhood $U$ of $s_*$ on which $\|g(s_1) - g(s_2)\|_\infty \ge \frac{\gamma}{2}|s_1 - s_2|$ for all $s_1, s_2 \in U$. For every $s \in \widehat{\calS}(y)$, the triangle inequality implies $\|g(s) - g(s_{\mathrm{true}})\|_\infty \le \|g(s) - g_h(s)\|_\infty + \|g_h(s) - y\|_\infty + \|y - g(s_{\mathrm{true}})\|_\infty \le C_h h_{\mathrm{fd}}^p + \eta_{\mathrm{obs}} + \varepsilon_{\max} = \eta_{\mathrm{obs}} + \rho$. Combining these two bounds yields $|s - s_{\mathrm{true}}| \le \frac{2}{\gamma}(\eta_{\mathrm{obs}} + \rho) = r_s$. Because $s_{\mathrm{true}} \in \widehat{\calS}(y)$ holds when $\eta_{\mathrm{obs}} \ge \rho$, the Hausdorff distance $d_{\mathrm{H}}(\widehat{\calS}(y), \{s_{\mathrm{true}}\}) = \sup_{s\in\widehat{\calS}(y)} |s - s_{\mathrm{true}}|$ satisfies Equation~\eqref{eq:thm6_bcsi_peak}. Expanding $\lambda(s)$ around $s_{\mathrm{true}}$ gives $|\lambda(s) - \lambda(s_{\mathrm{true}})| \le |\lambda'(s_{\mathrm{true}})||s - s_{\mathrm{true}}| + (\alpha + o(1))|s - s_{\mathrm{true}}|^2$; substituting $|\lambda'(s_{\mathrm{true}})| = 2\alpha|s_{\mathrm{true}} - s_*| + O(|s_{\mathrm{true}} - s_*|^2) = 2\sqrt{\alpha\Delta} + O(\Delta)$ proves Equation~\eqref{eq:thm6_bcsi_lam}. Finally, at equal loading $\lambda = \lambda_c - \Delta$, cross-branch observation separation satisfies $\|g(s_+(\lambda)) - g(s_-(\lambda))\|_\infty = \gamma(s_+(\lambda) - s_-(\lambda)) + O(\Delta) = 2\gamma\sqrt{\Delta / \alpha} + O(\Delta)$; setting this below the effective cube overlap threshold $2(\eta_{\mathrm{obs}} + C_h h_{\mathrm{fd}}^p)$ from Proposition~\ref{prop:obstruction} yields Equation~\eqref{eq:thm6_overlap}.
+\end{proof}
+
+\section{Algorithm, Solvers, and Benchmark Protocol}\label{sec:design}
+
+\subsection{Mesh-Independent Continuation and Exact Segment-Box BCSI}
+To trace every fold curve smoothly without Jacobian singularity or mesh-size step distortion, offline continuation uses $L^2(\Omega)$-normalized pseudo-arc-length constraints $\frac{1}{N} t_u^\top (u - u_{\mathrm{pred}}) + t_\lambda (\lambda - \lambda_{\mathrm{pred}}) = 0$ with $\frac{1}{N}\|t_u\|_2^2 + t_\lambda^2 = 1$. Damped fixed-$\lambda$ Newton polishing (residuals below $10^{-11}$) and strict branch-consistency checks follow each step. Independent verification confirms high accuracy across all three systems. In 1D Bratu, Equations~\eqref{eq:u_a}--\eqref{eq:lambda_a} yield $\lambda_c^{(1\mathrm{D})} = 3.513831$ ($s_* = 1.186842$), agreeing with SciPy's collocation solver \cite{virtanen2020} within $1.50 \times 10^{-12}$ (lower branch) and $8.16 \times 10^{-13}$ (upper branch) at $\lambda = 2.5$. In 2D Bratu, $5$-point finite differences across $n \in \{23, 47, 71\}$ confirm $O(h_{\mathrm{fd}}^2)$ convergence: $\lambda_c^{(2\mathrm{D})}(23) = 6.80546$, $\lambda_c^{(2\mathrm{D})}(47) = 6.80747$, and $\lambda_c^{(2\mathrm{D})}(71) = 6.80783$. Richardson refinement yields the limit $\lambda_c^{(2\mathrm{D})} = 6.80812$, with $n=23$ versus $n=71$ sensor differences of $3.77 \times 10^{-4}$ (lower) and $3.08 \times 10^{-3}$ (upper) at $\lambda = 5.2$. For the cylindrical 18650 radial BVP in Equation~\eqref{eq:cyl_bvp}, conservative finite-volume discretization at $r=0$ via $\lim_{r\to 0}(u'' + u'/r) = 2u''(0)$ and ghost-node Robin cooling at $r=1$ matches the classical isothermal cylinder limit ($\lambda_c = 1.99991$ versus exact $2.00000$ at $\beta_{\mathrm{act}}=0, \mathrm{Bi}=10^6$). With real 18650 parameters ($\beta_{\mathrm{act}} = 0.02420$), mesh refinement ($n=101$ versus $n=201$) and independent Runge--Kutta IVP shooting verify critical ignition folds across all three cooling regimes. At $\mathrm{Bi}=1.0$, $\lambda_c = 0.590462$ versus $0.590463$ ($T_{0,\mathrm{crit}} = 117.56^\circ\text{C}$, shooting error $\le 2.18 \times 10^{-5}$). At $\mathrm{Bi}=4.0$, $\lambda_c = 1.323422$ versus $1.323440$ ($T_{0,\mathrm{crit}} = 125.70^\circ\text{C}$, shooting error $\le 2.68 \times 10^{-4}$). At $\mathrm{Bi}=10.0$, $\lambda_c = 1.698846$ versus $1.698884$ ($T_{0,\mathrm{crit}} = 128.29^\circ\text{C}$, shooting error $\le 7.76 \times 10^{-4}$).
+
+As shown in Figure~\ref{fig:geom}, all three systems share the same fold geometry. Convective cooling shifts the physical 18650 critical ambient threshold across $117.6^\circ\text{C}$--$128.3^\circ\text{C}$ and maintains strong radial separation between safe and runaway profiles.
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=\textwidth]{fig2.pdf}
+\caption{Multi-system fold geometry and physical cylindrical 18650 lithium-ion thermal-runaway behavior. Panel (a) compares normalized loading $\lambda / \lambda_c$ versus uncontrolled peak $u_{\max}$ across 1D Bratu, 2D Bratu, and 18650 ($\mathrm{Bi}=4$) relative to $L=1.0$. Panel (b) maps Equation~\eqref{eq:cyl_bvp} into physical ambient temperature $T_0$ and core rise $\Delta T_{\mathrm{core}}$ across forced-air ($\mathrm{Bi}=1$), cold-plate ($\mathrm{Bi}=4$), and direct immersion ($\mathrm{Bi}=10$) cooling. Panel (c) plots 18650 radial temperature profiles at $T_0 = 122^\circ\text{C}$ ($\mathrm{Bi}=4$), highlighting sensor separation at core ($r=0$), mid-radius ($4.5\text{ mm}$), and casing wall ($9.0\text{ mm}$).}
+\label{fig:geom}
+\end{figure*}
+
+Algorithm~\ref{alg:bcsi} specifies the online BCSI procedure. Offline continuation stores $N_{\mathrm{eval}} = 80$ PDE knots along the arc-length-ordered manifold ($40$ lower-branch and $40$ upper-branch knots). Each knot segment $[k, k+1]$ defines a linear observation segment $o_k(\alpha) = G_k + \alpha(G_{k+1} - G_k)$ for $\alpha \in [0, 1]$, padded by the verified interpolation bound $\delta_{\mathrm{interp}} \le 4.11 \times 10^{-4}$. Rather than discrete sub-grid sampling (which can clip boundary endpoints), Algorithm~\ref{alg:bcsi} computes the exact analytical intersection interval $[\alpha_{\min}, \alpha_{\max}] \subseteq [0, 1]$ of every segment with the sensor box $[y - \eta_{\mathrm{eff}}, y + \eta_{\mathrm{eff}}]$ across all $m=3$ coordinates in vectorized closed form. Because $\lambda = \kappa_c \theta$ factorizes exactly by Theorem~\ref{thm:fold_equiv}, a single $80$-knot scalar manifold serves all closure multipliers $\kappa_c$ without duplicating PDE solves.
+
+\begin{algorithm}[ht!]
+\caption{Exact Segment-Box Branch- and Closure-Aware Set Inversion (BCSI)}\label{alg:bcsi}
+\begin{algorithmic}[1]
+\Require Sensor vector $y \in \R^m$, arc-length knots $\{(s_k, \lambda_k, G_k, b_k)\}_{k=1}^{N_{\mathrm{eval}}}$ ($N_{\mathrm{eval}} = 80$), error bound $\eta_{\mathrm{obs}}$, knot bound $\delta_{\mathrm{interp}}$, limit $L$, buffer $\delta_P \ge 0$, action grid $\calD_h$
+\Ensure Certified intervals $\widehat{\Lambda}(y)$, $\widehat{\calU}(y)$, branch set $\widehat{B}(y)$, and cooling action $\hat{d}$
+\State $\eta_{\mathrm{eff}} \gets \eta_{\mathrm{obs}} + \delta_{\mathrm{interp}}$; initialize hit list $\mathcal{H} \gets \varnothing$
+\For{each knot segment $k = 1, \dots, N_{\mathrm{eval}} - 1$}
+  \State Solve $G_k + \alpha(G_{k+1} - G_k) \in [y - \eta_{\mathrm{eff}}, y + \eta_{\mathrm{eff}}]$ analytically across $j=1,\dots,m$ for $[\alpha_{\min}, \alpha_{\max}] \subseteq [0, 1]$
+  \If{$\alpha_{\min} \le \alpha_{\max}$}
+    \State Record interpolated peak span $[s_k(\alpha_{\min}), s_k(\alpha_{\max})]$ and loading span $[\lambda_k^{\min}, \lambda_k^{\max}]$ in $\mathcal{H}$
+  \EndIf
+\EndFor
+\If{$\mathcal{H} = \varnothing$}
+  \State \Return full domain, $\widehat{B}(y) = \varnothing$, $\hat{d} = 1.0$ \Comment{Fail-closed fallback}
+\EndIf
+\State Aggregate $\widehat{\calU}(y) = [\hat{P}_{\min} - \delta_P, \hat{P}_{\max} + \delta_P]$, $\widehat{\Lambda}(y)$ (setting $\hat{\lambda}_{\max} = \lambda_c$ if $s_* \in \widehat{\calU}(y)$), and $\widehat{B}(y)$
+\State $\hat{d} \gets \min\{d \in \calD_h : (1 - d)(\hat{P}_{\max} + \delta_P) \le L\}$
+\State \Return $(\widehat{\Lambda}(y), \widehat{\calU}(y), \widehat{B}(y), \hat{d})$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Matched-Budget Baselines, Operating Regimes, and Statistical Protocol}
+Every comparative method receives the exact same offline budget of $N_{\mathrm{eval}} = 80$ PDE evaluations per regime ($3 \times 80 = 240$ PDE evaluations in the joint three-parameter 18650 benchmark spanning $\mathrm{Bi} \in \{1, 4, 10\}$). Four modern baselines are benchmarked directly against BCSI and an exact continuous-manifold Truth Oracle. (1) Orthogonal Legendre PCE \cite{xiu02,sudret08} is fitted at degree $p=10$ via $80$-point Gauss--Legendre quadrature over the principal equilibrium branch $[\lambda_{\min}, 0.9992\lambda_c]$. Online inversion applies box gating with $120$-draw Monte Carlo $95\%$ quantile fallback when residuals exceed $\eta_{\mathrm{obs}}$. (2) Naive Branch-Blind SIVIA \cite{jaulin93,jaulin01} runs recursive parameter-interval bisection (up to $256$ boxes, precision $5 \times 10^{-3}$) using the natural multi-valued interval hull enclosing both branches without branch splitting. (3) Bayesian MAP with Laplace Approximation \cite{stuart10} computes the bounded MAP estimate under a Gaussian likelihood and weakly informative prior, forming symmetric $95\%$ credible intervals from the local Gauss--Newton Hessian. (4) Adaptive Metropolis MCMC \cite{haario01} samples physical parameter-branch states $(\lambda, b)$ over the full two-branch $80$-knot representation ($1200$ steps, $400$ burn-in; $1400$ steps, $450$ burn-in in 3D multi-parameter). The sampler uses Haario variance scaling ($s_d = 2.38^2$), $15\%$ reversible branch-flip moves, and $10\%$ global exploration proposals, initialized on the nominal safe branch without oracle branch knowledge.
+
+Each single-regime benchmark spans $2$ closures $\times 2$ branches $\times 8$ loading levels ($4$ interior $\lambda/\lambda_c \in \{0.52, 0.64, 0.76, 0.86\}$ and $4$ near-fold $\{0.94, 0.975, 0.992, 0.998\}$) $\times 12$ independent noise seeds. This design yields $n = 384$ independent cases per noise level across $\sigma_\varepsilon \in \{0.004, 0.015, 0.035\}$ ($\sigma_T \in \{0.04, 0.15, 0.35\}\text{ K}$). The joint three-parameter 18650 benchmark varies $(\theta, \kappa, \mathrm{Bi})$ simultaneously across $3$ Biot regimes $\times 2$ closures $\times 2$ branches $\times 4$ loadings $\times 12$ seeds ($n = 576$ cases). Primary benchmarks use calibrated bounded sensor noise truncated to $[-\eta_{\mathrm{obs}}, \eta_{\mathrm{obs}}]$ ($\eta_{\mathrm{obs}} = 3\sigma_\varepsilon$), while Section~\ref{sec:stress} evaluates unbounded Gaussian, heavy-tailed Laplace, and Student-$t_3$ shocks. Six quantitative metrics are tracked per case. Containment and enclosure metrics record exact parameter coverage and outer-enclosure overestimation ratio $\mathrm{OER} = \operatorname{width}(\widehat{\calU}(y)) / W_{\mathrm{exact}}(y)$ relative to the exact dense-manifold consistent peak set. Near-fold branch-confusion rate tracks missing the true branch or falsely merging both branches when the exact set is single-branch. Safety and efficiency metrics record discrete ($h=0.05$) and continuous ($d_{\mathrm{cont}} = \max\{0, 1 - L/\hat{P}_{\max}\}$) false-safe (missed-instability) rates, mean cooling action $\bar{d}$, and wall-clock online runtime (milliseconds per case). Proportions report Wilson $95\%$ confidence intervals; continuous metrics report $2000$-resample paired $95\%$ bootstrap confidence intervals and two-sided paired Wilcoxon signed-rank $p$-values against BCSI.
+
+\section{Results: Fold Scaling, Matched-Budget Comparisons, and 18650 Certification}\label{sec:results}
+
+\subsection{Empirical Verification of Theorem~\ref{thm:fold_scaling} Fold Scaling}
+Sweeping error bound scale $\varepsilon \in [5 \times 10^{-4}, 5 \times 10^{-2}]$ right at the fold crest verifies every exponent predicted by Theorem~\ref{thm:fold_scaling}. As plotted in Figure~\ref{fig:thm6}, mapping a parameter perturbation $\delta_\lambda = \varepsilon$ onto peak amplitude across $\lambda_c$ produces log-log slopes of $0.501$ on 1D Bratu ($\alpha = 1.264$) and $0.503$ on the cylindrical 18650 thermal fold ($\mathrm{Bi}=4.0$, $\alpha = 0.298$). Both match the exact $2\sqrt{\varepsilon/\alpha}$ square-root blowup law in Equation~\eqref{eq:thm6_param_blowup}. Conversely, BCSI's arc-length sensor-space peak enclosure maintains linear slopes of $1.027$ (1D Bratu) and $1.019$ (18650) directly at the turning point, confirming Equation~\eqref{eq:thm6_bcsi_peak}. Simultaneously, the induced parameter width of BCSI tightens to quadratic slopes of $2.060$ (1D Bratu) and $2.039$ (18650) at $\lambda_c$ while retaining linear slopes of $1.028$ and $1.037$ in the interior ($0.75\lambda_c$), matching Equation~\eqref{eq:thm6_bcsi_lam}. Furthermore, Figure~\ref{fig:thm6}(c) confirms second-order discretization convergence $O(h_{\mathrm{fd}}^2)$ with fitted order $2.15$ on cylindrical 18650 ($n \in \{21, 41, 81, 161\}$ versus $n=321$) and $2.00$ on 2D Bratu.
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=\textwidth]{fig3.pdf}
+\caption{Empirical verification of Theorem~\ref{thm:fold_scaling} fold-sensitivity Hausdorff enclosure scaling and $O(h_{\mathrm{fd}}^2)$ discretization convergence. Panels (a)--(b) confirm on 1D Bratu and cylindrical 18650 ($\mathrm{Bi}=4.0$) that parameter-space error produces $O(\sqrt{\varepsilon})$ peak blowup (slopes $0.501$ and $0.503$), whereas BCSI retains $O(\varepsilon)$ peak width at $\lambda_c$ (slopes $1.027$ and $1.019$) and $O(\varepsilon^2)$ fold-crest parameter localization (slopes $2.060$ and $2.039$). Panel (c) verifies $O(h_{\mathrm{fd}}^2)$ turning-point convergence across 18650 and 2D Bratu meshes.}
+\label{fig:thm6}
+\end{figure*}
+
+\subsection{1D Bratu, 2D Bratu, and Multi-Parameter 18650 Benchmark Comparison}
+The comparative benchmark outcomes at industrial thermocouple noise ($\sigma_\varepsilon = 0.015$, $\sigma_T \approx 0.15\text{ K}$, $\eta_{\mathrm{obs}} = 0.045$) are presented in Table~\ref{tab:main_comp} and Figure~\ref{fig:comp}. Benchmarks span 1D Bratu, 2D planar Bratu, cylindrical 18650 ($\mathrm{Bi}=4.0$, both core-sensed and non-invasive hidden-core BMS casing sensing), and the joint 3D multi-parameter $(\theta, \kappa, \mathrm{Bi})$ thermal-runaway case. Across all five benchmarks, BCSI delivers $100.0\%$ parameter containment coverage (Wilson $95\%$ CI $[99.01, 100.00]\%$ for $n=384$ and $[99.34, 100.00]\%$ for $n=576$) and $100.0\%$ peak containment. Near-fold branch confusion stays at $0.00\%$, and false-safe rates stay at $0.00\%$ under both discrete ($h=0.05$) and continuous safety certification. Critically, BCSI's outer-enclosure overestimation ratio stays tightly anchored at $\mathrm{OER} = 1.003$--$1.009$, remaining strictly conservative ($\ge 1.000$) and within $1\%$ of the continuous exact oracle. Mean cooling actions stay within $+0.007$--$+0.018$ of the unachievable oracle at $0.119$--$0.222\text{ ms}$ per case.
+
+Each competing baseline exposes a distinct structural trade-off. Orthogonal Legendre PCE and Bayesian MAP with Laplace approximation achieve fast runtimes ($0.32$--$1.11\text{ ms}$), yet both collapse on upper-branch runaway states and near-fold curvature. Their parameter coverage falls to $47.2\%$--$50.0\%$, near-fold branch confusion reaches $50.0\%$, and false-safe missed-instability rates hit $50.0\%$--$50.5\%$ (paired Wilcoxon $p \le 1.16 \times 10^{-43}$ versus BCSI in every system). Branch-blind SIVIA attains $100.0\%$ coverage and $0.00\%$ false-safe events, confirming interval conservatism. However, wrapping both sheets into a single hull explodes OER to $41.20\times$ (1D Bratu), $45.17\times$ (2D Bratu), $62.43\times$ (18650 core), $49.32\times$ (18650 hidden-core), and $61.48\times$ (3D multi-parameter; all Wilcoxon $p \le 1.59 \times 10^{-64}$ versus BCSI). That wrapping forces $100.0\%$ near-fold branch confusion and drives mean cooling actuation up to $0.700$--$0.800$, more than $2.4\times$ BCSI's cost. Online runtime also slows to $9.74$--$22.28\text{ ms}$ ($80\times$--$100\times$ slower than BCSI).
+
+Adaptive Metropolis MCMC represents the strongest modern probabilistic competitor because reversible branch-flip moves recover both sheets without local Gaussian assumptions. Nevertheless, three gaps persist against BCSI. First, probabilistic $95\%$ posterior credible intervals exclude the bounded-error tails, leaving parameter coverage at $92.71\%$--$94.79\%$ ($\mathrm{OER} = 0.55$--$0.57 < 1.0$). Continuous false-safe violations reach $1.04\%$--$3.12\%$ (paired Wilcoxon $p = 1.56 \times 10^{-2}$ on 1D Bratu, $p = 4.88 \times 10^{-4}$ on 2D Bratu and 3D multi-parameter, and $p = 6.33 \times 10^{-5}$ on $\mathrm{Bi}=10$). Second, stepping in physical $\lambda$-space causes boundary rejection at $\lambda > \lambda_c$ and near-fold branch confusion up to $2.08\%$ ($\mathrm{Bi}=4.0$) and $2.60\%$ ($\mathrm{Bi}=10.0$). Third, MCMC requires $10.74$--$15.03\text{ ms}$ per case, running $48\times$--$125\times$ slower than BCSI ($p < 10^{-60}$).
+
+\begin{table*}[ht!]
+\caption{Matched-Budget ($N_{\mathrm{eval}} = 80$ Per Regime) Comparative Benchmark Outcomes at $\sigma_\varepsilon = 0.015$ ($\sigma_T \approx 0.15\text{ K}$, $\eta_{\mathrm{obs}} = 0.045$)}
+\label{tab:main_comp}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{llccccccc}
+\toprule
+System ($n$) & Method & Cov.\ \% & Peak OER & NF Conf. & False-Safe \% & Mean $d$ & Time & Wilcoxon $p$ \\
+ &  & [95\% CI] & [95\% CI] & \% & (Disc./Cont.) &  & (ms) & (FS / OER) \\
+\midrule
+\multirow{6}{*}{\shortstack[l]{1D Bratu\\($384$)}}
+ & PCE & 49.74 [44.8, 54.7] & 0.44 [0.39, 0.49] & 50.00 & 50.00 / 50.00 & 0.0906 & 1.099 & $1.2\times 10^{-43}$ / $1.1\times 10^{-64}$ \\
+ & SIVIA (Blind) & 100.0 [99.0, 100] & 41.20 [40.0, 42.7] & 100.0 & 0.00 / 0.00 & 0.7000 & 10.681 & 1.00 / $1.0\times 10^{-64}$ \\
+ & Bayes Laplace & 48.18 [43.2, 53.2] & 0.43 [0.40, 0.45] & 50.00 & 50.00 / 50.00 & 0.1156 & 0.341 & $1.2\times 10^{-43}$ / $5.7\times 10^{-62}$ \\
+ & Adaptive MCMC & 92.71 [89.7, 94.9] & 0.55 [0.53, 0.57] & 0.52 & 0.00 / 1.82 & 0.2521 & 15.033 & $1.6\times 10^{-2}$ / $1.4\times 10^{-61}$ \\
+ & BCSI (Proposed) & 100.0 [99.0, 100] & 1.00 [1.00, 1.00] & 0.00 & 0.00 / 0.00 & 0.2542 & 0.126 & Ref.\ / Ref. \\
+ & Oracle & 100.0 [99.0, 100] & 1.00 [1.00, 1.00] & 0.00 & 0.00 / 0.00 & 0.2469 & --- & --- \\
+\midrule
+\multirow{6}{*}{\shortstack[l]{2D Bratu\\($384$)}}
+ & PCE & 50.00 [45.0, 55.0] & 0.44 [0.39, 0.49] & 50.00 & 50.00 / 50.00 & 0.1652 & 1.093 & $1.2\times 10^{-43}$ / $5.5\times 10^{-65}$ \\
+ & SIVIA (Blind) & 100.0 [99.0, 100] & 45.17 [44.4, 46.1] & 100.0 & 0.00 / 0.00 & 0.8000 & 10.909 & 1.00 / $1.6\times 10^{-65}$ \\
+ & Bayes Laplace & 48.44 [43.5, 53.4] & 0.44 [0.42, 0.46] & 50.00 & 50.00 / 50.26 & 0.1893 & 0.346 & $7.0\times 10^{-44}$ / $2.7\times 10^{-64}$ \\
+ & Adaptive MCMC & 93.49 [90.6, 95.6] & 0.56 [0.55, 0.57] & 0.00 & 0.00 / 3.12 & 0.3138 & 14.987 & $4.9\times 10^{-4}$ / $3.5\times 10^{-63}$ \\
+ & BCSI (Proposed) & 100.0 [99.0, 100] & 1.00 [1.00, 1.01] & 0.00 & 0.00 / 0.00 & 0.3210 & 0.123 & Ref.\ / Ref. \\
+ & Oracle & 100.0 [99.0, 100] & 1.00 [1.00, 1.00] & 0.00 & 0.00 / 0.00 & 0.3094 & --- & --- \\
+\midrule
+\multirow{6}{*}{\shortstack[l]{18650 Bi=4\\Core ($384$)}}
+ & PCE & 49.22 [44.3, 54.2] & 0.43 [0.39, 0.48] & 50.00 & 50.00 / 50.00 & 0.1660 & 1.086 & $1.2\times 10^{-43}$ / $1.1\times 10^{-64}$ \\
+ & SIVIA (Blind) & 100.0 [99.0, 100] & 62.43 [60.6, 64.4] & 100.0 & 0.00 / 0.00 & 0.8000 & 9.742 & 1.00 / $1.1\times 10^{-64}$ \\
+ & Bayes Laplace & 47.66 [42.7, 52.7] & 0.42 [0.40, 0.44] & 50.00 & 50.00 / 50.00 & 0.1935 & 0.315 & $1.2\times 10^{-43}$ / $1.8\times 10^{-64}$ \\
+ & Adaptive MCMC & 93.49 [90.6, 95.6] & 0.56 [0.53, 0.58] & 2.08 & 0.00 / 1.04 & 0.3322 & 14.880 & $1.3\times 10^{-1}$ / $1.3\times 10^{-60}$ \\
+ & BCSI (Proposed) & 100.0 [99.0, 100] & 1.01 [1.01, 1.01] & 0.00 & 0.00 / 0.00 & 0.3376 & 0.119 & Ref.\ / Ref. \\
+ & Oracle & 100.0 [99.0, 100] & 1.00 [1.00, 1.00] & 0.00 & 0.00 / 0.00 & 0.3219 & --- & --- \\
+\midrule
+\multirow{6}{*}{\shortstack[l]{18650 Bi=4\\Hidden ($384$)}}
+ & PCE & 50.00 [45.0, 55.0] & 0.44 [0.39, 0.49] & 50.00 & 50.00 / 50.00 & 0.1668 & 1.111 & $1.2\times 10^{-43}$ / $1.1\times 10^{-64}$ \\
+ & SIVIA (Blind) & 100.0 [99.0, 100] & 49.32 [48.0, 50.7] & 100.0 & 0.00 / 0.00 & 0.8000 & 9.842 & 1.00 / $1.1\times 10^{-64}$ \\
+ & Bayes Laplace & 47.66 [42.7, 52.7] & 0.41 [0.40, 0.43] & 50.00 & 50.00 / 50.52 & 0.1931 & 0.320 & $4.3\times 10^{-44}$ / $1.2\times 10^{-64}$ \\
+ & Adaptive MCMC & 94.79 [92.1, 96.6] & 0.57 [0.55, 0.58] & 1.04 & 0.00 / 1.30 & 0.3331 & 15.015 & $6.3\times 10^{-2}$ / $6.0\times 10^{-64}$ \\
+ & BCSI (Proposed) & 100.0 [99.0, 100] & 1.01 [1.01, 1.01] & 0.00 & 0.00 / 0.00 & 0.3400 & 0.123 & Ref.\ / Ref. \\
+ & Oracle & 100.0 [99.0, 100] & 1.00 [1.00, 1.00] & 0.00 & 0.00 / 0.00 & 0.3219 & --- & --- \\
+\midrule
+\multirow{6}{*}{\shortstack[l]{18650 3D\\MP ($576$)}}
+ & PCE & 49.65 [45.6, 53.7] & 0.47 [0.43, 0.51] & 50.00 & 50.00 / 50.17 & 0.1497 & 0.857 & $8.2\times 10^{-65}$ / $4.6\times 10^{-96}$ \\
+ & SIVIA (Blind) & 100.0 [99.3, 100] & 61.48 [60.0, 63.1] & 100.0 & 0.00 / 0.00 & 0.7979 & 22.282 & 1.00 / $4.7\times 10^{-96}$ \\
+ & Bayes Laplace & 47.22 [43.2, 51.3] & 0.41 [0.39, 0.43] & 50.00 & 50.00 / 50.00 & 0.1742 & 0.897 & $1.4\times 10^{-64}$ / $3.6\times 10^{-93}$ \\
+ & Adaptive MCMC & 93.23 [90.9, 95.0] & 0.55 [0.53, 0.56] & 0.00 & 0.00 / 2.08 & 0.3116 & 10.739 & $4.9\times 10^{-4}$ / $1.4\times 10^{-91}$ \\
+ & BCSI (Proposed) & 100.0 [99.3, 100] & 1.01 [1.01, 1.01] & 0.00 & 0.00 / 0.00 & 0.3135 & 0.222 & Ref.\ / Ref. \\
+ & Oracle & 100.0 [99.3, 100] & 1.00 [1.00, 1.00] & 0.00 & 0.00 / 0.00 & 0.3063 & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=\textwidth]{fig4.pdf}
+\caption{Matched-budget ($N_{\mathrm{eval}} = 80$ per regime) 5-method comparative benchmark across 1D Bratu, 2D Bratu, cylindrical 18650 (core-sensed and hidden-core BMS), and joint 3D multi-parameter certification at $\sigma_\varepsilon = 0.015$ ($\sigma_T \approx 0.15\text{ K}$). Panel (a) shows parameter coverage with Wilson $95\%$ CIs; Panel (b) contrasts outer-enclosure sharpness (OER, log scale) against the oracle reference; Panel (c) compares continuous false-safe rates; Panel (d) plots online runtime in milliseconds per case.}
+\label{fig:comp}
+\end{figure*}
+
+\subsection{Noise-Level Scaling and Convective Biot Regimes on the 18650 Cell}
+To confirm robustness across sensor grades and cooling architectures, Table~\ref{tab:noise_biot} and Figure~\ref{fig:noise_biot} summarize performance across calibrated RTD ($\sigma_T = 0.04\text{ K}$), industrial thermocouple ($\sigma_T = 0.15\text{ K}$), and noisy automotive BMS thermistor ($\sigma_T = 0.35\text{ K}$) error scales. Results also cover forced-air ($\mathrm{Bi}=1.0$) and direct immersion ($\mathrm{Bi}=10.0$) boundaries. Two critical engineering findings emerge. First, tightening sensor noise from $0.35\text{ K}$ to $0.04\text{ K}$ magnifies branch-blind SIVIA's wrapping ratio sharply: from $26.86\times$ up to $228.82\times$ on 18650 ($\mathrm{Bi}=4.0$) and from $17.22\times$ up to $150.46\times$ on 1D Bratu. This inflation occurs because the exact consistent peak interval shrinks linearly with $\varepsilon$ while SIVIA's unsplit cross-branch hull remains fixed by the inter-branch gap. By contrast, BCSI tracks the exact set width across all three noise decades ($\mathrm{OER} = 1.001$--$1.033$) while maintaining $100.0\%$ peak containment and $0.00\%$ false-safe rates. Parameter coverage stays at $99.74\%$--$100.0\%$, with only $1/384$ slight boundary rounding on 2D Bratu at $\sigma_\varepsilon = 0.004$. Second, under non-invasive hidden-core BMS sensing at high noise ($\sigma_T = 0.35\text{ K}$), BCSI flags dual-branch ambiguity on just $0.52\%$ of near-fold cases inside Theorem~\ref{thm:fold_scaling}'s irreducible overlap zone ($\Delta \le \Delta_{\mathrm{crit}}$), while preserving $0.00\%$ false-safe failures. Adaptive MCMC instead incurs $0.26\%$ discrete and $1.82\%$ continuous false-safe events ($p = 1.56 \times 10^{-2}$). The same sampler reaches $0.52\%$ discrete and $2.34\%$ continuous false-safe rates on forced-air cooling ($\mathrm{Bi}=1.0$, $p = 3.91 \times 10^{-3}$). Immersion cooling yields $0.26\%$ discrete and $4.17\%$ continuous false-safe rates ($\mathrm{Bi}=10.0$, $p = 6.33 \times 10^{-5}$).
+
+\begin{table*}[ht!]
+\caption{Sensor Noise Sensitivity ($\sigma_T \in \{0.04, 0.35\}\text{ K}$) and Convective Cooling Biot Regimes ($\mathrm{Bi} \in \{1.0, 10.0\}$ at $0.15\text{ K}$)}
+\label{tab:noise_biot}
+\centering\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{llccccccc}
+\toprule
+Regime / Noise ($n = 384$) & Method & Cov.\ \% & OER & NF Conf.\ \% & False-Safe \% & Mean $d$ & Time (ms) & Wilcoxon $p$ \\
+ &  &  &  &  & (Disc./Cont.) &  &  & (Cont.\ FS) \\
+\midrule
+\multirow{5}{*}{\shortstack[l]{18650 Bi=4\\$\sigma_T = 0.04\text{ K}$}}
+ & PCE & 38.28 & 0.32 & 50.00 & 50.00 / 54.69 & 0.1620 & 1.090 & $1.4\times 10^{-47}$ \\
+ & SIVIA (Blind) & 100.00 & 228.82 & 100.00 & 0.00 / 0.00 & 0.8000 & 9.578 & 1.00 \\
+ & Bayes Laplace & 46.88 & 0.42 & 50.00 & 50.00 / 50.78 & 0.1883 & 0.321 & $2.6\times 10^{-44}$ \\
+ & Adaptive MCMC & 86.20 & 0.53 & 0.52 & 0.00 / 5.99 & 0.3255 & 14.963 & $1.6\times 10^{-6}$ \\
+ & BCSI (Proposed) & 100.00 & 1.03 & 0.00 & 0.00 / 0.00 & 0.3284 & 0.121 & Ref. \\
+\midrule
+\multirow{5}{*}{\shortstack[l]{18650 Bi=4 Hidden\\$\sigma_T = 0.35\text{ K}$}}
+ & PCE & 50.00 & 0.44 & 50.00 & 50.00 / 50.00 & 0.1729 & 1.111 & $1.2\times 10^{-43}$ \\
+ & SIVIA (Blind) & 100.00 & 21.05 & 88.02 & 0.00 / 0.00 & 0.8000 & 10.307 & 1.00 \\
+ & Bayes Laplace & 47.66 & 0.39 & 50.00 & 50.00 / 50.00 & 0.1980 & 0.331 & $1.2\times 10^{-43}$ \\
+ & Adaptive MCMC & 95.31 & 0.57 & 0.00 & 0.26 / 1.82 & 0.3423 & 15.155 & $1.6\times 10^{-2}$ \\
+ & BCSI (Proposed) & 100.00 & 1.00 & 0.52 & 0.00 / 0.00 & 0.3546 & 0.124 & Ref. \\
+\midrule
+\multirow{5}{*}{\shortstack[l]{18650 Bi=1 Air\\($T_c = 117.6^\circ\text{C}$)}}
+ & PCE & 50.00 & 0.44 & 50.00 & 50.00 / 50.00 & 0.0962 & 1.088 & $1.2\times 10^{-43}$ \\
+ & SIVIA (Blind) & 100.00 & 49.74 & 100.00 & 0.00 / 0.00 & 0.7500 & 8.093 & 1.00 \\
+ & Bayes Laplace & 46.09 & 0.42 & 50.00 & 50.00 / 50.00 & 0.1482 & 0.300 & $1.2\times 10^{-43}$ \\
+ & Adaptive MCMC & 91.41 & 0.52 & 1.04 & 0.52 / 2.34 & 0.2806 & 14.870 & $3.9\times 10^{-3}$ \\
+ & BCSI (Proposed) & 100.00 & 1.00 & 0.00 & 0.00 / 0.00 & 0.2848 & 0.122 & Ref. \\
+\midrule
+\multirow{5}{*}{\shortstack[l]{18650 Bi=10 Imm.\\($T_c = 128.3^\circ\text{C}$)}}
+ & PCE & 49.22 & 0.43 & 50.00 & 50.00 / 50.00 & 0.1969 & 1.088 & $1.2\times 10^{-43}$ \\
+ & SIVIA (Blind) & 100.00 & 63.15 & 100.00 & 0.00 / 0.00 & 0.8000 & 9.647 & 1.00 \\
+ & Bayes Laplace & 45.57 & 0.41 & 50.00 & 50.00 / 51.04 & 0.2207 & 0.315 & $1.6\times 10^{-44}$ \\
+ & Adaptive MCMC & 91.41 & 0.55 & 2.60 & 0.26 / 4.17 & 0.3447 & 14.830 & $6.3\times 10^{-5}$ \\
+ & BCSI (Proposed) & 100.00 & 1.01 & 0.00 & 0.00 / 0.00 & 0.3475 & 0.119 & Ref. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=\textwidth]{fig5.pdf}
+\caption{Physical sensor noise scaling and convective Biot regime evaluation on the cylindrical 18650 lithium-ion thermal-runaway benchmark. Panel (a) plots parameter containment across $\sigma_T \in \{0.04, 0.15, 0.35\}\text{ K}$ under core and hidden-core BMS sensing. Panel (b) illustrates SIVIA's wrapping explosion at low noise ($\mathrm{OER} = 228.8\times$ at $0.04\text{ K}$) versus BCSI's uniform sharpness ($\mathrm{OER} = 1.004$--$1.033$). Panel (c) compares mean cooling actuation across forced-air ($\mathrm{Bi}=1$), cold-plate ($\mathrm{Bi}=4$), immersion ($\mathrm{Bi}=10$), and joint 3D multi-parameter uncertainty.}
+\label{fig:noise_biot}
+\end{figure*}
+
+\subsection{Multi-Objective Pareto Synthesis}
+Synthesizing safety, actuation cost, enclosure fidelity, and computational speed in Figure~\ref{fig:pareto} avoids hiding trade-offs behind a single weighted score. In Figure~\ref{fig:pareto}(a), BCSI clusters directly beside the Truth Oracle along the zero-violation vertical axis at $\bar{d} \in [0.254, 0.340]$. This placement strictly dominates branch-blind SIVIA ($\bar{d} \in [0.700, 0.800]$) in actuation economy, while eliminating the $1.04\%$--$3.12\%$ continuous false-safe risk of Adaptive MCMC and the $50.0\%$ failure rate of PCE and Laplace. In Figure~\ref{fig:pareto}(b), BCSI uniquely occupies the bottom-left Pareto corner with under $1\%$ enclosure error ($|\mathrm{OER} - 1| \le 0.009$) and sub-quarter-millisecond runtime ($0.119$--$0.222\text{ ms}$). BCSI beats SIVIA by more than three orders of magnitude in enclosure accuracy and beats both SIVIA and Adaptive MCMC by roughly two orders of magnitude in online latency.
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=\textwidth]{fig6.pdf}
+\caption{Multi-objective Pareto synthesis across 1D Bratu, 2D Bratu, cylindrical 18650 (core and hidden-core), and joint 3D multi-parameter benchmarks at $\sigma_\varepsilon = 0.015$. Panel (a) maps continuous false-safe rate against mean cooling action $\bar{d}$, showing BCSI adjacent to the Truth Oracle at zero violations. Panel (b) maps enclosure fidelity error $|\mathrm{OER} - 1|$ against online wall-clock runtime, isolating BCSI in the ideal low-error, sub-millisecond corner.}
+\label{fig:pareto}
+\end{figure*}
+
+\section{Stress Tests, Limitations, and Validity Boundaries}\label{sec:stress}
+
+\subsection{Heavy-Tailed Noise, Out-of-Catalog Closures, and Dimensionality Scaling}
+Every deterministic containment guarantee depends on valid error bounds and model coverage. Three targeted stress tests in Figure~\ref{fig:stress} map the exact failure boundaries of BCSI. First, Figure~\ref{fig:stress}(a) evaluates variance-matched unbounded Gaussian, heavy-tailed Laplace, and Student-$t_3$ sensor shocks ($\sigma_\varepsilon = 0.015$, $\eta_{\mathrm{obs}} = 0.045$, $n=240$ cases per cell) across 1D Bratu, 2D Bratu, and cylindrical 18650 ($\mathrm{Bi}=4.0$). Unbounded Gaussian noise preserves $99.17\%$--$99.58\%$ BCSI coverage with $0.00\%$ false-safe events. Heavy-tailed Laplace and Student-$t_3$ outliers occasionally exceed the fixed $3\sigma$ threshold, reducing BCSI coverage to $96.25\%$--$97.50\%$ and raising fail-closed fallbacks to $0.42\%$--$2.08\%$. On cylindrical 18650 under Student-$t_3$ shocks, one unbuffered outlier ($1/240 = 0.42\%$) causes a violation (matching MCMC's $0.42\%$ discrete failure). Activating Theorem~\ref{thm:containment}'s peak buffer $\delta_P = 2\eta_{\mathrm{obs}}$ restores $0/240$ ($0.00\%$) violations at $+0.0185$ mean cooling action ($0.3471$ versus $0.3285$).
+
+Second, Figure~\ref{fig:stress}(b) holds a discrete $44$-tuple catalog fixed at $\kappa \in \{0.90, 1.10\}$ while sweeping true continuous conductivity closures across $\kappa_* \in [0.82, 1.18]$ ($n = 120$ cases per point). At tight tolerance $\eta_{\mathrm{obs}} = 0.012$, out-of-catalog closures trigger $40.0\%$--$75.8\%$ fail-closed fallbacks on 18650 ($22.5\%$--$68.3\%$ on 1D Bratu) while holding BCSI violations at $0.00\%$. By contrast, an unconstrained all-branch point minimizer incurs $8.33\%$ false-safe violations at $\kappa_* \in \{0.86, 1.00, 1.18\}$, and PCE remains at $50.0\%$. Widening the acceptance box to $\eta_{\mathrm{obs}} = 0.050$ absorbs intermediate closures into catalog neighbors, lowering fallback to $0.0\%$--$22.5\%$. However, that wider box exposes $2.50\%$ unbuffered BCSI violations at $\kappa_* = 1.18$ on 18650 ($8.33\%$ at $\kappa_* = 0.82$ on 1D Bratu). Activating the Theorem~\ref{thm:containment} peak buffer $\delta_P = 2\eta_{\mathrm{obs}}$ eliminates every violation ($0.00\%$) across all nine closures at $\le +0.012$ mean cooling cost.
+
+Third, Figure~\ref{fig:stress}(c) reports an honest curse-of-dimensionality scaling audit as uncertain parameter dimension rises from $d_p = 1$ ($\theta$ only) through $d_p = 2$ ($\theta, \kappa$), $d_p = 3$ ($\theta, \kappa, \mathrm{Bi}$), and $d_p = 4$ ($\theta, \kappa, \mathrm{Bi}, \beta_{\mathrm{act}}$) with $8$ discretization slices per extra parameter. Unfactorized tensor continuation grows exponentially from $80$ to $40{,}960$ offline PDE solves ($1.44\text{ ms}$ online scan). Applying Theorem~\ref{thm:fold_equiv}'s closure factorization $\lambda = \kappa\theta$ removes one full dimension for $d_p \ge 2$. This step cuts offline PDE solves by $8\times$ ($80, 80, 640, 5{,}120$) and keeps online scans at $0.006$--$0.134\text{ ms}$. Even with factorization, tensor continuation still grows exponentially beyond $d_p > 3$--$4$, whereas a total-degree-$5$ sparse PCE basis requires only $6, 21, 56, 126$ terms. Combining branch-indexed arc-length decomposition with sparse adaptive surrogates over auxiliary parameters offers a clear path for high-dimensional problems.
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=\textwidth]{fig7.pdf}
+\caption{Stress tests and honest scaling limits. Panel (a) reports BCSI coverage under bounded $3\sigma$, unbounded Gaussian, heavy-tailed Laplace, and Student-$t_3$ noise ($n=240$ cases/cell). Panel (b) sweeps continuous out-of-catalog conductivity closures $\kappa_* \in [0.82, 1.18]$ on 18650 ($\mathrm{Bi}=4.0$), contrasting fail-closed fallbacks, all-branch point failures ($8.33\%$), and zero-violation buffered BCSI. Panel (c) audits offline PDE growth from $d_p = 1$ to $4$, illustrating both Theorem~\ref{thm:fold_equiv}'s $8\times$ factorization savings and BCSI's high-dimensional limit relative to sparse PCE.}
+\label{fig:stress}
+\end{figure*}
+
+\subsection{Explicit Scope and Validity Boundaries}
+All conclusions remain strictly bounded by the modeling assumptions summarized in Table~\ref{tab:boundaries}. First, Equation~\eqref{eq:cyl_bvp} models steady radial conduction with single-stage SEI Arrhenius kinetics and constant $\beta_{\mathrm{act}}$ at $T_{\mathrm{ref}} = 120^\circ\text{C}$. Transient reactant depletion, multi-stage cathode--electrolyte coupling, venting, and cell-to-cell 3D pack propagation are excluded. Second, cooling reduction $(1-d)P(q) \le L$ models peak-reduction capacity algebraically rather than solving a closed-loop transient boundary-flux controller. Third, deterministic $100\%$ containment requires valid sensor error bounds $\|\varepsilon\|_\infty \le \eta_{\mathrm{obs}}$ and verified knot interpolation margins. Unmodeled heavy-tailed shocks require widening $\eta_{\mathrm{obs}}$ or applying peak buffer $\delta_P$, as shown in Figure~\ref{fig:stress}(a). Fourth, balanced $50/50$ lower/upper branch sampling constructs a controlled safety stress test rather than estimating empirical battery failure prevalence. Finally, as quantified in Figure~\ref{fig:stress}(c), direct arc-length manifold enumeration fits low-to-moderate parameter dimensions ($d_p \le 4$) typical of thermal certification models. Very high-dimensional spatial fields require hybrid branch-indexed sparse surrogates.
+
+\begin{table*}[ht!]
+\caption{Validity Boundaries: Verified Scope Versus Excluded Extrapolations}
+\label{tab:boundaries}
+\centering\footnotesize
+\begin{tabular}{p{.21\textwidth}p{.35\textwidth}p{.34\textwidth}}
+\toprule
+Result / Component & Verified Within Present Study & Excluded Extrapolation \\
+\midrule
+18650 thermal model & Steady cylindrical radial SEI fold using Hatchard/Kim constants across $\mathrm{Bi} \in \{1, 4, 10\}$ & Transient 3D multi-stage cathode/electrolyte runaway, venting, or pack propagation \\
+Zero false-safe ($0.00\%$) & Holds across all $5{,}952$ bounded-error cases and $\delta_P$-buffered heavy-tail / $\kappa_*$ stress tests & Distribution-free guarantees under uncalibrated sensor faults without buffering \\
+Enclosure tightness & $\mathrm{OER} = 1.001$--$1.033$ via exact segment-box intersection ($N_{\mathrm{eval}} = 80$/regime) & High-dimensional parameter fields ($d_p \gg 4$) without sparse auxiliary surrogates \\
+Fold scaling (Theorem~\ref{thm:fold_scaling}) & $O(\sqrt{\varepsilon})$ parameter blowup vs.\ $O(\varepsilon)$ BCSI peak and $O(\varepsilon^2)$ fold-crest $\Delta\lambda$ & Higher-codimension bifurcations (cusp/Hopf) with degenerate curvature $\lambda''(s_*) = 0$ \\
+Cooling actuation & Algebraic peak margin $(1-d)P(q) \le L$ on discrete $\calD_h$ and continuous $d_{\mathrm{cont}}$ & Closed-loop transient coolant pump dynamics or actuator saturation delays \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Conclusion}\label{sec:conclusion}
+
+Explicitly indexing nonlinear fold-bifurcation manifolds by branch and closure labels along an $L^2$-normalized pseudo-arc-length coordinate resolves the long-standing tension between deterministic safety guarantees and sharp uncertainty enclosures. Six mathematical results unify fold geometry, closure--parameter rank deficiency, cube separation, finite-catalog and buffered off-catalog safety transfer, oracle parity, peak-bounded conservatism, and exact fold-sensitivity Hausdorff scaling. In particular, Theorem~\ref{thm:fold_scaling} proves and empirically verifies why parameter-centric perturbations suffer $O(\sqrt{\varepsilon})$ peak blowup near the turning point $\lambda_c$. By contrast, arc-length sensor-space set inversion retains linear $O(\varepsilon + h_{\mathrm{fd}}^2)$ peak enclosure width directly through the fold. Evaluation spans $5{,}952$ matched-budget cases across 1D Bratu, 2D planar Bratu, and a real-parameter cylindrical 18650 lithium-ion thermal-runaway cell under forced-air, cold-plate, immersion, hidden-core, and joint 3D multi-parameter regimes. Across these benchmarks, BCSI achieves $100.0\%$ peak containment, overestimation ratios of $1.001$--$1.033$, zero false-safe events, and $0.12$--$0.22\text{ ms}$ online certification runtime. By contrast, single-sheet PCE and Bayesian MAP with Laplace fail on half of all cases, and branch-blind SIVIA inflates enclosures by $17\times$--$229\times$ with high cooling waste. Adaptive Metropolis MCMC leaves $1.0\%$--$6.3\%$ continuous false-safe risk at roughly $100\times$ higher latency. Stress sweeps over heavy-tailed noise, out-of-catalog conductivity closures, and parameter dimension $d_p = 1$--$4$ clearly define BCSI's practical operating envelope for safety-critical thermal certification.
+
+\section*{Declarations}
+
+Authors' contributions: Nguyen Minh Tuan conceived the theoretical formulation, guided the mathematical proofs, and supervised the study. Bui Phi Hung developed the continuation solvers, matched-budget inverse benchmarks, and reproducibility archive. Nguyen Hong Son verified the analytical derivations, physical lithium-ion parameterization, and statistical evaluations. Huynh Trong Thua coordinated manuscript preparation, visual verification, and final critical revision. All authors read and approved the final manuscript.
+
+Availability of data and materials: All reproducible solver scripts, raw experimental result tables, figure generation code, and SHA-256 verification manifests supporting this study are publicly available at \url{https://github.com/Thien-y1502/branch-closure-set-inversion-artifact}.
+
+Competing interests: The authors confirm no competing interests.
+
+Funding: Not applicable.
+
+Ethics approval and consent to participate: Not applicable.
+
+Acknowledgments: The authors thank the anonymous reviewers for constructive advice and helpful discussions.
+
+\begin{thebibliography}{99}
+
+\bibitem{fk69} D. A. Frank-Kamenetskii, Diffusion and Heat Transfer in Chemical Kinetics, 2nd ed. New York, NY, USA: Plenum Press, 1969, ISBN 978-0-306-30349-4.
+
+\bibitem{hatchard01} T. D. Hatchard, D. D. MacNeil, A. Basu, and J. R. Dahn, ``Thermal model of cylindrical and prismatic lithium-ion cells,'' Journal of The Electrochemical Society, vol. 148, no. 7, p. A755, Jul. 2001, doi: 10.1149/1.1377592.
+
+\bibitem{kim07} G.-H. Kim, A. Pesaran, and R. Spotnitz, ``A three-dimensional thermal abuse model for lithium-ion cells,'' Journal of Power Sources, vol. 170, no. 2, pp. 476--489, Jul. 2007, doi: 10.1016/j.jpowsour.2007.04.018.
+
+\bibitem{melcher16} A. Melcher, C. Ziebert, M. Rohde, and H. J. Seifert, ``Modeling and simulation of the thermal runaway behavior of cylindrical Li-ion cells---Computing of critical parameters,'' Energies, vol. 9, no. 4, Art. no. 292, Apr. 2016, doi: 10.3390/en9040292.
+
+\bibitem{he20} X. He, F. Restuccia, Y. Zhang, Z. Hu, X. Huang, J. Fang, and G. Rein, ``Experimental study of self-heating ignition of lithium-ion batteries during storage: Effect of the number of cells,'' Fire Technology, vol. 56, no. 6, pp. 2649--2669, Nov. 2020, doi: 10.1007/s10694-020-01011-y.
+
+\bibitem{xiu02} D. Xiu and G. E. Karniadakis, ``The Wiener--Askey polynomial chaos for stochastic differential equations,'' SIAM Journal on Scientific Computing, vol. 24, no. 2, pp. 619--644, Jan. 2002, doi: 10.1137/S1064827501387826.
+
+\bibitem{sudret08} B. Sudret, ``Global sensitivity analysis using polynomial chaos expansions,'' Reliability Engineering and System Safety, vol. 93, no. 7, pp. 964--979, Jul. 2008, doi: 10.1016/j.ress.2007.04.002.
+
+\bibitem{jaulin93} L. Jaulin and E. Walter, ``Set inversion via interval analysis for nonlinear bounded-error estimation,'' Automatica, vol. 29, no. 4, pp. 1053--1064, Apr. 1993, doi: 10.1016/0005-1098(93)90106-4.
+
+\bibitem{jaulin01} L. Jaulin, M. Kieffer, O. Didrit, and E. Walter, Applied Interval Analysis. London, U.K.: Springer, 2001, doi: 10.1007/978-1-4471-0249-6.
+
+\bibitem{stuart10} A. M. Stuart, ``Inverse problems: A Bayesian perspective,'' Acta Numerica, vol. 19, pp. 451--559, May 2010, doi: 10.1017/s0962492910000061.
+
+\bibitem{haario01} H. Haario, E. Saksman, and J. Tamminen, ``An adaptive Metropolis algorithm,'' Bernoulli, vol. 7, no. 2, pp. 223--242, Apr. 2001, doi: 10.2307/3318737.
+
+\bibitem{agata26} R. Agata and T. Okazaki, ``Functional-prior-based approaches to Bayesian PDE-constrained inversion using physics-informed neural networks,'' Computer Methods in Applied Mechanics and Engineering, vol. 461, Art. no. 119280, Aug. 2026, doi: 10.1016/j.cma.2026.119280.
+
+\bibitem{deguchi25} S. Deguchi and M. Asai, ``Reliable and efficient inverse analysis using physics-informed neural networks with normalized distance functions and adaptive weight tuning,'' Machine Learning: Science and Technology, vol. 6, no. 4, Art. no. 045055, Nov. 2025, doi: 10.1088/2632-2153/ae1b71.
+
+\bibitem{horsky26} J. Horsky and A. Wynn, ``Structure informed neural networks for boundary observation problems,'' Computer Methods in Applied Mechanics and Engineering, vol. 461, Art. no. 119226, Jul. 2026, doi: 10.1016/j.cma.2026.119226.
+
+\bibitem{gahlyan26} A. Gahlyan, A. Mahajan, and P. Rana, ``Homotopy-based neural network framework for detecting multiplicity and stability of solutions for tetra hybrid nanofluid in channel flow,'' Chinese Journal of Physics, vol. 103, pp. 1605--1633, Jun. 2026, doi: 10.1016/j.cjph.2026.06.015.
+
+\bibitem{sanderse25} B. Sanderse, P. Stinis, R. Maulik, and S. E. Ahmed, ``Scientific machine learning for closure models in multiscale problems: A review,'' Foundations of Data Science, vol. 7, no. 1, pp. 298--337, Oct. 2024, doi: 10.3934/fods.2024043.
+
+\bibitem{ahmad26} B. Ahmad, M. Abubakar, A. Sultan, S. B. Hussain, and Y. Y. Ghadi, ``Physics-informed machine learning approach for radiative MHD dusty Maxwell nanofluid flow over a stretching/shrinking surface in a non-Darcy porous medium: A case of dual solutions,'' AIMS Mathematics, vol. 11, no. 11, pp. 36026--36064, Jan. 2026, doi: 10.3934/math.20261395.
+
+\bibitem{rooman26} M. Rooman, G. Ramasekhar, G. Alhawael, Z. Shah, and W. Deeban, ``Statistical and stability analysis of MHD nanofluid flow over a stretching surface with melting and slip effects,'' Journal of Mathematics, vol. 2026, no. 1, Jan. 2026, doi: 10.1155/jom/5643457.
+
+\bibitem{revnic25} C. Revnic, T. Grosan, and I. Pop, ``Dual solutions of ternary hybrid nanofluids stagnation point over a linearly stretching/shrinking sheet,'' Journal of Thermal Analysis and Calorimetry, vol. 150, no. 14, pp. 11265--11274, Jun. 2025, doi: 10.1007/s10973-025-14195-8.
+
+\bibitem{alqarni26} M. Z. Alqarni, M. A. Ramadan, and N. M. El-Shazly, ``A novel generalization of Chebyshev wavelet bases and its application to Bratu's boundary value problem,'' AIMS Mathematics, vol. 11, no. 4, pp. 11634--11658, Jan. 2026, doi: 10.3934/math.2026480.
+
+\bibitem{jabeen26} S. Jabeen, B. Kanwal, I. M. Aldawish, and S. El-Deeb, ``Minimization of Bratu-type obstacle boundary value problem and exponential variational inequalities: Existence, uniqueness, and applications,'' AIMS Mathematics, vol. 11, no. 8, pp. 25601--25626, Jan. 2026, doi: 10.3934/math.20261026.
+
+\bibitem{hailat26} I. Hailat, ``Improved analytical technique based on LaPlace transform and homotopy perturbation method for solving fractional Bratu-type equations,'' International Journal of Differential Equations, vol. 2026, no. 1, Jan. 2026, doi: 10.1155/ijde/4919468.
+
+\bibitem{tuanbnn25} Nguyen Minh Tuan and P. Meesad, ``New solutions of sixth-order Benney--Luke equation using bilinear neural network method,'' Zeitschrift fur Angewandte Mathematik und Physik, vol. 76, no. 4, Art. no. 133, Jun. 2025, doi: 10.1007/s00033-025-02516-8.
+
+\bibitem{tuanpdeam24} Nguyen Minh Tuan, S. Koonprasert, S. Sirisubtawee, and P. Meesad, ``The bilinear neural network method for solving Benney--Luke equation,'' Partial Differential Equations in Applied Mathematics, vol. 10, Art. no. 100682, Jun. 2024, doi: 10.1016/j.padiff.2024.100682.
+
+\bibitem{tuansoftmax25} Nguyen Minh Tuan and P. Meesad, ``A novel softmax method for solving second Benney--Luke equation,'' Journal of Computational and Applied Mathematics, vol. 472, Art. no. 116791, 2025, doi: 10.1016/j.cam.2025.116791.
+
+\bibitem{tuanthermal25} Nguyen Minh Tuan, M. S. Alqurashi, A. A. Alderremy, and E. E. Mahmoud, ``Repercussions of concentration and thermal transport of magnetized radiative ternary nanofluid over spinning sphere: Three neural layers modeling,'' Journal of Radiation Research and Applied Sciences, vol. 18, no. 2, Art. no. 101508, Apr. 2025, doi: 10.1016/j.jrras.2025.101508.
+
+\bibitem{kuznetsov26} K. Kuznetsov and E. Amosova, ``Physics informed neural networks for solving inverse boundary-value problems of complex heat transfer,'' Discrete and Continuous Dynamical Systems - S, 2026, doi: 10.3934/dcdss.2026273.
+
+\bibitem{gudipati26} G. S. Krishna, J. J, M. C. Vijayakumar, B. Chakravarthy, and B. Srinivasan, ``Modified-inverse physics informed neural networks for determination of orthotropic thermal conductivities,'' International Journal of Numerical Methods for Heat and Fluid Flow, pp. 1--33, Jul. 2026, doi: 10.1108/hff-03-2026-0324.
+
+\bibitem{oliveira26} I. A. R. Oliveira, D. A. S. Mendes, H. F. C. Velho, and E. S. Pereira, ``Solving backward heat transfer by physics-informed machine learning,'' Computational and Applied Mathematics, vol. 45, no. 10, Jun. 2026, doi: 10.1007/s40314-026-03818-x.
+
+\bibitem{shang26} Y. Shang, D. Liu, and H. Wu, ``Identification of a moving heat-flux boundary condition in thermite-based wellbore plugging and abandonment with physics-informed neural networks,'' International Journal of Heat and Mass Transfer, vol. 267, Art. no. 129004, May 2026, doi: 10.1016/j.ijheatmasstransfer.2026.129004.
+
+\bibitem{liuheat26} T. Liu, Q. Zou, X. Ruan, D. Yan, J. Kafle, and Z. Lan, ``Physics-informed neural networks for solving steady-state heat conduction inverse problems,'' Advances in Differential Equations and Control Processes, Mar. 2026, doi: 10.59400/adecp3584.
+
+\bibitem{wangpinn26} C. Wang, ``Uncertainty-aware physics-informed neural networks,'' Systems and Soft Computing, vol. 8, Art. no. 200489, Apr. 2026, doi: 10.1016/j.sasc.2026.200489.
+
+\bibitem{wangreview26} Q. Wang, M.-W. Zeng, Y. Zhou, Y. Chen, S. Chen, and M. Yu, ``Machine learning and physics-informed neural networks for predictive heat transfer: Methods, applications, and engineering use,'' Frontiers in Heat and Mass Transfer, pp. 1--10, Jan. 2026, doi: 10.32604/fhmt.2026.091472.
+
+\bibitem{liheat26} Y. Li et al., ``Physics-informed neural networks for heat transfer: A mechanism-driven review of conduction, convection, radiation, and coupled multiphysics systems,'' Applied Thermal Engineering, vol. 303, Art. no. 132483, Jul. 2026, doi: 10.1016/j.applthermaleng.2026.132483.
+
+\bibitem{khalid26} I. Khalid, Z. A. Qureshi, S. Oterkus, and E. Oterkus, ``A stable and well-posed iFEM framework for inverse heat transfer in energy applications,'' Engineering with Computers, vol. 42, no. 4, Jun. 2026, doi: 10.1007/s00366-026-02378-2.
+
+\bibitem{zetoon26} R. Zetoon and A. Hussain, ``Uncertainty-guided AI framework for electromagnetic--hydrothermal performance enhancement in hybrid nanofluid flow,'' Multiscale and Multidisciplinary Modeling, Experiments and Design, vol. 9, no. 1, Mar. 2026, doi: 10.1007/s41939-025-01129-y.
+
+\bibitem{hussain26} A. Hussain, S. Ali, and R. Iqbal, ``Uncertainty-aware fuzzy soft-computing framework for thermal optimization of Jeffery hybrid nanofluid flow over a Riga surface,'' Engineering Applications of Artificial Intelligence, vol. 178, Art. no. 115004, May 2026, doi: 10.1016/j.engappai.2026.115004.
+
+\bibitem{rehman26} S. Rehman, A. Farooq, and M. A. Iqbal, ``Neuro-heuristic and regression-based modeling of three-dimensional Williamson--micropolar nanofluid flow with regularization and uncertainty quantification,'' Engineering Applications of Artificial Intelligence, vol. 166, Art. no. 113667, Dec. 2025, doi: 10.1016/j.engappai.2025.113667.
+
+\bibitem{salah26} S. H. Salah, A. Ochi, and S. Bezi, ``Inter-material transfer learning for accelerated nanofluid heat transfer prediction: A machine learning approach for energy systems,'' Energy Science and Engineering, vol. 14, no. 9, pp. 4316--4332, Jun. 2026, doi: 10.1002/ese3.70580.
+
+\bibitem{jadidi26} S. Al. Jadidi, R. Moolya, R. Padidhapu, S. Subramanian, and S. Moolya, ``From experiments to AI: A comparative review of machine learning approaches for predicting nanofluid thermophysical properties,'' Nanomaterials, vol. 16, no. 4, p. 272, Feb. 2026, doi: 10.3390/nano16040272.
+
+\bibitem{li26} S. Li, Z. Shah, and M. Talha, ``Hybrid stochastic intelligence technique for scrutinizing unsteady tangent hyperbolic nanofluid flow under buoyancy and radiative effects,'' Physics Letters A, vol. 580, Art. no. 131533, Feb. 2026, doi: 10.1016/j.physleta.2026.131533.
+
+\bibitem{tuanhung2026} Nguyen Minh Tuan, P. Meesad, B. P. Hung, and M. Maliyaem, ``SLOT-GUARD-LRU: A smoothing-aware page replacement policy for heterogeneous slot-based caches,'' in Lecture Notes in Networks and Systems: Proc. 22nd Int. Conf. Comput. Inf. Technol. (IC2IT 2026), 2026, pp. 88--98, doi: \url{10.1007/978-3-032-28048-0_9}.
+
+\bibitem{fedpuc26} Nguyen Minh Tuan and B. P. Hung, ``FedPUC: Support-adaptive perturbed summary communication for model-heterogeneous federated learning,'' in Proc. 2026 10th Int. Conf. on I-SMAC (IoT in Social, Mobile, Analytics and Cloud) (I-SMAC), 2026, pp. 798--803, doi: \url{10.1109/i-smac70384.2026.11747489}.
+
+\bibitem{tuanmlcse26} Nguyen Minh Tuan and B. P. Hung, ``Failure boundaries of a rigid wave prior in operator learning: A controlled study of retarded--dispersion attention,'' Machine Learning for Computational Science and Engineering, vol. 2, no. 2, Art. no. 65, 2026, doi: \url{10.1007/s44379-026-00111-w}.
+
+\bibitem{virtanen2020} P. Virtanen et al., ``SciPy 1.0: Fundamental algorithms for scientific computing in Python,'' Nature Methods, vol. 17, pp. 261--272, Feb. 2020, doi: 10.1038/s41592-019-0686-2.
+
+\end{thebibliography}
+
+\end{document}
