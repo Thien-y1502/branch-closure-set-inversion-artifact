@@ -1,7 +1,0 @@
-{
-  "status": "PASS",
-  "errors": [],
-  "warnings": [
-    "Known failures are preserved; ensure they are reflected in limitations/negative results where scientifically relevant."
-  ]
-}

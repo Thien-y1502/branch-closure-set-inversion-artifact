@@ -451,7 +451,7 @@ def build_fig4(df_sum: pd.DataFrame) -> None:
         ("SIVIA_Blind", "SIVIA (Blind)", C_SIVIA),
         ("Bayes_Laplace", "Laplace", C_LAP),
         ("Adaptive_MCMC", "Adapt. MCMC", C_MCMC),
-        ("BCSI", "BCSI (Ours)", C_BCSI),
+        ("BCSI", "BCSI (Proposed)", C_BCSI),
     ]
 
     fig, axes = plt.subplots(2, 2, figsize=(W_FULL, 4.60))
@@ -656,7 +656,7 @@ def build_fig6(df_sum: pd.DataFrame) -> None:
         "18650_MultiParam_3D": ("D", "18650 3D MP"),
     }
     meth_colors = {
-        "BCSI": (C_BCSI, "BCSI (Ours)"),
+        "BCSI": (C_BCSI, "BCSI (Proposed)"),
         "Oracle": (C_ORACLE, "Oracle"),
         "Adaptive_MCMC": (C_MCMC, "Adapt. MCMC"),
         "SIVIA_Blind": (C_SIVIA, "SIVIA (Blind)"),
